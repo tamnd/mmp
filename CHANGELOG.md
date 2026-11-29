@@ -4,6 +4,10 @@ Each release has a section. The newest release is first.
 
 ## Unreleased
 
+### Changed
+
+- The notes of the map nodes of S58 and S60 say that the two statements are in mmp-lean, and give the release of each.
+
 ## v0.0.17 - 2026-11-30
 
 ### Changed
