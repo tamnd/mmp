@@ -1,0 +1,499 @@
+# Definition index of the A5 reading, first half (spec 04.3, A4 and A5).
+# A4 makes this file from the build output (A4.json). The build is not done yet, so the auditor made this partial index by hand from the source text at the pinned commits.
+# The full names are the auditor's reading of the namespaces in the source. A4 must confirm them against the elaborated names.
+# The risk is the number of the risk in spec 06.5 that the auditor maps the item to. null means that 06.5 lists no risk for the item.
+# Every entry is a draft. No reader has signed a report. Two readers must sign each report (F6).
+
+source:
+  repo: AxiomMath/MMP
+  commit: 1f9ade367087ec711a2ce1382bad279a5a0284c3
+library:
+  repo: AxiomMath/Stacks
+  commit: c496df0d9beea9deaeabcea8492605f9a0a2313b
+definitions:
+  - decl: AlgebraicGeometry.IsVariety
+    repo: AxiomMath/Stacks
+    file: StacksFrontier/AlgebraicGeometry/Variety/Defs/Basic.lean
+    line: 50
+    kind: class
+    risk: null
+    report: audit/axiom-mmp/A5-reading/variety.md
+    state: draft
+    readers: []
+  - decl: MMP.Mori.IsVariety
+    repo: AxiomMath/MMP
+    file: MMP/AlgebraicGeometry/Divisor/Basic.lean
+    line: 109
+    kind: abbrev
+    risk: null
+    report: audit/axiom-mmp/A5-reading/variety.md
+    state: draft
+    readers: []
+  - decl: AlgebraicGeometry.IsProjectiveVariety
+    repo: AxiomMath/Stacks
+    file: StacksFrontier/AlgebraicGeometry/Variety/Defs/Projective.lean
+    line: 83
+    kind: class
+    risk: null
+    report: audit/axiom-mmp/A5-reading/variety.md
+    state: draft
+    readers: []
+  - decl: AlgebraicGeometry.IsProjectiveMorphism
+    repo: AxiomMath/Stacks
+    file: StacksFrontier/AlgebraicGeometry/Morphisms/Proper/Projective.lean
+    line: 108
+    kind: def
+    risk: null
+    report: audit/axiom-mmp/A5-reading/variety.md
+    state: draft
+    readers: []
+  - decl: MMP.Mori.IsProjectiveVariety
+    repo: AxiomMath/MMP
+    file: MMP/AlgebraicGeometry/Divisor/Basic.lean
+    line: 123
+    kind: abbrev
+    risk: null
+    report: audit/axiom-mmp/A5-reading/variety.md
+    state: draft
+    readers: []
+  - decl: AlgebraicGeometry.IsNormal
+    repo: AxiomMath/Stacks
+    file: StacksFrontier/AlgebraicGeometry/Properties/Normal.lean
+    line: 85
+    kind: class
+    risk: null
+    report: audit/axiom-mmp/A5-reading/normal.md
+    state: draft
+    readers: []
+  - decl: MMP.Mori.IsNormalVariety
+    repo: AxiomMath/MMP
+    file: MMP/AlgebraicGeometry/Divisor/Basic.lean
+    line: 117
+    kind: def
+    risk: null
+    report: audit/axiom-mmp/A5-reading/normal.md
+    state: draft
+    readers: []
+  - decl: AlgebraicGeometry.PrimeDivisor
+    repo: AxiomMath/Stacks
+    file: StacksFrontier/AlgebraicGeometry/Divisors/PrimeDivisor.lean
+    line: 58
+    kind: structure
+    risk: null
+    report: audit/axiom-mmp/A5-reading/prime-divisor.md
+    state: draft
+    readers: []
+  - decl: MMP.Mori.PrimeDivisor
+    repo: AxiomMath/MMP
+    file: MMP/AlgebraicGeometry/Divisor/Basic.lean
+    line: 153
+    kind: abbrev
+    risk: null
+    report: audit/axiom-mmp/A5-reading/prime-divisor.md
+    state: draft
+    readers: []
+  - decl: MMP.Mori.DivisorWithCoeffs
+    repo: AxiomMath/MMP
+    file: MMP/AlgebraicGeometry/Divisor/Basic.lean
+    line: 178
+    kind: abbrev
+    risk: 7
+    report: audit/axiom-mmp/A5-reading/q-divisor.md
+    state: draft
+    readers: []
+  - decl: MMP.Mori.Divisor
+    repo: AxiomMath/MMP
+    file: MMP/AlgebraicGeometry/Divisor/Basic.lean
+    line: 183
+    kind: abbrev
+    risk: 7
+    report: audit/axiom-mmp/A5-reading/q-divisor.md
+    state: draft
+    readers: []
+  - decl: MMP.Mori.QDivisor
+    repo: AxiomMath/MMP
+    file: MMP/AlgebraicGeometry/Divisor/Basic.lean
+    line: 188
+    kind: abbrev
+    risk: 7
+    report: audit/axiom-mmp/A5-reading/q-divisor.md
+    state: draft
+    readers: []
+  - decl: MMP.Mori.RDivisor
+    repo: AxiomMath/MMP
+    file: MMP/AlgebraicGeometry/Divisor/Basic.lean
+    line: 193
+    kind: abbrev
+    risk: 7
+    report: audit/axiom-mmp/A5-reading/q-divisor.md
+    state: draft
+    readers: []
+  - decl: MMP.Mori.Divisor.toQDivisor
+    repo: AxiomMath/MMP
+    file: MMP/AlgebraicGeometry/Divisor/Basic.lean
+    line: 419
+    kind: def
+    risk: 7
+    report: audit/axiom-mmp/A5-reading/q-divisor.md
+    state: draft
+    readers: []
+  - decl: MMP.Mori.Divisor.IsLocalEquation
+    repo: AxiomMath/MMP
+    file: MMP/AlgebraicGeometry/Divisor/Principal.lean
+    line: 538
+    kind: def
+    risk: 7
+    report: audit/axiom-mmp/A5-reading/q-divisor.md
+    state: draft
+    readers: []
+  - decl: MMP.Mori.Divisor.IsCartier
+    repo: AxiomMath/MMP
+    file: MMP/AlgebraicGeometry/Divisor/Principal.lean
+    line: 544
+    kind: def
+    risk: 7
+    report: audit/axiom-mmp/A5-reading/q-divisor.md
+    state: draft
+    readers: []
+  - decl: MMP.Mori.QDivisor.IsCartierDivisor
+    repo: AxiomMath/MMP
+    file: MMP/AlgebraicGeometry/Divisor/Principal.lean
+    line: 646
+    kind: def
+    risk: 7
+    report: audit/axiom-mmp/A5-reading/q-divisor.md
+    state: draft
+    readers: []
+  - decl: MMP.Mori.QDivisor.IsQCartier
+    repo: AxiomMath/MMP
+    file: MMP/AlgebraicGeometry/Divisor/Principal.lean
+    line: 664
+    kind: def
+    risk: 7
+    report: audit/axiom-mmp/A5-reading/q-divisor.md
+    state: draft
+    readers: []
+  - decl: MMP.Mori.smoothLocus
+    repo: AxiomMath/MMP
+    file: MMP/AlgebraicGeometry/Divisor/Basic.lean
+    line: 641
+    kind: def
+    risk: 3
+    report: audit/axiom-mmp/A5-reading/canonical-divisor.md
+    state: draft
+    readers: []
+  - decl: MMP.Mori.canonicalSheaf
+    repo: AxiomMath/MMP
+    file: MMP/AlgebraicGeometry/Divisor/Canonical/Basic.lean
+    line: 78
+    kind: def
+    risk: 3
+    report: audit/axiom-mmp/A5-reading/canonical-divisor.md
+    state: draft
+    readers: []
+  - decl: MMP.Mori.Divisor.IsCanonicalDivisor
+    repo: AxiomMath/MMP
+    file: MMP/AlgebraicGeometry/Divisor/Canonical/Basic.lean
+    line: 93
+    kind: def
+    risk: 3
+    report: audit/axiom-mmp/A5-reading/canonical-divisor.md
+    state: draft
+    readers: []
+  - decl: MMP.Mori.IsPair
+    repo: AxiomMath/MMP
+    file: MMP/AlgebraicGeometry/Divisor/Canonical/Basic.lean
+    line: 162
+    kind: def
+    risk: 3
+    report: audit/axiom-mmp/A5-reading/canonical-divisor.md
+    state: draft
+    readers: []
+  - decl: MMP.Intersection.IsLogDiscrepancy
+    repo: AxiomMath/MMP
+    file: MMP/AlgebraicGeometry/Singularities/LogDiscrepancy.lean
+    line: 76
+    kind: def
+    risk: 5
+    report: audit/axiom-mmp/A5-reading/discrepancy.md
+    state: draft
+    readers: []
+  - decl: MMP.Mori.DivisorOver
+    repo: AxiomMath/MMP
+    file: MMP/AlgebraicGeometry/Singularities/Discrepancy/Valuation.lean
+    line: 202
+    kind: structure
+    risk: 5
+    report: audit/axiom-mmp/A5-reading/discrepancy.md
+    state: draft
+    readers: []
+  - decl: MMP.Intersection.IsLogCanonicalPair
+    repo: AxiomMath/MMP
+    file: MMP/AlgebraicGeometry/Singularities/LogDiscrepancy.lean
+    line: 92
+    kind: def
+    risk: 5
+    report: audit/axiom-mmp/A5-reading/lc.md
+    state: draft
+    readers: []
+  - decl: MMP.Fourfold.QDivisor.IsNefOnCurves
+    repo: AxiomMath/MMP
+    file: MMP/AlgebraicGeometry/MMP/Fourfold/Program.lean
+    line: 100
+    kind: def
+    risk: 6
+    report: audit/axiom-mmp/A5-reading/nef-on-curves.md
+    state: draft
+    readers: []
+  - decl: MMP.Fourfold.QDivisor.curveForm
+    repo: AxiomMath/MMP
+    file: MMP/AlgebraicGeometry/MMP/Fourfold/Program.lean
+    line: 85
+    kind: def
+    risk: 6
+    report: audit/axiom-mmp/A5-reading/nef-on-curves.md
+    state: draft
+    readers: []
+  - decl: MMP.Mori.ProperCurve
+    repo: AxiomMath/MMP
+    file: MMP/AlgebraicGeometry/Intersection/OneCycles.lean
+    line: 465
+    kind: structure
+    risk: 6
+    report: audit/axiom-mmp/A5-reading/nef-on-curves.md
+    state: draft
+    readers: []
+  - decl: MMP.Mori.degreeOn
+    repo: AxiomMath/MMP
+    file: MMP/AlgebraicGeometry/Intersection/InvertibleSheafCurveDegree.lean
+    line: 66
+    kind: def
+    risk: 6
+    report: audit/axiom-mmp/A5-reading/nef-on-curves.md
+    state: draft
+    readers: []
+  - decl: MMP.Mori.OneCycle
+    repo: AxiomMath/MMP
+    file: MMP/AlgebraicGeometry/Intersection/OneCycles.lean
+    line: 496
+    kind: abbrev
+    risk: 6
+    report: audit/axiom-mmp/A5-reading/cone-of-curves.md
+    state: draft
+    readers: []
+  - decl: MMP.Mori.OneCycle.NumericallyEquivalent
+    repo: AxiomMath/MMP
+    file: MMP/AlgebraicGeometry/Intersection/OneCycles.lean
+    line: 621
+    kind: def
+    risk: 6
+    report: audit/axiom-mmp/A5-reading/cone-of-curves.md
+    state: draft
+    readers: []
+  - decl: MMP.Mori.NumericalCurveClasses
+    repo: AxiomMath/MMP
+    file: MMP/AlgebraicGeometry/Intersection/OneCycles.lean
+    line: 638
+    kind: abbrev
+    risk: 6
+    report: audit/axiom-mmp/A5-reading/cone-of-curves.md
+    state: draft
+    readers: []
+  - decl: MMP.Mori.NumericalCurveClasses.instTopologicalSpace
+    repo: AxiomMath/MMP
+    file: MMP/AlgebraicGeometry/Intersection/OneCycles.lean
+    line: 678
+    kind: instance
+    risk: 6
+    report: audit/axiom-mmp/A5-reading/cone-of-curves.md
+    state: draft
+    readers: []
+  - decl: MMP.Mori.coneOfCurves
+    repo: AxiomMath/MMP
+    file: MMP/AlgebraicGeometry/Intersection/ConeOfCurves/Basic.lean
+    line: 326
+    kind: def
+    risk: 6
+    report: audit/axiom-mmp/A5-reading/cone-of-curves.md
+    state: draft
+    readers: []
+  - decl: MMP.Mori.closedConeOfCurves
+    repo: AxiomMath/MMP
+    file: MMP/AlgebraicGeometry/Intersection/ConeOfCurves/Basic.lean
+    line: 332
+    kind: def
+    risk: 6
+    report: audit/axiom-mmp/A5-reading/cone-of-curves.md
+    state: draft
+    readers: []
+  - decl: MMP.Mori.IsCone
+    repo: AxiomMath/MMP
+    file: MMP/AlgebraicGeometry/Intersection/ConeOfCurves/Basic.lean
+    line: 105
+    kind: def
+    risk: 6
+    report: audit/axiom-mmp/A5-reading/extremal-ray.md
+    state: draft
+    readers: []
+  - decl: MMP.Mori.IsExtremalFace
+    repo: AxiomMath/MMP
+    file: MMP/AlgebraicGeometry/Intersection/ConeOfCurves/Basic.lean
+    line: 137
+    kind: def
+    risk: 6
+    report: audit/axiom-mmp/A5-reading/extremal-ray.md
+    state: draft
+    readers: []
+  - decl: MMP.Mori.IsExtremalRay
+    repo: AxiomMath/MMP
+    file: MMP/AlgebraicGeometry/Intersection/ConeOfCurves/Basic.lean
+    line: 144
+    kind: def
+    risk: 6
+    report: audit/axiom-mmp/A5-reading/extremal-ray.md
+    state: draft
+    readers: []
+  - decl: MMP.Fourfold.IsNegativeExtremalRayOf
+    repo: AxiomMath/MMP
+    file: MMP/AlgebraicGeometry/MMP/Fourfold/Program.lean
+    line: 93
+    kind: def
+    risk: 6
+    report: audit/axiom-mmp/A5-reading/extremal-ray.md
+    state: draft
+    readers: []
+  - decl: MMP.Fourfold.IsContraction
+    repo: AxiomMath/MMP
+    file: MMP/AlgebraicGeometry/MMP/Fourfold/Defs.lean
+    line: 176
+    kind: structure
+    risk: 10
+    report: audit/axiom-mmp/A5-reading/contraction.md
+    state: draft
+    readers: []
+  - decl: MMP.Fourfold.IsContractionOfRay
+    repo: AxiomMath/MMP
+    file: MMP/AlgebraicGeometry/MMP/Fourfold/Defs.lean
+    line: 195
+    kind: structure
+    risk: 10
+    report: audit/axiom-mmp/A5-reading/contraction.md
+    state: draft
+    readers: []
+  - decl: MMP.Mori.ProperCurve.IsContractedBy
+    repo: AxiomMath/MMP
+    file: MMP/AlgebraicGeometry/Intersection/ConeOfCurves/Relative.lean
+    line: 116
+    kind: def
+    risk: 10
+    report: audit/axiom-mmp/A5-reading/contraction.md
+    state: draft
+    readers: []
+  - decl: MMP.Fourfold.IsPermittedStep
+    repo: AxiomMath/MMP
+    file: MMP/AlgebraicGeometry/MMP/Fourfold/Program.lean
+    line: 146
+    kind: structure
+    risk: 2
+    report: audit/axiom-mmp/A5-reading/flip.md
+    state: draft
+    readers: []
+  - decl: MMP.Fourfold.relativePicardNumberN1
+    repo: AxiomMath/MMP
+    file: MMP/AlgebraicGeometry/MMP/Fourfold/Program.lean
+    line: 73
+    kind: def
+    risk: 2
+    report: audit/axiom-mmp/A5-reading/flip.md
+    state: draft
+    readers: []
+  - decl: MMP.Fourfold.IsSmallMorphism
+    repo: AxiomMath/MMP
+    file: MMP/AlgebraicGeometry/MMP/Fourfold/Defs.lean
+    line: 227
+    kind: structure
+    risk: 2
+    report: audit/axiom-mmp/A5-reading/flip.md
+    state: draft
+    readers: []
+  - decl: MMP.Mori.QDivisor.HasRelativelyAmpleMultiple
+    repo: AxiomMath/MMP
+    file: MMP/AlgebraicGeometry/MMP/Models.lean
+    line: 205
+    kind: def
+    risk: 2
+    report: audit/axiom-mmp/A5-reading/flip.md
+    state: draft
+    readers: []
+  - decl: MMP.Mori.flipTransform
+    repo: AxiomMath/MMP
+    file: MMP/AlgebraicGeometry/MMP/Models.lean
+    line: 233
+    kind: def
+    risk: 2
+    report: audit/axiom-mmp/A5-reading/flip.md
+    state: draft
+    readers: []
+  - decl: MMP.Mori.IsFlippingContraction
+    repo: AxiomMath/MMP
+    file: MMP/AlgebraicGeometry/MMP/Models.lean
+    line: 218
+    kind: structure
+    risk: 2
+    report: audit/axiom-mmp/A5-reading/flip.md
+    state: draft
+    readers: []
+  - decl: MMP.Mori.IsFlip
+    repo: AxiomMath/MMP
+    file: MMP/AlgebraicGeometry/MMP/Models.lean
+    line: 244
+    kind: structure
+    risk: 2
+    report: audit/axiom-mmp/A5-reading/flip.md
+    state: draft
+    readers: []
+  - decl: MMP.Mori.IsDivisorialContraction
+    repo: AxiomMath/MMP
+    file: MMP/AlgebraicGeometry/Intersection/ConeOfCurves/Relative.lean
+    line: 482
+    kind: structure
+    risk: 3
+    report: audit/axiom-mmp/A5-reading/divisorial-contraction.md
+    state: draft
+    readers: []
+  - decl: MMP.Mori.IsContractionOfFace
+    repo: AxiomMath/MMP
+    file: MMP/AlgebraicGeometry/Intersection/ConeOfCurves/Relative.lean
+    line: 434
+    kind: structure
+    risk: 3
+    report: audit/axiom-mmp/A5-reading/divisorial-contraction.md
+    state: draft
+    readers: []
+  - decl: MMP.Fourfold.IsMoriFibreSpace
+    repo: AxiomMath/MMP
+    file: MMP/AlgebraicGeometry/MMP/Fourfold/Program.lean
+    line: 116
+    kind: structure
+    risk: 3
+    report: audit/axiom-mmp/A5-reading/mori-fibre-space.md
+    state: draft
+    readers: []
+  - decl: MMP.Fourfold.Program
+    repo: AxiomMath/MMP
+    file: MMP/AlgebraicGeometry/MMP/Fourfold/Program.lean
+    line: 230
+    kind: structure
+    risk: 1
+    report: audit/axiom-mmp/A5-reading/program.md
+    state: draft
+    readers: []
+  - decl: MMP.Fourfold.Program.IsMaximal
+    repo: AxiomMath/MMP
+    file: MMP/AlgebraicGeometry/MMP/Fourfold/Program.lean
+    line: 290
+    kind: def
+    risk: 1
+    report: audit/axiom-mmp/A5-reading/is-maximal.md
+    state: draft
+    readers: []

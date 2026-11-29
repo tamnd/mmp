@@ -23,7 +23,7 @@ Models write much of the code and the text. Lean and people check it. The site s
 
 At this time the map has 60 statements. Fourteen are in Lean: 7 are `stated`, 6 are `open`, and S22 is `claimed`. Five other statements are `claimed`, and 41 are `unstated`.
 
-AxiomMath/MMP claims a kernel-checked proof of the MMP for lc pairs in dimension at most 4. No person has read its definitions against the textbooks. The project audits it in eight steps, A1 to A8 (spec 04.3). Until the audit passes, its main theorem (S22) has the status `claimed`. Step A1 is in progress. Steps A2 to A8 are not started. The records are in `audit/axiom-mmp/` and `records/audit.json`.
+AxiomMath/MMP claims a kernel-checked proof of the MMP for lc pairs in dimension at most 4. No person has read its definitions against the textbooks. The project audits it in eight steps, A1 to A8 (spec 04.3). Until the audit passes, its main theorem (S22) has the status `claimed`. Steps A1 and A5 are in progress. The A5 reading has draft reports for its first 16 items, and no reader has signed them yet. Steps A2 to A4 and A6 to A8 are not started. The records are in `audit/axiom-mmp/` and `records/audit.json`.
 
 The work goes in milestones. Each milestone has a tracking issue with the label `milestone`. The plan is in `docs/spec/15-milestones.md`.
 
