@@ -4,6 +4,12 @@ Each release has a section. The newest release is first.
 
 ## Unreleased
 
+## v0.0.17 - 2026-11-30
+
+### Changed
+
+- `records/lean.json` is the record of the build of mmp-lean v0.0.17 at commit 554b54c.
+
 ### Added
 
 - The reader role wrote the claim records of spec 01.3 in `claims/`. Each record has the title, the full author names, the current version and the first posting date from arXiv or from the public repository. Each record has the status `reading` and a first plan in its notes, except the withdrawn Landi record. The plans give 25 parts with the status `proposed`, from the sections that the reader read. Nothing is checked. The record of arXiv:2611.12744 now has the node S47, as its notes said.
