@@ -6,4 +6,4 @@ statement: "The MMP for algebraically integrable foliations."
 lean: { statement: MinimalModel.AlgIntFoliationMMP }
 tier: S
 route: [R8]
-notes: "Statement S60 of spec 06.2.2, in the file MinimalModel/Statements/OtherSettings.lean. The class in the spec is theorem. The vocabulary is missing (foliations). The statement is planned for milestone S6. The paper record of the source is not written yet (spec 07)."
+notes: "Statement S60 of spec 06.2.2, in the file MinimalModel/Statements/OtherSettings.lean. The class in the spec is theorem. The statement is in mmp-lean since v0.0.17 (tamnd/mmp-lean#55). It follows Liu, Meng and Xie, arXiv:2404.01559, Theorem 1.4, over U = Spec k. The vocabulary of algebraically integrable foliations is in MinimalModel/Statements/Foliations.lean. It gives a foliation by its field of first integrals, not by a subsheaf of the tangent sheaf. The paper record of the source is not written yet (spec 07)."
