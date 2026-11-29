@@ -8,6 +8,12 @@ Each release has a section. The newest release is first.
 
 - `audit/axiom-mmp/A5-reading/` has the draft A5 reports of the auditor role for the first 16 items of spec 04.3: variety, normal, prime divisor, Q-divisor, K_X, discrepancy, lc, nef on curves, the cone of curves, extremal ray, contraction, flip, divisorial contraction, Mori fibre space, `Program` and `IsMaximal`. Each report quotes the Lean text at commit 1f9ade3670, states the textbook definition, lists the differences and proposes a verdict. No reader has signed a report. Two readers must sign each one (F6). `audit/axiom-mmp/definitions.yaml` is a partial definition index of these items, made by hand until A4 makes it from the build. `audit/axiom-mmp/findings/1.yaml` is a draft finding on Q-factoriality in `Program`, with no severity. `records/audit.json` has A5 in progress.
 
+## v0.0.16 - 2026-11-29
+
+### Changed
+
+- `records/lean.json` is the record of the build of mmp-lean v0.0.16 at commit 817054a.
+
 ## v0.0.15 - 2026-11-29
 
 ### Changed
