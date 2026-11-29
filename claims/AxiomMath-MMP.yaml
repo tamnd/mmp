@@ -1,13 +1,13 @@
 key: AxiomMath-MMP
-title: null
+title: "The Minimal Model Program in Lean"
 authors: [Axiom]
 source: { arxiv: null, url: "https://github.com/AxiomMath/MMP", version: "1f9ade3670" }
 date: 2026-11-26
 posted: 2026-11-16
-status: fresh
+status: reading
 route: R1
 claims: "Every MMP for a projective lc 4-fold with rational boundary terminates. Axiom formalized the proof in about 2.05 million lines of Lean."
 node: MMBTDMD2XP
 parts: []
 letters: []
-notes: "Claim C1 of spec 01.3. The status there on 2026-11-26: AI-written paper and code; no human review of the code [R]. Nobody has read the claim for the project yet, and the title field stays empty until the reader role copies it from the source. The paper is OpenAI 056 in openai/math (2026-09-24); the record claims/openai-math.yaml has the other OpenAI families. Route R2 audits the Lean code in the steps A1 to A8 of spec 04.3. The audit state is in records/audit.json. The paper record is papers/AxiomMMP.yaml."
+notes: "Claim C1 of spec 01.3. The status there on 2026-11-26: AI-written paper and code; no human review of the code [R]. The paper is OpenAI 056 in openai/math (2026-09-24); the record claims/openai-math.yaml has the other OpenAI families. Route R2 audits the Lean code in the steps A1 to A8 of spec 04.3. The audit state is in records/audit.json. The paper record is papers/AxiomMMP.yaml. Reader, 2026-11-29: the source is the public repository AxiomMath/MMP. The title is the heading of its README at the pinned commit 1f9ade367087ec711a2ce1382bad279a5a0284c3 of 2026-11-16, with the message The minimal model program in Lean. The repository description is: The minimal model program in dimension at most four, in Lean. The README names no person, so the author stays Axiom. The README says: the library has about 2,270 modules written by AI agents; the code has not yet been reviewed by humans; it builds with Lean v4.35.0, has no sorry and uses only the standard axioms. The main theorem is `MMP.Fourfold.Program.IsMaximal.isNefOnCurves_or_isMoriFibreSpace`, from the continuation `MMP.Fourfold.Program.isContinuableRay` and the termination `MMP.Fourfold.Program.n_ne_top_of_isAlgClosed`; the README also names `MMP.Fourfold.projectiveLowerLogMMP_three`. The README says that the theorem follows OpenAI, Termination for projective log canonical fourfolds with rational boundary (2026). First plan: the record has no R1 parts. The check is the code audit of route R2 (steps A1 to A8), which records/audit.json tracks, and not a reading of a paper. The statement to compare with the node S22 is the main theorem above, against the Lean statement of S22 in mmp-lean. Q10 (have the authors seen the result, and what did they answer?) is not run: no letter is sent, and the 30 days of spec 14.4 start with the letter. Nothing is checked."

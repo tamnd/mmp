@@ -1,13 +1,26 @@
 key: arXiv-2608-03258
-title: null
-authors: [Liu, Wang]
-source: { arxiv: "2608.03258", url: null, version: null }
+title: "A klt generalized pair with infinitely generated canonical ring"
+authors: [Jihao Liu, Yanze Wang]
+source: { arxiv: "2608.03258", url: null, version: "v1" }
 date: 2026-11-26
-posted: null
-status: fresh
+posted: 2026-08-04
+status: reading
 route: R1
 claims: "A projective klt generalized pair whose generalized lc ring is not finitely generated."
 node: null
-parts: []
+parts:
+  - id: LW1
+    title: "Twelve independent invariants of Totaro's representation"
+    where: "Lemma 5.4(1), with (2.5), (5.1) and (5.2)"
+    statement: "Let $U\\cong\\mathbb{G}_a^4$ act on $\\mathbb{C}[x_1,\\dots,x_8,y_1,\\dots,y_8]$ by $u\\cdot x_i=x_i$ and $u\\cdot y_i=y_i-t_ix_i$, where $t$ runs over the row space $R$ of the matrix with rows $(0,0,0,0,1,1,1,1)$, $(0,0,1,1,0,0,1,1)$, $(0,1,0,1,0,1,0,1)$, $(1,1,1,1,1,1,1,1)$. For $c\\in R^\\perp$ put $F_c=\\sum_i c_iy_i\\prod_{j\\ne i}x_j$. Then $F_c$ is $U$-invariant. The vectors $c^{(1)}=(1,-1,-1,1,0,0,0,0)$, $c^{(2)}=(1,-1,0,0,-1,1,0,0)$, $c^{(3)}=(1,0,-1,0,-1,0,1,0)$ and $c^{(4)}=(1,-1,-1,1,-1,1,1,-1)$ are in $R^\\perp$ and are linearly independent. The twelve polynomials $x_1,\\dots,x_8,F_{c^{(1)}},\\dots,F_{c^{(4)}}$ are algebraically independent over $\\mathbb{C}$, because their Jacobian has rank 12 at $x_1=\\dots=x_8=1$."
+    cost: 2
+    status: proposed
+  - id: LW2
+    title: "The projective bundle is a klt generalized pair with $K+M\\sim\\xi$"
+    where: "Lemma 5.2, from Proposition 3.3 and Propositions 4.1 and 4.2"
+    statement: "Let $A$ be an abelian 4-fold, $E$ a nef vector bundle of rank 16 on $A$ with $\\det E\\cong\\mathcal{O}_A$, $X=\\mathbb{P}_A(E)$ and $\\xi=c_1(\\mathcal{O}_X(1))$. Then $X$ is smooth projective of dimension 19, $K_X\\sim-16\\xi$, and $(X,0,\\mathbf{M})$ with $\\mathbf{M}=17\\xi$ is a projective klt generalized pair with $K_X+\\mathbf{M}_X\\sim\\xi$."
+    hypotheses: ["Proposition 3.3: the bundle $E=G\\times^UW$ from the universal vector extension is nef of rank 16 with trivial determinant and $c_i(E)=0$ for $i\\ge1$", "the canonical class of a projective bundle: $K_X=-16\\xi+\\pi^*(K_A+\\det E)$"]
+    cost: 4
+    status: proposed
 letters: []
-notes: "Claim C17 of spec 01.3. The status there on 2026-11-26: unrefereed; the paper says that it is mostly AI-generated and human-verified. Nobody has read the claim for the project yet, and the title field stays empty until the reader role copies it from the source."
+notes: "Claim C17 of spec 01.3. The status there on 2026-11-26: unrefereed; the paper says that it is mostly AI-generated and human-verified. Reader, 2026-11-29: the title and the full author names are from arXiv. v1 of 2026-08-04 is the only version. The arXiv comment says: mostly AI-generated, human-verified. The reader read the introduction and Sections 2 to 5 of v1. The title says canonical ring and spec 01.3 says generalized lc ring. They agree: Theorem 1.1(2) says that $R(X,K_X+B+\\mathbf{M}_X)=R(X,\\xi)$ is not finitely generated. Theorem 1.1(3) gives $\\kappa(X,\\xi)=11<15=\\nu(X,\\xi)$. The non-finite generation is Totaro's theorem [Tot08, Corollary 7.1] (Theorem 2.4) and is a cited input. The map has no claim node for this result, so the record node stays null. First plan: route R1, target O-R1-7. Check LW1 first: it is a polynomial identity and a rank computation, and needs only Mathlib (MvPolynomial and matrices over $\\mathbb{Q}$). LW2 needs abelian varieties, vector bundles and projective bundles, which Lean does not have. The Lean vocabulary `GenPair`, `NefPart`, `IsGenLc`, `iitakaDim` and `numericalDim` exists for the statement of Theorem 1.1. Q10 (have the authors seen the result, and what did they answer?) is not run: no letter is sent, and the 30 days of spec 14.4 start with the letter. Nothing is checked."

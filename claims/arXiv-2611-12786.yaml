@@ -1,13 +1,27 @@
 key: arXiv-2611-12786
-title: null
-authors: [Bie, Du, Yu]
-source: { arxiv: "2611.12786", url: null, version: null }
+title: "The Minimum Canonical Volume of Threefolds of General Type"
+authors: [Pinxian Bie, Peien Du, Zhengjie Yu]
+source: { arxiv: "2611.12786", url: null, version: "v1" }
 date: 2026-11-26
-posted: null
-status: fresh
+posted: 2026-11-09
+status: reading
 route: R1
 claims: "$\\mathrm{vol}\\ge1/420$ for smooth 3-folds of general type; the moduli of canonical 3-folds of volume $1/420$ has one component of dimension 33 and two rigid points, Vega and Altair; a sharp polynomial volume bound for $\\epsilon$-lc Fano varieties."
 node: null
-parts: []
+parts:
+  - id: BDY1
+    title: "Every initial tail index is at most eight"
+    where: "Section 3, Lemma 3.1, from (3.1) and (3.2)"
+    statement: "Let $x\\in\\{2,3\\}$, $p_3,\\dots,p_6,P_7\\in\\{0,1\\}$, and let the tail of the basket $B^{(5)}$ have multiplicities $n^0_{1,r}\\ge0$ for $r\\ge5$, with $\\sigma_5=\\sum_{r\\ge5}n^0_{1,r}$. Assume $n^0_{1,5}+2\\sum_{r\\ge6}n^0_{1,r}=p_4+p_5+p_6-p_3-P_7\\le3$ (3.1) and $V(B^{(5)})=\\frac{x-3p_3+p_5+2p_6-13\\sigma_5}{60}+\\sum_{r\\ge5}\\frac{n^0_{1,r}}{r}>0$ (3.2). Then every $r$ with $n^0_{1,r}>0$ satisfies $r\\le8$."
+    cost: 1
+    status: proposed
+  - id: BDY2
+    title: "The packing enumeration certificate"
+    where: "Section 3, Proposition 3.2, with the ancillary files arithmetic.py and arithmetic_bundle.json"
+    statement: "Start from the 25 initial baskets for $\\chi=2$ and the 31 for $\\chi=3$, and close them under the prime packings (3.3) with $r+t>5$, with pruning at volume below $1/1680$ or at a negative formal plurigenus in degrees 2 to 36. The traversal visits 3,187 baskets for $\\chi=2$ (21 pruned, 232 pass the final tests) and 68,994 baskets for $\\chi=3$ (832 pruned, 2,954 pass)."
+    uses: [BDY1]
+    hypotheses: ["Proposition 2.1: the reduction of a counterexample to $p_g=q=0$, $\\chi\\in\\{2,3\\}$, $1/1680\\le V<1/420$, $\\delta\\ge8$, $P_2=0$", "the formulas (2.1) and (2.2) for $V(B)$ and $P_m(B)$", "[CC10I, Lemma 2.16 and Lemma 3.6]: the packing sequence exists and both pruning rules are safe"]
+    cost: 2
+    status: proposed
 letters: []
-notes: "Claim C12 of spec 01.3. The status there on 2026-11-26: unrefereed; the moduli paper has code. Nobody has read the claim for the project yet, and the title field stays empty until the reader role copies it from the source. Spec 01.3 gives three preprints for C12: arXiv:2611.12786, arXiv:2611.18357 and arXiv:2610.10537. Row T10-08 of spec 07 also has arXiv:2611.14402. This record covers all of them. The paper record is papers/BDY26.yaml. Experiment E1 tests the numbers."
+notes: "Claim C12 of spec 01.3. The status there on 2026-11-26: unrefereed; the moduli paper has code. Spec 01.3 gives three preprints for C12: arXiv:2611.12786, arXiv:2611.18357 and arXiv:2610.10537. Row T10-08 of spec 07 also has arXiv:2611.14402. This record covers all of them. The paper record is papers/BDY26.yaml. Experiment E1 tests the numbers. Reader, 2026-11-29: the title and the full author names are from arXiv for arXiv:2611.12786 (v1 of 2026-11-09, the only version). The other preprints, all by the same three authors and each with one version: arXiv:2611.18357, The Moduli of Canonical Threefolds of Minimum Volume (2026-11-13; the arXiv comment says that code and data are ancillary files); arXiv:2610.10537, Sharp Polynomial Upper Bounds for Anticanonical Volumes (2026-10-07); arXiv:2611.14402, Canonical Volumes of Threefolds with Positive Geometric Genus (2026-11-10). The reader read the abstract, the introduction and Section 3 of arXiv:2611.12786, and only the abstracts of the other three. The parts are from arXiv:2611.12786 only. The map has no claim node for this result, so the record node stays null. First plan: route R1, target O-R1-2, the basket certificate, which is experiment E1. Check BDY1 first: it is integer and rational arithmetic and needs only Lean core or Mathlib. BDY2 is a finite enumeration; a check reruns arithmetic.py or ports it to Lean with `decide` or a verified checker. No MinimalModel vocabulary is needed for BDY1 and BDY2; the geometric inputs of Proposition 2.1 are named hypotheses. Q10 (have the authors seen the result, and what did they answer?) is not run: no letter is sent, and the 30 days of spec 14.4 start with the letter. Nothing is checked."

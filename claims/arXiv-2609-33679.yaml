@@ -1,13 +1,28 @@
 key: arXiv-2609-33679
-title: null
-authors: [Hashizume]
+title: "Full termination of MMP for klt pairs with big boundaries"
+authors: [Kenta Hashizume]
 source: { arxiv: "2609.33679", url: null, version: "v2" }
 date: 2026-11-26
-posted: null
-status: fresh
+posted: 2026-09-27
+status: reading
 route: R1
 claims: "Full termination of flips for klt pairs with $\\Delta$ or $K+\\Delta$ big, in all dimensions; finiteness of marked Mori fibre spaces; the strong Sarkisov program."
 node: MM2NY6352R
-parts: []
+parts:
+  - id: HASH1
+    title: "Finitely many marked models give a uniform bound on the length"
+    where: "Theorem 7.2, the second and third paragraphs of the proof, and the proof of Theorem 1.1"
+    statement: "Let $T$ be a rooted tree in which each vertex has finitely many children, and assume that $T$ has no infinite path from the root. Then $T$ is finite, so the lengths of the paths from the root are bounded by one $N$. Applied to the tree of finite sequences of steps of a $(K_X+\\Delta)$-MMP, marked up to isomorphism, this gives: every $(K_X+\\Delta)$-MMP terminates after at most $N$ steps."
+    node: MM2NY6352R
+    hypotheses: ["the first paragraph of the proof of Theorem 7.2: there is no infinite sequence of steps of a $(K_X+\\Delta)$-MMP", "finitely many next steps at each model: finitely many $(K+\\Delta)$-negative extremal rays (Lemma 2.7 and [BCHM10, Corollary 3.8.2]), each ray gives one contraction, and a flip is unique", "each step of an MMP gives a new marked model"]
+    cost: 1
+    status: proposed
+  - id: HASH2
+    title: "Finitely many divisors are contracted"
+    where: "Theorem 3.4 and its proof, from Theorem 3.3 and its proof"
+    statement: "Let $(X,\\Delta)$ be a projective $\\mathbb{Q}$-factorial klt pair such that $K_X+\\Delta$ or $\\Delta$ is big. Then there is a finite set $Q$ of prime divisors on $X$ such that: if $(X,\\Delta)\\dashrightarrow(X',\\Delta')$ is any sequence of steps of a $(K_X+\\Delta)$-MMP and $P$ is a prime divisor on $X$ that $X\\dashrightarrow X'$ contracts, then $P\\in Q$."
+    hypotheses: ["Theorem 3.3: the functions $\\zeta_{X',R'}$ of Definition 2.12, over all MMPs and all negative extremal rays $R'$, form a finite set", "[HQZ25, Theorem 1.1] (Theorem 2.11), which gives the integer $\\ell$ of the Cartier index", "Remark 2.13 and the length of extremal rays: each value $\\zeta_{X',R'}(K_X+B_i)$ is in a finite set in $[-2\\dim X,0)$ that depends only on $\\dim X$, $\\ell$ and $\\ell'$"]
+    cost: 4
+    status: proposed
 letters: []
-notes: "Claim C2 of spec 01.3. The status there on 2026-11-26: drafts by ChatGPT and Codex, revised by the author [R]. Nobody has read the claim for the project yet, and the title field stays empty until the reader role copies it from the source. Spec 01.3 gives v2 of 2026-10-13. The date of v1 is not in the spec."
+notes: "Claim C2 of spec 01.3. The status there on 2026-11-26: drafts by ChatGPT and Codex, revised by the author [R]. Spec 01.3 gives v2 of 2026-10-13. Reader, 2026-11-29: the title and the full author name are from arXiv. v1 is of 2026-09-27 and v2 of 2026-10-13. The v2 comment says that the introduction was substantially revised. The reader read the introduction and Sections 2, 3 and 7 of v2. Theorem 1.1 covers $K_X+\\Delta$ big or $\\Delta$ big; the node S25 is for a big boundary. Theorem 1.2 is the finiteness of marked Mori fibre spaces. The strong Sarkisov program is Corollary 1.7, which the paper gets from Theorem 1.1 and [He26, Theorem 1.8]; the map node S38 is the strong Sarkisov program. First plan: route R1, target O-R1-5, node S25. Check HASH1 first: it is a finite combinatorial argument (a form of König's lemma) on named hypotheses, and it uses the Lean vocabulary `MinimalModel.Program`, `HasInfiniteProgram` and `EveryProgramEnds`, which exists. HASH2 needs extremal rays and the length bound (the map node S09), which are cited inputs. Q10 (have the authors seen the result, and what did they answer?) is not run: no letter is sent, and the 30 days of spec 14.4 start with the letter. Nothing is checked."

@@ -1,13 +1,35 @@
 key: arXiv-2610-09270
-title: null
-authors: [Ajit]
+title: "Counterexamples to the Ambro-Kawamata effective non-vanishing conjecture"
+authors: [Rahul Ajit]
 source: { arxiv: "2610.09270", url: null, version: "v2" }
 date: 2026-11-26
-posted: null
-status: fresh
+posted: 2026-10-07
+status: reading
 route: R1
 claims: "Counterexamples to the Ambro-Kawamata effective non-vanishing conjecture in dimension at least 4."
 node: MMRG60YPYS
-parts: []
+parts:
+  - id: AJ1
+    title: "The finite data of the first example over $\\mathbb{F}_3$"
+    where: "Section 4.1: the set $F=A^{\\rho}$, the plane $W$, the matrix (4.1) and (4.2)"
+    statement: "Let $q(t)=t_1^2+t_2^2+t_3^2+t_4^2$ on $\\mathbb{F}_3^4$ and $W=\\{(a,b,a+b,a-b): a,b\\in\\mathbb{F}_3\\}$. Then $|\\mathbb{F}_3^4|=81$, and $q$ is zero on $W$. Each nonzero vector of $W$ has exactly one zero coordinate, and each of the 4 positions occurs. The map $(x_1,x_2,x_3,x_4)\\mapsto(x_1,x_2,x_1+x_2,x_1-x_2)$, which is the matrix (4.1) modulo $\\varpi$, maps $\\mathbb{F}_3^4$ onto $W$. The row operations $R_3-R_1-R_2$ and $R_4-R_1+R_2$ turn (4.1) into $\\mathrm{diag}(1,1,\\varpi,\\varpi)$, so $\\deg\\phi=3^2=9$."
+    cost: 1
+    status: proposed
+  - id: AJ2
+    title: "The trace, the Hilbert function and the singularities"
+    where: "Proposition 4.2 and its proof; Proposition 4.1 and its proof"
+    statement: "In $\\mathbb{Z}[\\zeta]$ with $\\zeta^2+\\zeta+1=0$: $(1-\\zeta)^2=-3\\zeta$ and $81/(1-\\zeta)^4=9\\zeta$. For each $m\\ge1$, $\\frac13(9m^4+9\\zeta+9\\zeta^2)=3(m^4-1)$, so $h^0(X,D)=0$, and the leading term $3m^4=D^4m^4/4!$ gives $D^4=72$. On the type $\\frac13(1,1,1,1)$ the ages of $\\rho$ and $\\rho^2$ are $4/3$ and $8/3$, both more than 1, and the index (3.6) is $3/\\gcd(3,4)=3$."
+    uses: [AJ1]
+    cost: 1
+    status: proposed
+  - id: AJ3
+    title: "Theorem 1 gives the negation of effective non-vanishing in dimension 4"
+    where: "Theorem 1, from Propositions 4.1 and 4.2"
+    statement: "If $X$ is a projective terminal 4-fold with $3K_X\\sim0$, and $D$ is an ample Cartier divisor on $X$ with $D-K_X$ ample and $H^0(X,D)=0$, then the effective non-vanishing conjecture fails in dimension 4."
+    node: MMRG60YPYS
+    uses: [AJ1, AJ2]
+    hypotheses: ["the holomorphic Lefschetz formula (3.4) on an abelian 4-fold", "Riemann-Roch and the vanishing (3.2) and (3.3) on an abelian 4-fold", "Lemma 3.1, the descent of a linearized line bundle (Kempf)", "the Reid-Tai criterion (3.5) and the index formula (3.6)"]
+    cost: 3
+    status: proposed
 letters: []
-notes: "Claim C14 of spec 01.3. The status there on 2026-11-26: explicit and checkable; read by Totaro [R]. Nobody has read the claim for the project yet, and the title field stays empty until the reader role copies it from the source. Spec 01.3 gives v2 of 2026-10-14. The node S57 states the negation of the conjecture and keeps the kind claim until a referee accepts the paper (spec 06.2.1). Experiment E3 checks the examples. The paper record is papers/Ajit26.yaml."
+notes: "Claim C14 of spec 01.3. The status there on 2026-11-26: explicit and checkable; read by Totaro [R]. Spec 01.3 gives v2 of 2026-10-14. The node S57 states the negation of the conjecture and keeps the kind claim until a referee accepts the paper (spec 06.2.1). Experiment E3 checks the examples. The paper record is papers/Ajit26.yaml. Reader, 2026-11-29: the arXiv metadata matches spec 01.3. v1 is of 2026-10-07 and v2 of 2026-10-14. The reader read the abstract, the introduction and Sections 3 and 4 of v2. The paper says in Section 2.1 how it used AI, and Totaro read it (acknowledgments). First plan: route R1, target O-R1-1. Check AJ1 first, then AJ2. Both are finite arithmetic and need only Mathlib (ZMod 3, a cyclotomic ring or a direct computation in $\\mathbb{Z}[\\zeta]$); no MinimalModel vocabulary is used. AJ3 states the example against the Lean statement `MinimalModel.NotEffectiveNonVanishing4` of S57, which exists. AJ3 needs abelian varieties, group quotients and the Lefschetz formula, which Lean does not have, so they are named hypotheses. Q10 (have the authors seen the result, and what did they answer?) is not run: no letter is sent, and the 30 days of spec 14.4 start with the letter. Nothing is checked."
