@@ -1,0 +1,41 @@
+{
+  "id": "2026-11-29-e3-ajit-effective-nonvanishing-0874a482",
+  "name": "e3-ajit-effective-nonvanishing",
+  "experiment": "E3",
+  "question": "Do the intersection numbers, the h^0 values, the fixed points and the singularities that Ajit states for the counterexamples to effective non-vanishing (arXiv:2610.09270 v2) agree with an independent computation?",
+  "spec": "lab/specs/e3-ajit-effective-nonvanishing.yaml",
+  "spec_sha256": "0874a4820e34c46aae9d3ab8e4944565121e12a53550fbede6d32e61ab587b11",
+  "node": "MMRG60YPYS",
+  "tool": "python3",
+  "tool_version": "3.14.8",
+  "script": "lab/code/e3_ajit.py",
+  "script_sha256": "15003f5e1a418040248aab1f1493395050fe17de7b0a8183901156bc2a28e71d",
+  "container": "none",
+  "network": false,
+  "seed": 0,
+  "host": "darwin/arm64",
+  "started": "2026-11-29T17:15:39Z",
+  "wall_seconds": 0.055,
+  "result": "agrees: the 91 numbers of the 7 examples that the run computes agree with the paper; 17 of them check only the arithmetic of a step",
+  "mismatches": 0,
+  "gaps": 0,
+  "checks": 91,
+  "partial": 17,
+  "inputs": {
+    "max_m": 8,
+    "cubic_primes": [
+      7,
+      13,
+      19
+    ],
+    "quintic_primes": [
+      11,
+      31
+    ]
+  },
+  "files": {
+    "checks.json": "9cee9da51859cd608ae5326d15e68051fe1b3c2e4ef883f0bd930450120b9833",
+    "certificate.json": "7493a8e8cc9257c7088a94c814b3f8f1c0ca9a2fbcc0b9233d123b4c94fd0f4c",
+    "summary.md": "7f97cfe650d0223c0a1a19a3e4b23cb378fa5541d8e613a7220b37569d6fd2f7"
+  }
+}
