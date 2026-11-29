@@ -1,13 +1,13 @@
 key: arXiv-2610-10439
-title: null
-authors: [BWX]
-source: { arxiv: "2610.10439", url: null, version: null }
+title: "Abundance for threefolds in positive characteristic"
+authors: [Fabio Bernasconi, Jakub Witaszek, Zheng Xu]
+source: { arxiv: "2610.10439", url: null, version: "v1" }
 date: 2026-11-26
-posted: null
-status: fresh
+posted: 2026-10-07
+status: reading
 route: R1
 claims: "Abundance for lc 3-folds in characteristic $p>42$."
 node: null
 parts: []
 letters: []
-notes: "Claim C9 of spec 01.3. The status there on 2026-11-26: the authors call it very preliminary; for $5\\le p\\le42$ only the AI manuscript covers the case. Nobody has read the claim for the project yet, and the title field stays empty until the reader role copies it from the source. Spec 01.3 names the authors BWX only. The reader role must copy the full author names from arXiv. The OpenAI part of C9 (family 035) is in claims/openai-math.yaml."
+notes: "Claim C9 of spec 01.3. The status there on 2026-11-26: the authors call it very preliminary; for $5\\le p\\le42$ only the AI manuscript covers the case. The OpenAI part of C9 (family 035) is in claims/openai-math.yaml. Reader, 2026-11-29: the title and the full author names are from arXiv. v1 of 2026-10-07 is the only version. The reader read the abstract, the introduction and the AI disclosure of v1. The words very preliminary are in the AI disclosure. Theorem 1.1 is for lc pairs. The main technical result is Corollary 6.6, and Theorem 1.1 follows from it (Lemma 7.1 and Section 7). The proof uses the companion paper [BWX26], Prime-to-characteristic indices of log Calabi-Yau surfaces, which the authors will publish later. The disclosure says that ChatGPT 5.6 was used for Proposition 5.6 and for a case of Corollary 6.6. The map has no claim node for this result, so the record node stays null; the map node S58 (MMD90YG1TD) is the lc 3-fold MMP in characteristic $p$. First plan: route R1, target O-R1-9. The check is a human audit of the paper against Z. Xu arXiv:2307.03938 and the family 035 manuscript, not a formal check in year 1, because Lean has no MMP in characteristic $p$. The reader wrote no parts, because Corollary 6.6 depends on [BWX26], which is not public, and because O-R1-9 is a human reading. Q10 (have the authors seen the result, and what did they answer?) is not run: no letter is sent, and the 30 days of spec 14.4 start with the letter. Nothing is checked."

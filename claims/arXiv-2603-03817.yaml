@@ -1,13 +1,35 @@
 key: arXiv-2603-03817
-title: null
-authors: [Hu, Liu]
-source: { arxiv: "2603.03817", url: null, version: null }
+title: "Existence of the minimal model program for log canonical generalized pairs"
+authors: [Zhengyu Hu, Jihao Liu]
+source: { arxiv: "2603.03817", url: null, version: "v1" }
 date: 2026-11-26
-posted: null
-status: fresh
+posted: 2026-03-04
+status: reading
 route: R1
 claims: "Flips exist for all lc generalized pairs. The existence of minimal models is equivalent to termination with scaling."
 node: MMQMD68H79
-parts: []
+parts:
+  - id: HL1
+    title: "The MMP for lc generalized pairs from the existence of flips"
+    where: "Theorem 1.2, from Theorem 1.1 and the cone and contraction theorems [CHLX23, Theorem B]"
+    statement: "Let $(X,B,\\mathbf{M})/U$ be a log canonical generalized pair. If every $(K_X+B+\\mathbf{M}_X)$-flipping contraction over $U$ has a flip, then one can run a $(K_X+B+\\mathbf{M}_X)$-MMP over $U$."
+    node: MMQMD68H79
+    hypotheses: ["Theorem 1.1: the flip of each lc generalized flipping contraction exists", "the cone and contraction theorems for lc generalized pairs [CHLX23, Theorem B]"]
+    cost: 2
+    status: proposed
+  - id: HL2
+    title: "The rational decomposition behind the LD condition"
+    where: "Definition 3.1 and Lemma 3.2, the implication (1) to (2)"
+    statement: "Let $c\\in\\mathbb{R}^m$ and let $V$ be its rational envelope, the smallest affine subspace defined over $\\mathbb{Q}$ that contains $c$. For each open neighbourhood $V_0$ of $c$ in $V$ there are rational points $v_1,\\dots,v_k\\in V_0$ with $k=\\dim V+1$ and real numbers $a_1,\\dots,a_k\\in(0,1]$, linearly independent over $\\mathbb{Q}$, with $\\sum a_i=1$ and $\\sum a_iv_i=c$."
+    cost: 2
+    status: proposed
+  - id: HL3
+    title: "Termination or a positive limit of the scaling numbers"
+    where: "Theorem 5.2(2)"
+    statement: "Let $\\mathcal{A}/U$ be an lc generalized pair and $C\\ge0$ an $\\mathbb{R}$-divisor with $(\\mathcal{A},C)$ lc, and run a $K_{\\mathcal{A}}$-MMP over $U$ with scaling of $C$, with scaling numbers $\\lambda_i$. Assume that $\\mathcal{A}$ is LD and has a bs-weak lc model over $U$, or that $K_{\\mathcal{A}}$ is not pseudo-effective over $U$, or that $\\mathcal{A}/U$ has a $K$-NQC bs-weak lc model. Then the MMP terminates or $\\lim\\lambda_i>0$."
+    uses: [HL2]
+    hypotheses: ["Theorem 5.2(1): the LD condition is kept along the MMP with scaling", "Lemma 3.6 on LD generalized pairs"]
+    cost: 4
+    status: proposed
 letters: []
-notes: "Claim C5 of spec 01.3. The status there on 2026-11-26: unrefereed. Nobody has read the claim for the project yet, and the title field stays empty until the reader role copies it from the source."
+notes: "Claim C5 of spec 01.3. The status there on 2026-11-26: unrefereed. Reader, 2026-11-29: the title and the full author names are from arXiv. v1 of 2026-03-04 is the only version. The reader read the introduction, Section 3 and Theorem 5.2 of v1. The second claim of spec 01.3 (minimal models are equivalent to termination with scaling) is not in the abstract. The reader found it as Theorem 5.2, which is for LD pairs or under conditions (b) and (c), and which says terminates or $\\lim\\lambda_i>0$. HL3 records this form. First plan: route R1, target O-R1-8, node S27. Check HL2 first: it is linear algebra over $\\mathbb{Q}$ and needs only Mathlib. HL1 is a short reduction to the Lean statement `MinimalModel.GeneralizedLcFlips` of S27, which exists; the cone and contraction theorems are a named hypothesis. HL3 needs bs-weak lc models and the MMP with scaling for generalized pairs, which Lean does not have (it has `GenPair`, `NefPart`, `IsGenLc` and `Program`). Q10 (have the authors seen the result, and what did they answer?) is not run: no letter is sent, and the 30 days of spec 14.4 start with the letter. Nothing is checked."

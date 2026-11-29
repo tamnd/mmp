@@ -1,13 +1,26 @@
 key: arXiv-2611-29683
-title: null
-authors: [Hacon, Wang]
-source: { arxiv: "2611.29683", url: null, version: null }
+title: "Termination of the Kahler MMP with scaling"
+authors: [Christopher Hacon, Pengchao Wang]
+source: { arxiv: "2611.29683", url: null, version: "v1" }
 date: 2026-11-26
 posted: 2026-11-22
-status: fresh
+status: reading
 route: R1
 claims: "Termination of klt flips with scaling for compact Kähler klt pairs, and good minimal models, with two OpenAI manuscripts as input."
 node: null
-parts: []
+parts:
+  - id: HW1
+    title: "The citation map of Corollary 1.2"
+    where: "Corollary 1.2 and its proof; Section 1 and the references [OAI1] to [OAI4]"
+    statement: "Corollary 1.2 (a compact Kähler klt pair with $K_X+B$ pseudo-effective has a good minimal model) uses exactly: Theorem 1.1, the strong $\\mathbb{Q}$-factorialization [HLX26, Theorem 3.2], [OAI3, Theorem 1.2] for the semiampleness of a nef $K_X+B$, and [OAI4, Theorem 1.2] or [HPS18, Theorem 1.1] for [OAI3, Assumption 1.1]. [OAI1] and [OAI2] are cited in the introduction and named in the arXiv comment; a check must find where the proof of Theorem 1.1 uses them."
+    cost: 1
+    status: proposed
+  - id: HW2
+    title: "The bounded Cartier index and the vanishing give termination"
+    where: "Section 1.1, the reduction of Theorem 1.1 to Proposition 1.4 and the vanishing (1.1)"
+    statement: "Let $X\\dashrightarrow X_1\\dashrightarrow X_2\\dashrightarrow\\cdots$ be an infinite $(K_X+B)$-MMP with scaling of $\\omega$ in which each $\\psi_i$ is a flip for $i\\gg0$, with flipping contractions $f_i:X_i\\to Z_i$. Assume that $R(K_{X_i}+B_i)$ is Cartier for all $i$ (Proposition 1.4), and that $R^jf_{i*}\\mathcal{O}_{X_i}(m_j(K_{X_i}+B_i))=0$ for $0<j\\le n$ and $m_j=R+RNj$ for $i\\gg0$ (1.1). Then $\\mathcal{O}_{X_i}(R(K_{X_i}+B_i))$ is $f_i$-generated, which contradicts the $f_i$-ampleness of $-(K_{X_i}+B_i)$."
+    hypotheses: ["Kollár's effective basepoint-freeness [Fuj22, Theorem 6.4], which gives $N$ depending only on $\\dim X$", "Castelnuovo-Mumford regularity [Laz04, Example 1.8.24]", "[HX26, Theorem 1.5] and [HX26, Theorem 5.16(2)]: $\\lim\\lambda_i=0$, and the case $K_X+B$ not pseudo-effective", "Proposition 1.4 and Proposition 3.1 with (3.5) for the vanishing (1.1)"]
+    cost: 3
+    status: proposed
 letters: []
-notes: "Claim C10 of spec 01.3. The status there on 2026-11-26: unrefereed; its Corollary 1.2 rests on C3. Nobody has read the claim for the project yet, and the title field stays empty until the reader role copies it from the source."
+notes: "Claim C10 of spec 01.3. The status there on 2026-11-26: unrefereed; its Corollary 1.2 rests on C3. Reader, 2026-11-29: the title and the full author names are from arXiv; arXiv writes Kahler without the umlaut in the title. v1 of 2026-11-22 is the only version. The arXiv comment says that the main result is based on the AI generated papers [OAI1] and [OAI2] and was obtained with the aid of ChatGPT. The reader read the introduction, the proof of Corollary 1.2 and the references of v1. The paper cites four OpenAI manuscripts: [OAI1] Minimal models and Mori fibre spaces for generalized log canonical Q-pairs (family 036, 2026-09-24); [OAI2] Finite ordinary minimal model programs on compact Kähler fourfolds (family 056, 2026-10-06); [OAI3] Log abundance for compact Kähler spaces under logarithmic Iitaka subadditivity (family 034, 2026-10-06); [OAI4] Log abundance in characteristic zero (family 034, 2026-09-24). The two inputs of Corollary 1.2 are [OAI3] and [OAI4], both of family 034, so the dependency on C3 in spec 01.3 matches. The map has no claim node for this result, so the record node stays null. First plan: route R1, target O-R1-11, the citation audit. Check HW1 first: it is a paper reading of the cited statements in claims/openai-math.yaml (family 034) and needs no Lean. HW2 needs Kähler spaces and relative vanishing, which Lean does not have, so it is a paper reading. Q10 (have the authors seen the result, and what did they answer?) is not run: no letter is sent, and the 30 days of spec 14.4 start with the letter. Nothing is checked."

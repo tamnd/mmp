@@ -1,13 +1,21 @@
 key: arXiv-2508-19215
-title: null
-authors: [BFMT]
+title: "Baily-Borel compactifications of period images and the b-semiampleness conjecture"
+authors: [Benjamin Bakker, Stefano Filipazzi, Mirko Mauri, Jacob Tsimerman]
 source: { arxiv: "2508.19215", url: null, version: "v2" }
 date: 2026-11-26
-posted: null
-status: fresh
+posted: 2025-08-26
+status: reading
 route: R1
 claims: "The b-semiampleness conjecture of Prokhorov and Shokurov."
 node: MMRXDSNJQ7
-parts: []
+parts:
+  - id: BFMT1
+    title: "b-semiampleness from the Hodge semiampleness theorem"
+    where: "Theorem 1.5, from Theorem 1.6 (Theorem 4.1) and Theorem 6.28"
+    statement: "Let $f:(Y,\\Delta)\\to X$ be an lc-trivial fibration such that $\\Delta$ is effective over the generic point of $X$. Then the moduli part $\\mathbf{M}$ is b-semiample."
+    node: MMRXDSNJQ7
+    hypotheses: ["Theorem 1.6 (Theorem 4.1): on a proper log smooth algebraic space, the Hodge bundle of a polarizable integral pure CY variation of Hodge structures with unipotent local monodromy is semiample if it is integrable and has torsion combinatorial monodromy", "Theorem 6.28: on a suitable alteration of the base, the moduli part is the Schmid extension of the lowest Hodge filtration piece", "the verification, from the geometry of log Calabi-Yau pairs, that the Hodge bundle of an lc-trivial fibration is integrable and has torsion combinatorial monodromy"]
+    cost: 4
+    status: proposed
 letters: []
-notes: "Claim C13 of spec 01.3. The status there on 2026-11-26: strong human paper; the referee status is not checked. Nobody has read the claim for the project yet, and the title field stays empty until the reader role copies it from the source. Spec 01.3 gives v2 of 2025-12-18 and names the authors BFMT only. The reader role must copy the full author names from arXiv. The second preprint of C13 is claims/arXiv-2611-12744.yaml."
+notes: "Claim C13 of spec 01.3. The status there on 2026-11-26: strong human paper; the referee status is not checked. The second preprint of C13 is claims/arXiv-2611-12744.yaml. Reader, 2026-11-29: the title and the full author names are from arXiv. v1 is of 2025-08-26 and v2 of 2025-12-18. Spec 01.3 gives v2 of 2025-12-18, which is the v2 date and not the first posting date. The reader read the abstract and the introduction of v2 only; the part is from the introduction. First plan: route R1, target the node S47. BFMT1 states the reduction of Theorem 1.5 to the Hodge theorem. The Lean statement `MinimalModel.BSemiampleness` of S47 exists. Variations of Hodge structures, Schmid extensions and o-minimal GAGA are not in Lean, so a check of BFMT1 is a paper reading of the proof of Theorem 1.5, with the Hodge inputs as named hypotheses. Q10 (have the authors seen the result, and what did they answer?) is not run: no letter is sent, and the 30 days of spec 14.4 start with the letter. Nothing is checked."

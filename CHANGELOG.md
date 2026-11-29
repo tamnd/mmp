@@ -6,6 +6,7 @@ Each release has a section. The newest release is first.
 
 ### Added
 
+- The reader role wrote the claim records of spec 01.3 in `claims/`. Each record has the title, the full author names, the current version and the first posting date from arXiv or from the public repository. Each record has the status `reading` and a first plan in its notes, except the withdrawn Landi record. The plans give 25 parts with the status `proposed`, from the sections that the reader read. Nothing is checked. The record of arXiv:2611.12744 now has the node S47, as its notes said.
 - `audit/axiom-mmp/A5-reading/` has the draft A5 reports of the auditor role for the first 16 items of spec 04.3: variety, normal, prime divisor, Q-divisor, K_X, discrepancy, lc, nef on curves, the cone of curves, extremal ray, contraction, flip, divisorial contraction, Mori fibre space, `Program` and `IsMaximal`. Each report quotes the Lean text at commit 1f9ade3670, states the textbook definition, lists the differences and proposes a verdict. No reader has signed a report. Two readers must sign each one (F6). `audit/axiom-mmp/definitions.yaml` is a partial definition index of these items, made by hand until A4 makes it from the build. `audit/axiom-mmp/findings/1.yaml` is a draft finding on Q-factoriality in `Program`, with no severity. `records/audit.json` has A5 in progress.
 
 ## v0.0.16 - 2026-11-29
