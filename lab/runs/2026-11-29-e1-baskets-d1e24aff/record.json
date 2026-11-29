@@ -1,0 +1,44 @@
+{
+  "id": "2026-11-29-e1-baskets-d1e24aff",
+  "name": "e1-baskets",
+  "experiment": "E1",
+  "question": "Does an independent basket search with exact arithmetic give the baskets of Chen and Chen with delta >= 13 and vol >= 1/1680 (arXiv:1302.0374 v4), and the counts of Section 3 of Bie, Du and Yu for 1/1680 <= vol < 1/420 (arXiv:2611.12786 v1)?",
+  "spec": "lab/specs/e1-baskets.yaml",
+  "spec_sha256": "d1e24affab1962ed3aad824a44f36457bd80de5260099d54c542326838ebff07",
+  "node": null,
+  "tool": "python3",
+  "tool_version": "3.14.8",
+  "script": "lab/code/e1_baskets.py",
+  "script_sha256": "8bb1f9340072d3936898a0f081adbf2eeddf06b37f00cd2a3520ee2eee2fe237",
+  "container": "none",
+  "network": false,
+  "seed": 0,
+  "host": "darwin/arm64",
+  "started": "2026-11-29T18:19:30Z",
+  "wall_seconds": 172.5,
+  "result": "mismatch: 12 of 64 numbers disagree with the papers",
+  "mismatches": 12,
+  "gaps": 0,
+  "checks": 64,
+  "partial": 0,
+  "inputs": {
+    "chi_a_full": [
+      0,
+      9
+    ],
+    "chi_a_level12": [
+      8,
+      60
+    ],
+    "chi_b": [
+      2,
+      3
+    ],
+    "bdy_bundle_sha256": "71f970392c25b69c4434b2d13d099b57e293429a3a325e563e07311793ea6c27"
+  },
+  "files": {
+    "checks.json": "d8c32af668f7021d9c0a7cf0f09422c877f8609ef3f06504043e7fc4681e801f",
+    "certificate.json": "b47d3119aa400c670d48eda21b994536c6cb06da6cc3210c35dc442cc42201e3",
+    "summary.md": "1f3af03875b090e9d806b160f08750a5f05aa516fee3797172ca22f5756d375c"
+  }
+}
