@@ -4,6 +4,12 @@ Each release has a section. The newest release is first.
 
 ## Unreleased
 
+## v0.0.16 - 2026-11-29
+
+### Changed
+
+- `records/lean.json` is the record of the build of mmp-lean v0.0.16 at commit 817054a.
+
 ## v0.0.15 - 2026-11-29
 
 ### Changed
