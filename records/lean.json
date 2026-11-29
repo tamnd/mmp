@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/tamnd/mmp-lean",
-  "commit": "817054a270b0e9cce7b4248b4a1baeb219936354",
+  "commit": "554b54cb6f1ac7fc39f0cd0fcbdbdccafaab24f5",
   "toolchain": "4.35.0",
   "mathlib": "v4.35.0",
   "built": "2026-11-29",
@@ -53,6 +53,276 @@
       "kind": "def",
       "file": "MinimalModel/Statements/Abundance.lean",
       "line": 38,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "(k : Type u) → [inst : Field k] → [IsAlgClosed k] → [CharZero k] → Prop"
+    },
+    "MinimalModel.AlgIntFoliation": {
+      "kind": "inductive",
+      "file": "MinimalModel/Statements/Foliations.lean",
+      "line": 37,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{k : Type u} → [inst : Field k] → MinimalModel.NormalVariety k → Type u"
+    },
+    "MinimalModel.AlgIntFoliation.Form": {
+      "kind": "def",
+      "file": "MinimalModel/Statements/Foliations.lean",
+      "line": 50,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{k : Type u} → [inst : Field k] → {X : MinimalModel.NormalVariety k} → MinimalModel.AlgIntFoliation X → Type u"
+    },
+    "MinimalModel.AlgIntFoliation.FormOrd": {
+      "kind": "def",
+      "file": "MinimalModel/Statements/Foliations.lean",
+      "line": 63,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{k : Type u} →\n  [inst : Field k] →\n    {X : MinimalModel.NormalVariety k} →\n      (F : MinimalModel.AlgIntFoliation X) → Valuation (MinimalModel.FF X) MinimalModel.VZ → F.Form → ℤ → Prop"
+    },
+    "MinimalModel.AlgIntFoliation.IsDivOfForm": {
+      "kind": "def",
+      "file": "MinimalModel/Statements/Foliations.lean",
+      "line": 58,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{k : Type u} →\n  [inst : Field k] →\n    {X : MinimalModel.NormalVariety k} → (F : MinimalModel.AlgIntFoliation X) → MinimalModel.Divisor ℤ X → F.Form → Prop"
+    },
+    "MinimalModel.AlgIntFoliation.L": {
+      "kind": "def",
+      "file": "MinimalModel/Statements/Foliations.lean",
+      "line": 40,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{k : Type u} →\n  [inst : Field k] →\n    {X : MinimalModel.NormalVariety k} → MinimalModel.AlgIntFoliation X → IntermediateField k (MinimalModel.FF X)"
+    },
+    "MinimalModel.AlgIntFoliation.ctorIdx": {
+      "kind": "def",
+      "file": "MinimalModel/Statements/Foliations.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{k : Type u} → {inst : Field k} → {X : MinimalModel.NormalVariety k} → MinimalModel.AlgIntFoliation X → ℕ"
+    },
+    "MinimalModel.AlgIntFoliation.formLattice": {
+      "kind": "def",
+      "file": "MinimalModel/Statements/Foliations.lean",
+      "line": 53,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{k : Type u} →\n  [inst : Field k] →\n    {X : MinimalModel.NormalVariety k} →\n      (F : MinimalModel.AlgIntFoliation X) → Subring (MinimalModel.FF X) → AddSubgroup F.Form"
+    },
+    "MinimalModel.AlgIntFoliation.isAlgClosed": {
+      "kind": "theorem",
+      "file": "MinimalModel/Statements/Foliations.lean",
+      "line": 41,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] {X : MinimalModel.NormalVariety k} (self : MinimalModel.AlgIntFoliation X)\n  (x : MinimalModel.FF X), IsAlgebraic (↥self.L) x → x ∈ self.L"
+    },
+    "MinimalModel.AlgIntFoliation.lattice_of_eq_zero": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/Foliations.lean",
+      "line": 48,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {K : Type u_1} {M : Type u_2} [inst : Field K] [inst_1 : AddCommGroup M] [inst_2 : Module K M] (n : ℕ),\n  n = 0 →\n    ∀ (d : K → M) (O : Subring K) (g : K),\n      ((exteriorPower.ιMulti K n) fun x =\u003e 0) ≠ 0 ∧\n        ((g • (exteriorPower.ιMulti K n) fun x =\u003e 0) ∈\n            AddSubgroup.closure\n              {ω | ∃ h ∈ O, ∃ a, (∀ (i : Fin n), a i ∈ O) ∧ ω = h • (exteriorPower.ιMulti K n) fun i =\u003e d (a i)} ↔\n          g ∈ O)"
+    },
+    "MinimalModel.AlgIntFoliation.mk.inj": {
+      "kind": "theorem",
+      "file": "MinimalModel/Statements/Foliations.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} {inst : Field k} {X : MinimalModel.NormalVariety k} {L : IntermediateField k (MinimalModel.FF X)}\n  {isAlgClosed : ∀ (x : MinimalModel.FF X), IsAlgebraic (↥L) x → x ∈ L} {L_1 : IntermediateField k (MinimalModel.FF X)}\n  {isAlgClosed_1 : ∀ (x : MinimalModel.FF X), IsAlgebraic (↥L_1) x → x ∈ L_1},\n  { L := L, isAlgClosed := isAlgClosed } = { L := L_1, isAlgClosed := isAlgClosed_1 } → L = L_1"
+    },
+    "MinimalModel.AlgIntFoliation.mk.injEq": {
+      "kind": "theorem",
+      "file": "MinimalModel/Statements/Foliations.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] {X : MinimalModel.NormalVariety k} (L : IntermediateField k (MinimalModel.FF X))\n  (isAlgClosed : ∀ (x : MinimalModel.FF X), IsAlgebraic (↥L) x → x ∈ L) (L_1 : IntermediateField k (MinimalModel.FF X))\n  (isAlgClosed_1 : ∀ (x : MinimalModel.FF X), IsAlgebraic (↥L_1) x → x ∈ L_1),\n  ({ L := L, isAlgClosed := isAlgClosed } = { L := L_1, isAlgClosed := isAlgClosed_1 }) = (L = L_1)"
+    },
+    "MinimalModel.AlgIntFoliation.mk.sizeOf_spec": {
+      "kind": "theorem",
+      "file": "MinimalModel/Statements/Foliations.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] {X : MinimalModel.NormalVariety k} [inst_1 : SizeOf k]\n  (L : IntermediateField k (MinimalModel.FF X)) (isAlgClosed : ∀ (x : MinimalModel.FF X), IsAlgebraic (↥L) x → x ∈ L),\n  sizeOf { L := L, isAlgClosed := isAlgClosed } = 1 + sizeOf L"
+    },
+    "MinimalModel.AlgIntFoliation.noConfusionType": {
+      "kind": "def",
+      "file": "MinimalModel/Statements/Foliations.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "Sort u_1 →\n  {k : Type u} →\n    [inst : Field k] →\n      {X : MinimalModel.NormalVariety k} →\n        MinimalModel.AlgIntFoliation X →\n          {k' : Type u} →\n            [inst' : Field k'] → {X' : MinimalModel.NormalVariety k'} → MinimalModel.AlgIntFoliation X' → Sort u_1"
+    },
+    "MinimalModel.AlgIntFoliation.points": {
+      "kind": "def",
+      "file": "MinimalModel/Fidelity/Foliations.lean",
+      "line": 36,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{k : Type u} → [inst : Field k] → (X : MinimalModel.NormalVariety k) → MinimalModel.AlgIntFoliation X"
+    },
+    "MinimalModel.AlgIntFoliation.pointsCanonical": {
+      "kind": "def",
+      "file": "MinimalModel/Fidelity/Foliations.lean",
+      "line": 104,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{k : Type u} →\n  [inst : Field k] →\n    (X : MinimalModel.NormalVariety k) → MinimalModel.FoliationCanonicalDivisor (MinimalModel.AlgIntFoliation.points X)"
+    },
+    "MinimalModel.AlgIntFoliation.points_formOrd": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/Foliations.lean",
+      "line": 98,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] {X : MinimalModel.NormalVariety k} (v : Valuation (MinimalModel.FF X) MinimalModel.VZ),\n  (MinimalModel.AlgIntFoliation.points X).FormOrd v (MinimalModel.AlgIntFoliation.points X).zeroForm 0"
+    },
+    "MinimalModel.AlgIntFoliation.points_isDivOfForm": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/Foliations.lean",
+      "line": 92,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] {X : MinimalModel.NormalVariety k},\n  (MinimalModel.AlgIntFoliation.points X).IsDivOfForm 0 (MinimalModel.AlgIntFoliation.points X).zeroForm"
+    },
+    "MinimalModel.AlgIntFoliation.points_rank": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/Foliations.lean",
+      "line": 39,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] {X : MinimalModel.NormalVariety k}, (MinimalModel.AlgIntFoliation.points X).rank = 0"
+    },
+    "MinimalModel.AlgIntFoliation.points_smul_mem_formLattice": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/Foliations.lean",
+      "line": 87,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] {X : MinimalModel.NormalVariety k} (O : Subring (MinimalModel.FF X))\n  (g : MinimalModel.FF X),\n  g • (MinimalModel.AlgIntFoliation.points X).zeroForm ∈ (MinimalModel.AlgIntFoliation.points X).formLattice O ↔ g ∈ O"
+    },
+    "MinimalModel.AlgIntFoliation.points_zeroForm_ne_zero": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/Foliations.lean",
+      "line": 83,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] {X : MinimalModel.NormalVariety k}, (MinimalModel.AlgIntFoliation.points X).zeroForm ≠ 0"
+    },
+    "MinimalModel.AlgIntFoliation.rank": {
+      "kind": "def",
+      "file": "MinimalModel/Statements/Foliations.lean",
+      "line": 47,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{k : Type u} → [inst : Field k] → {X : MinimalModel.NormalVariety k} → MinimalModel.AlgIntFoliation X → ℕ"
+    },
+    "MinimalModel.AlgIntFoliation.zeroForm": {
+      "kind": "def",
+      "file": "MinimalModel/Fidelity/Foliations.lean",
+      "line": 45,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{k : Type u} → [inst : Field k] → {X : MinimalModel.NormalVariety k} → (F : MinimalModel.AlgIntFoliation X) → F.Form"
+    },
+    "MinimalModel.AlgIntFoliationMMP": {
+      "kind": "def",
+      "file": "MinimalModel/Statements/OtherSettings.lean",
+      "line": 35,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "(k : Type u) → [inst : Field k] → [IsAlgClosed k] → [CharZero k] → Prop"
+    },
+    "MinimalModel.AlgIntFoliationMMP.exists_mfs": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/Foliations.lean",
+      "line": 132,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] {A : MinimalModel.FoliatedModel k},\n  (∀ (model : ℕ → MinimalModel.FoliatedModel k) (C : (i : ℕ) → MinimalModel.Divisor ℝ (model i).X),\n      model 0 = A →\n        MinimalModel.IsAmple (C 0) →\n          (¬∀ (i : ℕ), MinimalModel.IsFoliatedScalingStep (model i) (model (i + 1)) (C i) (C (i + 1))) ∧\n            ∀ (n : ℕ),\n              (∀ i \u003c n, MinimalModel.IsFoliatedScalingStep (model i) (model (i + 1)) (C i) (C (i + 1))) →\n                MinimalModel.IsFoliatedMoriFibreSpace (model n) ∨\n                  ∃ B C', MinimalModel.IsFoliatedScalingStep (model n) B (C n) C') →\n    ∃ n model C,\n      model 0 = A ∧\n        MinimalModel.IsAmple (C 0) ∧\n          (∀ i \u003c n, MinimalModel.IsFoliatedScalingStep (model i) (model (i + 1)) (C i) (C (i + 1))) ∧\n            MinimalModel.IsFoliatedMoriFibreSpace (model n)"
+    },
+    "MinimalModel.AlgIntFoliationMMPPseff": {
+      "kind": "def",
+      "file": "MinimalModel/Fidelity/Foliations.lean",
+      "line": 213,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -244,7 +514,7 @@
     "MinimalModel.CharP3foldLcMMP": {
       "kind": "def",
       "file": "MinimalModel/Statements/OtherSettings.lean",
-      "line": 26,
+      "line": 29,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -778,6 +1048,591 @@
         "propext"
       ],
       "type": "∀ {k : Type u} [inst : Field k] {V : MinimalModel.NormalVariety k}\n  {motive :\n    (X : MinimalModel.NormalVariety k) →\n      (a : MinimalModel.Pair X) →\n        (a_1 : X.toScheme ⟶ V.toScheme) →\n          (Y : MinimalModel.NormalVariety k) →\n            (a_2 : Y.toScheme ⟶ V.toScheme) →\n              (a_3 : MinimalModel.FF Y ≃ₐ[k] MinimalModel.FF X) → MinimalModel.FlopChain V X a a_1 Y a_2 a_3 → Prop}\n  {X : MinimalModel.NormalVariety k} {a : MinimalModel.Pair X} {a_1 : X.toScheme ⟶ V.toScheme}\n  {Y : MinimalModel.NormalVariety k} {a_2 : Y.toScheme ⟶ V.toScheme} {a_3 : MinimalModel.FF Y ≃ₐ[k] MinimalModel.FF X}\n  (t : MinimalModel.FlopChain V X a a_1 Y a_2 a_3),\n  (∀ (X : MinimalModel.NormalVariety k) (a : MinimalModel.Pair X) (a_4 : X.toScheme ⟶ V.toScheme)\n      (Y : MinimalModel.NormalVariety k) (a_5 : Y.toScheme ⟶ V.toScheme)\n      (a_6 : MinimalModel.FF Y ≃ₐ[k] MinimalModel.FF X) (t : MinimalModel.FlopChain V X a a_4 Y a_5 a_6),\n      MinimalModel.FlopChain.below t → motive X a a_4 Y a_5 a_6 t) →\n    motive X a a_1 Y a_2 a_3 t"
+    },
+    "MinimalModel.FoliatedLogDiscrepancyIs": {
+      "kind": "def",
+      "file": "MinimalModel/Statements/Foliations.lean",
+      "line": 93,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{k : Type u} →\n  [inst : Field k] →\n    {X : MinimalModel.NormalVariety k} →\n      MinimalModel.FoliatedPair X → Valuation (MinimalModel.FF X) MinimalModel.VZ → ℝ → Prop"
+    },
+    "MinimalModel.FoliatedModel": {
+      "kind": "inductive",
+      "file": "MinimalModel/Statements/Foliations.lean",
+      "line": 107,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "(k : Type u) → [Field k] → Type (u + 1)"
+    },
+    "MinimalModel.FoliatedModel.I": {
+      "kind": "def",
+      "file": "MinimalModel/Statements/Foliations.lean",
+      "line": 114,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{k : Type u} → [inst : Field k] → (self : MinimalModel.FoliatedModel k) → MinimalModel.IntersectionData self.X"
+    },
+    "MinimalModel.FoliatedModel.P": {
+      "kind": "def",
+      "file": "MinimalModel/Statements/Foliations.lean",
+      "line": 112,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{k : Type u} → [inst : Field k] → (self : MinimalModel.FoliatedModel k) → MinimalModel.FoliatedPair self.X"
+    },
+    "MinimalModel.FoliatedModel.X": {
+      "kind": "def",
+      "file": "MinimalModel/Statements/Foliations.lean",
+      "line": 110,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{k : Type u} → [inst : Field k] → MinimalModel.FoliatedModel k → MinimalModel.NormalVariety k"
+    },
+    "MinimalModel.FoliatedModel.ctorIdx": {
+      "kind": "def",
+      "file": "MinimalModel/Statements/Foliations.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{k : Type u} → {inst : Field k} → MinimalModel.FoliatedModel k → ℕ"
+    },
+    "MinimalModel.FoliatedModel.mk.inj": {
+      "kind": "theorem",
+      "file": "MinimalModel/Statements/Foliations.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} {inst : Field k} {X : MinimalModel.NormalVariety k} {P : MinimalModel.FoliatedPair X}\n  {I : MinimalModel.IntersectionData X} {projective : MinimalModel.IsProjective X} {X_1 : MinimalModel.NormalVariety k}\n  {P_1 : MinimalModel.FoliatedPair X_1} {I_1 : MinimalModel.IntersectionData X_1}\n  {projective_1 : MinimalModel.IsProjective X_1},\n  { X := X, P := P, I := I, projective := projective } = { X := X_1, P := P_1, I := I_1, projective := projective_1 } →\n    X = X_1 ∧ P ≍ P_1 ∧ I ≍ I_1"
+    },
+    "MinimalModel.FoliatedModel.mk.injEq": {
+      "kind": "theorem",
+      "file": "MinimalModel/Statements/Foliations.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] (X : MinimalModel.NormalVariety k) (P : MinimalModel.FoliatedPair X)\n  (I : MinimalModel.IntersectionData X) (projective : MinimalModel.IsProjective X) (X_1 : MinimalModel.NormalVariety k)\n  (P_1 : MinimalModel.FoliatedPair X_1) (I_1 : MinimalModel.IntersectionData X_1)\n  (projective_1 : MinimalModel.IsProjective X_1),\n  ({ X := X, P := P, I := I, projective := projective } =\n      { X := X_1, P := P_1, I := I_1, projective := projective_1 }) =\n    (X = X_1 ∧ P ≍ P_1 ∧ I ≍ I_1)"
+    },
+    "MinimalModel.FoliatedModel.mk.sizeOf_spec": {
+      "kind": "theorem",
+      "file": "MinimalModel/Statements/Foliations.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] [inst_1 : SizeOf k] (X : MinimalModel.NormalVariety k) (P : MinimalModel.FoliatedPair X)\n  (I : MinimalModel.IntersectionData X) (projective : MinimalModel.IsProjective X),\n  sizeOf { X := X, P := P, I := I, projective := projective } = 1 + sizeOf X + sizeOf P + sizeOf I + sizeOf projective"
+    },
+    "MinimalModel.FoliatedModel.noConfusionType": {
+      "kind": "def",
+      "file": "MinimalModel/Statements/Foliations.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "Sort u_1 →\n  {k : Type u} →\n    [inst : Field k] →\n      MinimalModel.FoliatedModel k → {k' : Type u} → [inst' : Field k'] → MinimalModel.FoliatedModel k' → Sort u_1"
+    },
+    "MinimalModel.FoliatedModel.projective": {
+      "kind": "theorem",
+      "file": "MinimalModel/Statements/Foliations.lean",
+      "line": 115,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] (self : MinimalModel.FoliatedModel k), MinimalModel.IsProjective self.X"
+    },
+    "MinimalModel.FoliatedPair": {
+      "kind": "inductive",
+      "file": "MinimalModel/Statements/Foliations.lean",
+      "line": 79,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{k : Type u} → [inst : Field k] → MinimalModel.NormalVariety k → Type u"
+    },
+    "MinimalModel.FoliatedPair.B": {
+      "kind": "def",
+      "file": "MinimalModel/Statements/Foliations.lean",
+      "line": 86,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{k : Type u} →\n  [inst : Field k] → {X : MinimalModel.NormalVariety k} → MinimalModel.FoliatedPair X → MinimalModel.Divisor ℝ X"
+    },
+    "MinimalModel.FoliatedPair.F": {
+      "kind": "def",
+      "file": "MinimalModel/Statements/Foliations.lean",
+      "line": 82,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{k : Type u} →\n  [inst : Field k] → {X : MinimalModel.NormalVariety k} → MinimalModel.FoliatedPair X → MinimalModel.AlgIntFoliation X"
+    },
+    "MinimalModel.FoliatedPair.K": {
+      "kind": "def",
+      "file": "MinimalModel/Statements/Foliations.lean",
+      "line": 84,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{k : Type u} →\n  [inst : Field k] →\n    {X : MinimalModel.NormalVariety k} →\n      (self : MinimalModel.FoliatedPair X) → MinimalModel.FoliationCanonicalDivisor self.F"
+    },
+    "MinimalModel.FoliatedPair.KFB": {
+      "kind": "def",
+      "file": "MinimalModel/Statements/Foliations.lean",
+      "line": 90,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{k : Type u} →\n  [inst : Field k] → {X : MinimalModel.NormalVariety k} → MinimalModel.FoliatedPair X → MinimalModel.Divisor ℝ X"
+    },
+    "MinimalModel.FoliatedPair.ctorIdx": {
+      "kind": "def",
+      "file": "MinimalModel/Statements/Foliations.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{k : Type u} → {inst : Field k} → {X : MinimalModel.NormalVariety k} → MinimalModel.FoliatedPair X → ℕ"
+    },
+    "MinimalModel.FoliatedPair.mk.inj": {
+      "kind": "theorem",
+      "file": "MinimalModel/Statements/Foliations.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} {inst : Field k} {X : MinimalModel.NormalVariety k} {F : MinimalModel.AlgIntFoliation X}\n  {K : MinimalModel.FoliationCanonicalDivisor F} {B : MinimalModel.Divisor ℝ X} {nonneg : 0 ≤ B}\n  {rCartier : MinimalModel.IsRCartier (K.K.toReal + B)} {F_1 : MinimalModel.AlgIntFoliation X}\n  {K_1 : MinimalModel.FoliationCanonicalDivisor F_1} {B_1 : MinimalModel.Divisor ℝ X} {nonneg_1 : 0 ≤ B_1}\n  {rCartier_1 : MinimalModel.IsRCartier (K_1.K.toReal + B_1)},\n  { F := F, K := K, B := B, nonneg := nonneg, rCartier := rCartier } =\n      { F := F_1, K := K_1, B := B_1, nonneg := nonneg_1, rCartier := rCartier_1 } →\n    F = F_1 ∧ K ≍ K_1 ∧ B = B_1"
+    },
+    "MinimalModel.FoliatedPair.mk.injEq": {
+      "kind": "theorem",
+      "file": "MinimalModel/Statements/Foliations.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] {X : MinimalModel.NormalVariety k} (F : MinimalModel.AlgIntFoliation X)\n  (K : MinimalModel.FoliationCanonicalDivisor F) (B : MinimalModel.Divisor ℝ X) (nonneg : 0 ≤ B)\n  (rCartier : MinimalModel.IsRCartier (K.K.toReal + B)) (F_1 : MinimalModel.AlgIntFoliation X)\n  (K_1 : MinimalModel.FoliationCanonicalDivisor F_1) (B_1 : MinimalModel.Divisor ℝ X) (nonneg_1 : 0 ≤ B_1)\n  (rCartier_1 : MinimalModel.IsRCartier (K_1.K.toReal + B_1)),\n  ({ F := F, K := K, B := B, nonneg := nonneg, rCartier := rCartier } =\n      { F := F_1, K := K_1, B := B_1, nonneg := nonneg_1, rCartier := rCartier_1 }) =\n    (F = F_1 ∧ K ≍ K_1 ∧ B = B_1)"
+    },
+    "MinimalModel.FoliatedPair.mk.sizeOf_spec": {
+      "kind": "theorem",
+      "file": "MinimalModel/Statements/Foliations.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] {X : MinimalModel.NormalVariety k} [inst_1 : SizeOf k]\n  (F : MinimalModel.AlgIntFoliation X) (K : MinimalModel.FoliationCanonicalDivisor F) (B : MinimalModel.Divisor ℝ X)\n  (nonneg : 0 ≤ B) (rCartier : MinimalModel.IsRCartier (K.K.toReal + B)),\n  sizeOf { F := F, K := K, B := B, nonneg := nonneg, rCartier := rCartier } = 1 + sizeOf F + sizeOf K + sizeOf B"
+    },
+    "MinimalModel.FoliatedPair.noConfusionType": {
+      "kind": "def",
+      "file": "MinimalModel/Statements/Foliations.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "Sort u_1 →\n  {k : Type u} →\n    [inst : Field k] →\n      {X : MinimalModel.NormalVariety k} →\n        MinimalModel.FoliatedPair X →\n          {k' : Type u} →\n            [inst' : Field k'] → {X' : MinimalModel.NormalVariety k'} → MinimalModel.FoliatedPair X' → Sort u_1"
+    },
+    "MinimalModel.FoliatedPair.nonneg": {
+      "kind": "theorem",
+      "file": "MinimalModel/Statements/Foliations.lean",
+      "line": 87,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] {X : MinimalModel.NormalVariety k} (self : MinimalModel.FoliatedPair X), 0 ≤ self.B"
+    },
+    "MinimalModel.FoliatedPair.rCartier": {
+      "kind": "theorem",
+      "file": "MinimalModel/Statements/Foliations.lean",
+      "line": 88,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] {X : MinimalModel.NormalVariety k} (self : MinimalModel.FoliatedPair X),\n  MinimalModel.IsRCartier (self.K.K.toReal + self.B)"
+    },
+    "MinimalModel.FoliatedStepData": {
+      "kind": "inductive",
+      "file": "MinimalModel/Statements/Foliations.lean",
+      "line": 117,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{k : Type u} → [inst : Field k] → MinimalModel.FoliatedModel k → MinimalModel.FoliatedModel k → Type (u + 1)"
+    },
+    "MinimalModel.FoliatedStepData.IsStrictTransformOf": {
+      "kind": "def",
+      "file": "MinimalModel/Statements/Foliations.lean",
+      "line": 140,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{k : Type u} →\n  [inst : Field k] →\n    {A B : MinimalModel.FoliatedModel k} →\n      MinimalModel.FoliatedStepData A B → MinimalModel.Divisor ℝ A.X → MinimalModel.Divisor ℝ B.X → Prop"
+    },
+    "MinimalModel.FoliatedStepData.Z": {
+      "kind": "def",
+      "file": "MinimalModel/Statements/Foliations.lean",
+      "line": 120,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{k : Type u} →\n  [inst : Field k] →\n    {A B : MinimalModel.FoliatedModel k} → MinimalModel.FoliatedStepData A B → MinimalModel.NormalVariety k"
+    },
+    "MinimalModel.FoliatedStepData.birMap": {
+      "kind": "theorem",
+      "file": "MinimalModel/Statements/Foliations.lean",
+      "line": 137,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] {A B : MinimalModel.FoliatedModel k} (self : MinimalModel.FoliatedStepData A B),\n  MinimalModel.IsBirMapOver self.f self.g self.σ"
+    },
+    "MinimalModel.FoliatedStepData.birational_f": {
+      "kind": "theorem",
+      "file": "MinimalModel/Statements/Foliations.lean",
+      "line": 128,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] {A B : MinimalModel.FoliatedModel k} (self : MinimalModel.FoliatedStepData A B),\n  MinimalModel.IsBirationalHom self.f"
+    },
+    "MinimalModel.FoliatedStepData.contraction_f": {
+      "kind": "theorem",
+      "file": "MinimalModel/Statements/Foliations.lean",
+      "line": 127,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] {A B : MinimalModel.FoliatedModel k} (self : MinimalModel.FoliatedStepData A B),\n  MinimalModel.IsContraction self.f"
+    },
+    "MinimalModel.FoliatedStepData.contraction_g": {
+      "kind": "theorem",
+      "file": "MinimalModel/Statements/Foliations.lean",
+      "line": 131,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] {A B : MinimalModel.FoliatedModel k} (self : MinimalModel.FoliatedStepData A B),\n  MinimalModel.IsContraction self.g"
+    },
+    "MinimalModel.FoliatedStepData.ctorIdx": {
+      "kind": "def",
+      "file": "MinimalModel/Statements/Foliations.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{k : Type u} → {inst : Field k} → {A B : MinimalModel.FoliatedModel k} → MinimalModel.FoliatedStepData A B → ℕ"
+    },
+    "MinimalModel.FoliatedStepData.extremal": {
+      "kind": "theorem",
+      "file": "MinimalModel/Statements/Foliations.lean",
+      "line": 129,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] {A B : MinimalModel.FoliatedModel k} (self : MinimalModel.FoliatedStepData A B),\n  MinimalModel.IsExtremalContraction A.I self.f"
+    },
+    "MinimalModel.FoliatedStepData.f": {
+      "kind": "def",
+      "file": "MinimalModel/Statements/Foliations.lean",
+      "line": 122,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{k : Type u} →\n  [inst : Field k] →\n    {A B : MinimalModel.FoliatedModel k} → (self : MinimalModel.FoliatedStepData A B) → A.X.toScheme ⟶ self.Z.toScheme"
+    },
+    "MinimalModel.FoliatedStepData.g": {
+      "kind": "def",
+      "file": "MinimalModel/Statements/Foliations.lean",
+      "line": 124,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{k : Type u} →\n  [inst : Field k] →\n    {A B : MinimalModel.FoliatedModel k} → (self : MinimalModel.FoliatedStepData A B) → B.X.toScheme ⟶ self.Z.toScheme"
+    },
+    "MinimalModel.FoliatedStepData.induced": {
+      "kind": "theorem",
+      "file": "MinimalModel/Statements/Foliations.lean",
+      "line": 138,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] {A B : MinimalModel.FoliatedModel k} (self : MinimalModel.FoliatedStepData A B),\n  B.P.F.L = IntermediateField.map (↑self.σ.symm) A.P.F.L"
+    },
+    "MinimalModel.FoliatedStepData.mk.inj": {
+      "kind": "theorem",
+      "file": "MinimalModel/Statements/Foliations.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} {inst : Field k} {A B : MinimalModel.FoliatedModel k} {Z : MinimalModel.NormalVariety k}\n  {f : A.X.toScheme ⟶ Z.toScheme} {g : B.X.toScheme ⟶ Z.toScheme}\n  {over_f : CategoryTheory.CategoryStruct.comp f Z.str = A.X.str}\n  {over_g : CategoryTheory.CategoryStruct.comp g Z.str = B.X.str} {contraction_f : MinimalModel.IsContraction f}\n  {birational_f : MinimalModel.IsBirationalHom f} {extremal : MinimalModel.IsExtremalContraction A.I f}\n  {negative : MinimalModel.IsRAmpleOver (-A.P.KFB) f} {contraction_g : MinimalModel.IsContraction g}\n  {small_g : MinimalModel.IsSmallHom g} {positive : MinimalModel.IsRAmpleOver B.P.KFB g}\n  {strict : ∀ (Q : MinimalModel.PrimeDivisor B.X), ∃ P, f ↑P = g ↑Q ∧ B.P.B Q = A.P.B P}\n  {σ : MinimalModel.FF B.X ≃ₐ[k] MinimalModel.FF A.X} {birMap : MinimalModel.IsBirMapOver f g σ}\n  {induced : B.P.F.L = IntermediateField.map (↑σ.symm) A.P.F.L} {Z_1 : MinimalModel.NormalVariety k}\n  {f_1 : A.X.toScheme ⟶ Z_1.toScheme} {g_1 : B.X.toScheme ⟶ Z_1.toScheme}\n  {over_f_1 : CategoryTheory.CategoryStruct.comp f_1 Z_1.str = A.X.str}\n  {over_g_1 : CategoryTheory.CategoryStruct.comp g_1 Z_1.str = B.X.str}\n  {contraction_f_1 : MinimalModel.IsContraction f_1} {birational_f_1 : MinimalModel.IsBirationalHom f_1}\n  {extremal_1 : MinimalModel.IsExtremalContraction A.I f_1} {negative_1 : MinimalModel.IsRAmpleOver (-A.P.KFB) f_1}\n  {contraction_g_1 : MinimalModel.IsContraction g_1} {small_g_1 : MinimalModel.IsSmallHom g_1}\n  {positive_1 : MinimalModel.IsRAmpleOver B.P.KFB g_1}\n  {strict_1 : ∀ (Q : MinimalModel.PrimeDivisor B.X), ∃ P, f_1 ↑P = g_1 ↑Q ∧ B.P.B Q = A.P.B P}\n  {σ_1 : MinimalModel.FF B.X ≃ₐ[k] MinimalModel.FF A.X} {birMap_1 : MinimalModel.IsBirMapOver f_1 g_1 σ_1}\n  {induced_1 : B.P.F.L = IntermediateField.map (↑σ_1.symm) A.P.F.L},\n  { Z := Z, f := f, g := g, over_f := over_f, over_g := over_g, contraction_f := contraction_f,\n        birational_f := birational_f, extremal := extremal, negative := negative, contraction_g := contraction_g,\n        small_g := small_g, positive := positive, strict := strict, σ := σ, birMap := birMap, induced := induced } =\n      { Z := Z_1, f := f_1, g := g_1, over_f := over_f_1, over_g := over_g_1, contraction_f := contraction_f_1,\n        birational_f := birational_f_1, extremal := extremal_1, negative := negative_1,\n        contraction_g := contraction_g_1, small_g := small_g_1, positive := positive_1, strict := strict_1, σ := σ_1,\n        birMap := birMap_1, induced := induced_1 } →\n    Z = Z_1 ∧ f ≍ f_1 ∧ g ≍ g_1 ∧ σ = σ_1"
+    },
+    "MinimalModel.FoliatedStepData.mk.injEq": {
+      "kind": "theorem",
+      "file": "MinimalModel/Statements/Foliations.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] {A B : MinimalModel.FoliatedModel k} (Z : MinimalModel.NormalVariety k)\n  (f : A.X.toScheme ⟶ Z.toScheme) (g : B.X.toScheme ⟶ Z.toScheme)\n  (over_f : CategoryTheory.CategoryStruct.comp f Z.str = A.X.str)\n  (over_g : CategoryTheory.CategoryStruct.comp g Z.str = B.X.str) (contraction_f : MinimalModel.IsContraction f)\n  (birational_f : MinimalModel.IsBirationalHom f) (extremal : MinimalModel.IsExtremalContraction A.I f)\n  (negative : MinimalModel.IsRAmpleOver (-A.P.KFB) f) (contraction_g : MinimalModel.IsContraction g)\n  (small_g : MinimalModel.IsSmallHom g) (positive : MinimalModel.IsRAmpleOver B.P.KFB g)\n  (strict : ∀ (Q : MinimalModel.PrimeDivisor B.X), ∃ P, f ↑P = g ↑Q ∧ B.P.B Q = A.P.B P)\n  (σ : MinimalModel.FF B.X ≃ₐ[k] MinimalModel.FF A.X) (birMap : MinimalModel.IsBirMapOver f g σ)\n  (induced : B.P.F.L = IntermediateField.map (↑σ.symm) A.P.F.L) (Z_1 : MinimalModel.NormalVariety k)\n  (f_1 : A.X.toScheme ⟶ Z_1.toScheme) (g_1 : B.X.toScheme ⟶ Z_1.toScheme)\n  (over_f_1 : CategoryTheory.CategoryStruct.comp f_1 Z_1.str = A.X.str)\n  (over_g_1 : CategoryTheory.CategoryStruct.comp g_1 Z_1.str = B.X.str)\n  (contraction_f_1 : MinimalModel.IsContraction f_1) (birational_f_1 : MinimalModel.IsBirationalHom f_1)\n  (extremal_1 : MinimalModel.IsExtremalContraction A.I f_1) (negative_1 : MinimalModel.IsRAmpleOver (-A.P.KFB) f_1)\n  (contraction_g_1 : MinimalModel.IsContraction g_1) (small_g_1 : MinimalModel.IsSmallHom g_1)\n  (positive_1 : MinimalModel.IsRAmpleOver B.P.KFB g_1)\n  (strict_1 : ∀ (Q : MinimalModel.PrimeDivisor B.X), ∃ P, f_1 ↑P = g_1 ↑Q ∧ B.P.B Q = A.P.B P)\n  (σ_1 : MinimalModel.FF B.X ≃ₐ[k] MinimalModel.FF A.X) (birMap_1 : MinimalModel.IsBirMapOver f_1 g_1 σ_1)\n  (induced_1 : B.P.F.L = IntermediateField.map (↑σ_1.symm) A.P.F.L),\n  ({ Z := Z, f := f, g := g, over_f := over_f, over_g := over_g, contraction_f := contraction_f,\n        birational_f := birational_f, extremal := extremal, negative := negative, contraction_g := contraction_g,\n        small_g := small_g, positive := positive, strict := strict, σ := σ, birMap := birMap, induced := induced } =\n      { Z := Z_1, f := f_1, g := g_1, over_f := over_f_1, over_g := over_g_1, contraction_f := contraction_f_1,\n        birational_f := birational_f_1, extremal := extremal_1, negative := negative_1,\n        contraction_g := contraction_g_1, small_g := small_g_1, positive := positive_1, strict := strict_1, σ := σ_1,\n        birMap := birMap_1, induced := induced_1 }) =\n    (Z = Z_1 ∧ f ≍ f_1 ∧ g ≍ g_1 ∧ σ = σ_1)"
+    },
+    "MinimalModel.FoliatedStepData.mk.sizeOf_spec": {
+      "kind": "theorem",
+      "file": "MinimalModel/Statements/Foliations.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] {A B : MinimalModel.FoliatedModel k} [inst_1 : SizeOf k]\n  (Z : MinimalModel.NormalVariety k) (f : A.X.toScheme ⟶ Z.toScheme) (g : B.X.toScheme ⟶ Z.toScheme)\n  (over_f : CategoryTheory.CategoryStruct.comp f Z.str = A.X.str)\n  (over_g : CategoryTheory.CategoryStruct.comp g Z.str = B.X.str) (contraction_f : MinimalModel.IsContraction f)\n  (birational_f : MinimalModel.IsBirationalHom f) (extremal : MinimalModel.IsExtremalContraction A.I f)\n  (negative : MinimalModel.IsRAmpleOver (-A.P.KFB) f) (contraction_g : MinimalModel.IsContraction g)\n  (small_g : MinimalModel.IsSmallHom g) (positive : MinimalModel.IsRAmpleOver B.P.KFB g)\n  (strict : ∀ (Q : MinimalModel.PrimeDivisor B.X), ∃ P, f ↑P = g ↑Q ∧ B.P.B Q = A.P.B P)\n  (σ : MinimalModel.FF B.X ≃ₐ[k] MinimalModel.FF A.X) (birMap : MinimalModel.IsBirMapOver f g σ)\n  (induced : B.P.F.L = IntermediateField.map (↑σ.symm) A.P.F.L),\n  sizeOf\n      { Z := Z, f := f, g := g, over_f := over_f, over_g := over_g, contraction_f := contraction_f,\n        birational_f := birational_f, extremal := extremal, negative := negative, contraction_g := contraction_g,\n        small_g := small_g, positive := positive, strict := strict, σ := σ, birMap := birMap, induced := induced } =\n    1 + sizeOf Z + sizeOf f + sizeOf g + sizeOf over_f + sizeOf over_g + sizeOf contraction_f + sizeOf birational_f +\n                    sizeOf extremal +\n                  sizeOf negative +\n                sizeOf contraction_g +\n              sizeOf small_g +\n            sizeOf positive +\n          sizeOf σ +\n        sizeOf birMap +\n      sizeOf induced"
+    },
+    "MinimalModel.FoliatedStepData.negative": {
+      "kind": "theorem",
+      "file": "MinimalModel/Statements/Foliations.lean",
+      "line": 130,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] {A B : MinimalModel.FoliatedModel k} (self : MinimalModel.FoliatedStepData A B),\n  MinimalModel.IsRAmpleOver (-A.P.KFB) self.f"
+    },
+    "MinimalModel.FoliatedStepData.noConfusionType": {
+      "kind": "def",
+      "file": "MinimalModel/Statements/Foliations.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "Sort u_1 →\n  {k : Type u} →\n    [inst : Field k] →\n      {A B : MinimalModel.FoliatedModel k} →\n        MinimalModel.FoliatedStepData A B →\n          {k' : Type u} →\n            [inst' : Field k'] →\n              {A' B' : MinimalModel.FoliatedModel k'} → MinimalModel.FoliatedStepData A' B' → Sort u_1"
+    },
+    "MinimalModel.FoliatedStepData.over_f": {
+      "kind": "theorem",
+      "file": "MinimalModel/Statements/Foliations.lean",
+      "line": 125,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] {A B : MinimalModel.FoliatedModel k} (self : MinimalModel.FoliatedStepData A B),\n  CategoryTheory.CategoryStruct.comp self.f self.Z.str = A.X.str"
+    },
+    "MinimalModel.FoliatedStepData.over_g": {
+      "kind": "theorem",
+      "file": "MinimalModel/Statements/Foliations.lean",
+      "line": 126,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] {A B : MinimalModel.FoliatedModel k} (self : MinimalModel.FoliatedStepData A B),\n  CategoryTheory.CategoryStruct.comp self.g self.Z.str = B.X.str"
+    },
+    "MinimalModel.FoliatedStepData.positive": {
+      "kind": "theorem",
+      "file": "MinimalModel/Statements/Foliations.lean",
+      "line": 133,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] {A B : MinimalModel.FoliatedModel k} (self : MinimalModel.FoliatedStepData A B),\n  MinimalModel.IsRAmpleOver B.P.KFB self.g"
+    },
+    "MinimalModel.FoliatedStepData.small_g": {
+      "kind": "theorem",
+      "file": "MinimalModel/Statements/Foliations.lean",
+      "line": 132,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] {A B : MinimalModel.FoliatedModel k} (self : MinimalModel.FoliatedStepData A B),\n  MinimalModel.IsSmallHom self.g"
+    },
+    "MinimalModel.FoliatedStepData.strict": {
+      "kind": "theorem",
+      "file": "MinimalModel/Statements/Foliations.lean",
+      "line": 134,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] {A B : MinimalModel.FoliatedModel k} (self : MinimalModel.FoliatedStepData A B)\n  (Q : MinimalModel.PrimeDivisor B.X), ∃ P, self.f ↑P = self.g ↑Q ∧ B.P.B Q = A.P.B P"
+    },
+    "MinimalModel.FoliatedStepData.σ": {
+      "kind": "def",
+      "file": "MinimalModel/Statements/Foliations.lean",
+      "line": 136,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{k : Type u} →\n  [inst : Field k] →\n    {A B : MinimalModel.FoliatedModel k} →\n      MinimalModel.FoliatedStepData A B → MinimalModel.FF B.X ≃ₐ[k] MinimalModel.FF A.X"
+    },
+    "MinimalModel.FoliationCanonicalDivisor": {
+      "kind": "inductive",
+      "file": "MinimalModel/Statements/Foliations.lean",
+      "line": 69,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{k : Type u} → [inst : Field k] → {X : MinimalModel.NormalVariety k} → MinimalModel.AlgIntFoliation X → Type u"
+    },
+    "MinimalModel.FoliationCanonicalDivisor.K": {
+      "kind": "def",
+      "file": "MinimalModel/Statements/Foliations.lean",
+      "line": 72,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{k : Type u} →\n  [inst : Field k] →\n    {X : MinimalModel.NormalVariety k} →\n      {F : MinimalModel.AlgIntFoliation X} → MinimalModel.FoliationCanonicalDivisor F → MinimalModel.Divisor ℤ X"
+    },
+    "MinimalModel.FoliationCanonicalDivisor.ctorIdx": {
+      "kind": "def",
+      "file": "MinimalModel/Statements/Foliations.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{k : Type u} →\n  {inst : Field k} →\n    {X : MinimalModel.NormalVariety k} →\n      {F : MinimalModel.AlgIntFoliation X} → MinimalModel.FoliationCanonicalDivisor F → ℕ"
+    },
+    "MinimalModel.FoliationCanonicalDivisor.isDiv": {
+      "kind": "theorem",
+      "file": "MinimalModel/Statements/Foliations.lean",
+      "line": 75,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] {X : MinimalModel.NormalVariety k} {F : MinimalModel.AlgIntFoliation X}\n  (self : MinimalModel.FoliationCanonicalDivisor F), F.IsDivOfForm self.K self.ω"
+    },
+    "MinimalModel.FoliationCanonicalDivisor.mk.inj": {
+      "kind": "theorem",
+      "file": "MinimalModel/Statements/Foliations.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} {inst : Field k} {X : MinimalModel.NormalVariety k} {F : MinimalModel.AlgIntFoliation X}\n  {K : MinimalModel.Divisor ℤ X} {ω : F.Form} {isDiv : F.IsDivOfForm K ω} {K_1 : MinimalModel.Divisor ℤ X}\n  {ω_1 : F.Form} {isDiv_1 : F.IsDivOfForm K_1 ω_1},\n  { K := K, ω := ω, isDiv := isDiv } = { K := K_1, ω := ω_1, isDiv := isDiv_1 } → K = K_1 ∧ ω = ω_1"
+    },
+    "MinimalModel.FoliationCanonicalDivisor.mk.injEq": {
+      "kind": "theorem",
+      "file": "MinimalModel/Statements/Foliations.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] {X : MinimalModel.NormalVariety k} {F : MinimalModel.AlgIntFoliation X}\n  (K : MinimalModel.Divisor ℤ X) (ω : F.Form) (isDiv : F.IsDivOfForm K ω) (K_1 : MinimalModel.Divisor ℤ X)\n  (ω_1 : F.Form) (isDiv_1 : F.IsDivOfForm K_1 ω_1),\n  ({ K := K, ω := ω, isDiv := isDiv } = { K := K_1, ω := ω_1, isDiv := isDiv_1 }) = (K = K_1 ∧ ω = ω_1)"
+    },
+    "MinimalModel.FoliationCanonicalDivisor.mk.sizeOf_spec": {
+      "kind": "theorem",
+      "file": "MinimalModel/Statements/Foliations.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] {X : MinimalModel.NormalVariety k} {F : MinimalModel.AlgIntFoliation X}\n  [inst_1 : SizeOf k] (K : MinimalModel.Divisor ℤ X) (ω : F.Form) (isDiv : F.IsDivOfForm K ω),\n  sizeOf { K := K, ω := ω, isDiv := isDiv } = 1 + sizeOf K + sizeOf ω + sizeOf isDiv"
+    },
+    "MinimalModel.FoliationCanonicalDivisor.noConfusionType": {
+      "kind": "def",
+      "file": "MinimalModel/Statements/Foliations.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "Sort u_1 →\n  {k : Type u} →\n    [inst : Field k] →\n      {X : MinimalModel.NormalVariety k} →\n        {F : MinimalModel.AlgIntFoliation X} →\n          MinimalModel.FoliationCanonicalDivisor F →\n            {k' : Type u} →\n              [inst' : Field k'] →\n                {X' : MinimalModel.NormalVariety k'} →\n                  {F' : MinimalModel.AlgIntFoliation X'} → MinimalModel.FoliationCanonicalDivisor F' → Sort u_1"
+    },
+    "MinimalModel.FoliationCanonicalDivisor.ω": {
+      "kind": "def",
+      "file": "MinimalModel/Statements/Foliations.lean",
+      "line": 74,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{k : Type u} →\n  [inst : Field k] →\n    {X : MinimalModel.NormalVariety k} →\n      {F : MinimalModel.AlgIntFoliation X} → MinimalModel.FoliationCanonicalDivisor F → F.Form"
     },
     "MinimalModel.FormOrd": {
       "kind": "def",
@@ -1857,6 +2712,39 @@
         "propext"
       ],
       "type": "∀ {k : Type u} [inst : Field k] {X V X' : MinimalModel.NormalVariety k} {P : MinimalModel.Pair X}\n  {P' : MinimalModel.Pair X'} {π : X.toScheme ⟶ V.toScheme} {π' : X'.toScheme ⟶ V.toScheme}\n  {σ : MinimalModel.FF X' ≃ₐ[k] MinimalModel.FF X},\n  MinimalModel.IsFlopOver P P' π π' σ → ∃ W f C, MinimalModel.IsContracted f C"
+    },
+    "MinimalModel.IsFoliatedLc": {
+      "kind": "def",
+      "file": "MinimalModel/Statements/Foliations.lean",
+      "line": 101,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{k : Type u} → [inst : Field k] → {X : MinimalModel.NormalVariety k} → MinimalModel.FoliatedPair X → Prop"
+    },
+    "MinimalModel.IsFoliatedMoriFibreSpace": {
+      "kind": "def",
+      "file": "MinimalModel/Statements/Foliations.lean",
+      "line": 151,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{k : Type u} → [inst : Field k] → MinimalModel.FoliatedModel k → Prop"
+    },
+    "MinimalModel.IsFoliatedScalingStep": {
+      "kind": "def",
+      "file": "MinimalModel/Statements/Foliations.lean",
+      "line": 145,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{k : Type u} →\n  [inst : Field k] →\n    (A B : MinimalModel.FoliatedModel k) → MinimalModel.Divisor ℝ A.X → MinimalModel.Divisor ℝ B.X → Prop"
     },
     "MinimalModel.IsFree": {
       "kind": "def",
@@ -5238,6 +6126,17 @@
       ],
       "type": "∀ {k : Type u} [inst : Field k] [inst_1 : IsAlgClosed k] [inst_2 : CharZero k],\n  MinimalModel.TerminationLc4Rational k →\n    ∀ (A : MinimalModel.PairModel k),\n      A.X.dim = 4 → MinimalModel.IsLc A.P → A.P.IsRationalBoundary → ¬MinimalModel.HasInfiniteFlips A"
     },
+    "MinimalModel.TerminationLc4RationalSomeProgram": {
+      "kind": "def",
+      "file": "MinimalModel/Fidelity/Milestone0.lean",
+      "line": 59,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "(k : Type u) → [Field k] → Prop"
+    },
     "MinimalModel.TerminationPseffLc4": {
       "kind": "def",
       "file": "MinimalModel/Statements/Termination.lean",
@@ -5259,6 +6158,17 @@
         "propext"
       ],
       "type": "(k : Type u) → [inst : Field k] → [IsAlgClosed k] → [CharZero k] → Prop"
+    },
+    "MinimalModel.TerminationSomeProgram": {
+      "kind": "def",
+      "file": "MinimalModel/Fidelity/Milestone0.lean",
+      "line": 51,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "(k : Type u) → [Field k] → ℕ → Prop"
     },
     "MinimalModel.ThreefoldAbundance": {
       "kind": "def",
@@ -13877,6 +14787,17 @@
       ],
       "type": "∀ (k : Type u) [inst : Field k], (MinimalModel.affineLine k).dim = 1"
     },
+    "MinimalModel.algIntFoliationMMP_of_pseff": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/Foliations.lean",
+      "line": 235,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ (k : Type u) [inst : Field k] [inst_1 : IsAlgClosed k] [inst_2 : CharZero k],\n  MinimalModel.AlgIntFoliationMMPPseff k → MinimalModel.AlgIntFoliationMMP k"
+    },
     "MinimalModel.algebraMap_mem_stalkSubring": {
       "kind": "theorem",
       "file": "MinimalModel/Fidelity/AffineLine.lean",
@@ -14052,6 +14973,17 @@
         "propext"
       ],
       "type": "∀ {k : Type u} [inst : Field k] {X : MinimalModel.NormalVariety k} (D : MinimalModel.Divisor ℤ X) (V : X.toScheme.Opens)\n  (i : ℕ),\n  Function.Injective (MinimalModel.cohomMap (CategoryTheory.CategoryStruct.id (MinimalModel.divisorialSheaf D V)) i)"
+    },
+    "MinimalModel.conclusions_of_isEmpty": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/Milestone0.lean",
+      "line": 43,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] {A : MinimalModel.PairModel k},\n  IsEmpty (MinimalModel.Curve A.X) →\n    MinimalModel.ConeDecomposition A ∧ ¬MinimalModel.HasInfiniteFlips A ∧ ¬MinimalModel.HasInfiniteProgram A"
     },
     "MinimalModel.coneDecompositionNoNonneg": {
       "kind": "theorem",
@@ -14284,6 +15216,28 @@
       ],
       "type": "∀ {k : Type u} [inst : Field k] (A : MinimalModel.PairModel k), ∃ p, p.len ≠ ⊤"
     },
+    "MinimalModel.exists_isAmple": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/Foliations.lean",
+      "line": 125,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] {X : MinimalModel.NormalVariety k},\n  MinimalModel.IsProjective X → ∃ H, MinimalModel.IsAmple H"
+    },
+    "MinimalModel.exists_isMinimalModel_of_isEmpty": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/Milestone0.lean",
+      "line": 38,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] {A : MinimalModel.PairModel k},\n  IsEmpty (MinimalModel.Curve A.X) → MinimalModel.IsLc A.P → ∃ B, MinimalModel.IsMinimalModel A B"
+    },
     "MinimalModel.exists_of_mem_stalkSubring": {
       "kind": "theorem",
       "file": "MinimalModel/Fidelity/AffineLine.lean",
@@ -14438,6 +15392,17 @@
       ],
       "type": "∀ (k : Type u) [inst : Field k], IsEmpty (MinimalModel.Curve (MinimalModel.pointVariety k))"
     },
+    "MinimalModel.instIsEmptyCurveXPointFoliatedModel": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/Foliations.lean",
+      "line": 199,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ (k : Type u) [inst : Field k], IsEmpty (MinimalModel.Curve (MinimalModel.pointFoliatedModel k).X)"
+    },
     "MinimalModel.instIsEmptyPrimeDivisorPointVariety": {
       "kind": "theorem",
       "file": "MinimalModel/Fidelity/Point.lean",
@@ -14448,6 +15413,17 @@
         "propext"
       ],
       "type": "∀ (k : Type u) [inst : Field k], IsEmpty (MinimalModel.PrimeDivisor (MinimalModel.pointVariety k))"
+    },
+    "MinimalModel.instIsEmptyPrimeDivisorXPointFoliatedModel": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/Foliations.lean",
+      "line": 196,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ (k : Type u) [inst : Field k], IsEmpty (MinimalModel.PrimeDivisor (MinimalModel.pointFoliatedModel k).X)"
     },
     "MinimalModel.instIsFractionRingPolynomialFFAffineLine": {
       "kind": "theorem",
@@ -14790,6 +15766,17 @@
       ],
       "type": "∀ {k : Type u} [inst : Field k] (A : MinimalModel.PairModel k), MinimalModel.IsMMPRun A A AlgEquiv.refl"
     },
+    "MinimalModel.isMinimalModel_self": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/Milestone0.lean",
+      "line": 32,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] {A : MinimalModel.PairModel k},\n  MinimalModel.IsLc A.P → MinimalModel.IsMinimal A → MinimalModel.IsMinimalModel A A"
+    },
     "MinimalModel.isMinimal_of_isEmpty": {
       "kind": "theorem",
       "file": "MinimalModel/Fidelity/PointPairs.lean",
@@ -14921,6 +15908,17 @@
         "propext"
       ],
       "type": "{k : Type u} → [inst : Field k] → {X : MinimalModel.NormalVariety k} → MinimalModel.CanonicalDivisor X → WithBot ℕ"
+    },
+    "MinimalModel.lc_hypotheses_of_one_lt": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/Milestone0.lean",
+      "line": 69,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] {A : MinimalModel.PairModel k} {Q : MinimalModel.PrimeDivisor A.X},\n  1 \u003c A.P.Δ Q → ¬MinimalModel.IsLc A.P"
     },
     "MinimalModel.lct": {
       "kind": "def",
@@ -15131,6 +16129,17 @@
       ],
       "type": "{k : Type u} →\n  [inst : Field k] → {X : MinimalModel.NormalVariety k} → MinimalModel.Divisor ℤ X → Set ↥X.toScheme → Set ↥X.toScheme"
     },
+    "MinimalModel.not_algIntFoliationMMPPseff": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/Foliations.lean",
+      "line": 223,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ (k : Type u) [inst : Field k] [inst_1 : IsAlgClosed k] [inst_2 : CharZero k], ¬MinimalModel.AlgIntFoliationMMPPseff k"
+    },
     "MinimalModel.not_exists_chain_of_acc": {
       "kind": "theorem",
       "file": "MinimalModel/Reductions/Shokurov.lean",
@@ -15185,6 +16194,39 @@
         "propext"
       ],
       "type": "∀ {k : Type u} [inst : Field k] {X : MinimalModel.NormalVariety k},\n  X.dim = 1 → ∀ (P : MinimalModel.Pair X), ¬MinimalModel.IsEnc P"
+    },
+    "MinimalModel.not_isFoliatedLc_of_one_lt": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/Foliations.lean",
+      "line": 110,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] {X : MinimalModel.NormalVariety k} {P : MinimalModel.FoliatedPair X}\n  {Q : MinimalModel.PrimeDivisor X}, 1 \u003c P.B Q → ¬MinimalModel.IsFoliatedLc P"
+    },
+    "MinimalModel.not_isFoliatedMoriFibreSpace_of_dim": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/Foliations.lean",
+      "line": 120,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] {A : MinimalModel.FoliatedModel k},\n  A.X.dim = 0 → ¬MinimalModel.IsFoliatedMoriFibreSpace A"
+    },
+    "MinimalModel.not_isFoliatedScalingStep_of_isEmpty": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/Foliations.lean",
+      "line": 115,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] {A B : MinimalModel.FoliatedModel k},\n  IsEmpty (MinimalModel.Curve A.X) →\n    ∀ (C : MinimalModel.Divisor ℝ A.X) (C' : MinimalModel.Divisor ℝ B.X), ¬MinimalModel.IsFoliatedScalingStep A B C C'"
     },
     "MinimalModel.not_isKlt_of_one_le": {
       "kind": "theorem",
@@ -15372,6 +16414,50 @@
         "propext"
       ],
       "type": "(k : Type u) → [inst : Field k] → MinimalModel.CanonicalDivisor (MinimalModel.pointVariety k)"
+    },
+    "MinimalModel.pointFoliatedModel": {
+      "kind": "def",
+      "file": "MinimalModel/Fidelity/Foliations.lean",
+      "line": 189,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "(k : Type u) → [inst : Field k] → MinimalModel.FoliatedModel k"
+    },
+    "MinimalModel.pointFoliatedModel_hypotheses": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/Foliations.lean",
+      "line": 201,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ (k : Type u) [inst : Field k],\n  MinimalModel.IsFoliatedLc (MinimalModel.pointFoliatedModel k).P ∧\n    ∃ P₀, MinimalModel.IsKlt P₀ ∧ P₀.Δ ≤ (MinimalModel.pointFoliatedModel k).P.B"
+    },
+    "MinimalModel.pointFoliatedModel_isPseudoEffective": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/Foliations.lean",
+      "line": 208,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ (k : Type u) [inst : Field k], MinimalModel.IsPseudoEffective (MinimalModel.pointFoliatedModel k).P.KFB"
+    },
+    "MinimalModel.pointFoliatedPair": {
+      "kind": "def",
+      "file": "MinimalModel/Fidelity/Foliations.lean",
+      "line": 181,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "(k : Type u) → [inst : Field k] → MinimalModel.FoliatedPair (MinimalModel.pointVariety k)"
     },
     "MinimalModel.pointForm": {
       "kind": "def",
@@ -15955,6 +17041,28 @@
         "propext"
       ],
       "type": "∀ (k : Type u) [inst : Field k], MinimalModel.SurfaceMMPNoOutput k"
+    },
+    "MinimalModel.terminationLc4RationalSomeProgram": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/Milestone0.lean",
+      "line": 63,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ (k : Type u) [inst : Field k], MinimalModel.TerminationLc4RationalSomeProgram k"
+    },
+    "MinimalModel.terminationSomeProgram": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/Milestone0.lean",
+      "line": 55,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ (k : Type u) [inst : Field k] (n : ℕ), MinimalModel.TerminationSomeProgram k n"
     },
     "MinimalModel.toPrime": {
       "kind": "def",
