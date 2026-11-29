@@ -4,6 +4,12 @@ Each release has a section. The newest release is first.
 
 ## Unreleased
 
+## v0.0.15 - 2026-11-29
+
+### Changed
+
+- `records/lean.json` is the record of the build of mmp-lean v0.0.15 at commit 06ee84f.
+
 ### Added
 
 - `docs/reviews/04.12-target-t.md`, the S3 review of Target T and its backups (04.12, Q-16). It finds that Target T, Han-Liu Conjecture 1.9(2') for toric enc 4-fold pairs with torus invariant boundary, follows at once from Ambro's toric ACC for mlds (2006), so it is not open. It proposes to change the target, with the toric case of Han-Liu Conjecture 1.8 as the first choice, if an expert confirms that it is open, and O-R6-2 as the first backup. Q-16 stays open until the owner and one expert have read the review.
