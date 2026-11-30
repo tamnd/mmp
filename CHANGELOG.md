@@ -4,8 +4,11 @@ Each release has a section. The newest release is first.
 
 ## Unreleased
 
+## v0.0.20 - 2026-11-30
+
 ### Changed
 
+- `records/lean.json` is the record of the build of mmp-lean v0.0.20 at commit 964c9fc.
 - The fidelity record has F2 for S10 (`Castelnuovo`), with the instance on the Hirzebruch surface F₁ (tamnd/mmp-lean#78): `(F₁, 0)` is a smooth projective surface, and its exceptional curve `E` has `E² = -1` and `K · E = -1`. The notes of the node of S10 give the instance. `pass` stays false, because F4 and F5 are not done.
 
 ## v0.0.19 - 2026-11-30
