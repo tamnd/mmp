@@ -4,6 +4,12 @@ Each release has a section. The newest release is first.
 
 ## Unreleased
 
+## v0.0.18 - 2026-11-30
+
+### Changed
+
+- `records/lean.json` is the record of the build of mmp-lean v0.0.18 at commit fc3c89a.
+
 ### Added
 
 - The fidelity record of S60, with F1, F2 and F3 done.
