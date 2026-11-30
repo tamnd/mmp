@@ -1,0 +1,12 @@
+tag: "MMA1VM5580"
+slug: "kahler-pair-def"
+kind: "definition"
+title: "Kähler pairs and their singularities"
+statement: "A Kähler pair $(X,\\Delta)$ is a normal compact Kähler space $X$ with an effective $\\mathbb{R}$-divisor $\\Delta$ such that $K_X+\\Delta$ is $\\mathbb{R}$-Cartier. For a proper bimeromorphic morphism $\\pi\\colon Y\\to X$ from a normal complex space, write $K_Y+\\pi^{-1}_*\\Delta=\\pi^*(K_X+\\Delta)+\\sum_E a(E)E$, where $E$ runs over the exceptional prime divisors. The space $X$ has terminal singularities if $a(E)>0$ for each such $\\pi$ and $E$ with $\\Delta=0$. The pair is klt if $a(E)>-1$ for each such $\\pi$ and $E$, and each coefficient of $\\Delta$ is less than 1."
+sources:
+  - { paper: HP16, loc: "Section 2 (arXiv:1304.4013v3), with the terminology of KM98" }
+  - { paper: KM98, loc: "Definition 2.34" }
+uses: [MMXBZN0XEJ, MMKGDASDNM]
+tier: T11
+route: [R9]
+notes: "Spec 04.10 names this node as a first node of route R9. It is layer 4 of the plan for S59. It is a definition that S59 needs, and it is not in mmp-lean (spec 06.2.2, G1b). S59 uses the case $\\Delta=0$ with terminal singularities. The pairs with $\\Delta\\neq0$ are the setting of the log program of Das, Hacon and Păun (corpus row T11-08). The discrepancies need the pullback of $\\mathbb{R}$-Cartier divisors by proper bimeromorphic morphisms of complex spaces."

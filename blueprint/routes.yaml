@@ -61,4 +61,4 @@
   idea: Check the dependencies of the new Kähler claims, and state the Kähler program as a separate family.
   known: Kähler 3-folds, and big gklt Kähler pairs in all dimensions (claimed).
   obstruction: Currents and Kähler classes are not in Lean.
-  first: "The first nodes of spec 04.10: kahler-pair-def and kahler-mmp-statement, which is [S59](node:MMK4VRWSWA)."
+  first: "The first nodes of spec 04.10: [kahler-pair-def](node:MMA1VM5580) and kahler-mmp-statement, which is [S59](node:MMK4VRWSWA)."

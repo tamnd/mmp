@@ -1,0 +1,25 @@
+id: T11-08
+key: HP16
+title: "Minimal models for Kähler threefolds"
+authors: [Andreas Höring, Thomas Peternell]
+where: "Invent. Math. 203 (2016), 217-264"
+year: 2016
+doi: "10.1007/s00222-015-0592-x"
+arxiv: "1304.4013"
+also: [T11-14, T11-15]
+read: { version: null, by: null, date: null, tag: S }
+tier: T11
+why: "the minimal models of compact Kähler threefolds with pseudo-effective canonical class; the source of S59 and of the Kähler vocabulary of route R9"
+expert_status: accepted
+uses: []
+results:
+  - id: "Theorem 1.1"
+    statement: KahlerThreefoldMMP
+    node: MMK4VRWSWA
+    kind: theorem
+    status: unstated
+lean_elsewhere: []
+lean_status: none
+code_licence: null
+handbook: { volume: 16, chapter: null }
+notes: "Row T11-08 of spec 07 also has Das, Hacon and Păun. This record is for Höring-Peternell only. The journal, the volume, the pages and the DOI are from Crossref, and the arXiv id is from arXiv. The numbers of the theorem and of the definitions are checked against arXiv:1304.4013v3 and not against the journal. Theorem 1.1: a normal Q-factorial compact Kähler threefold with at most terminal singularities and $K_X$ pseudo-effective has a minimal model. Section 2 and Section 3 give the definitions of the Kähler vocabulary of the map: Q-factorial, Kähler spaces (Definition 2.2), forms with local potentials and Bott-Chern classes (Definition 3.1), pseudo-effective classes (Definition 3.6), $N_1(X)$ and $\\mathrm{NA}(X)$ (Definition 3.8), nef classes (Definition 3.10) and the contraction of an extremal ray (Definition 3.19). Nobody has read the source for the project yet. The read tag is the tag of the row in spec 07."

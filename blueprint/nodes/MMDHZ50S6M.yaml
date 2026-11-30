@@ -1,0 +1,12 @@
+tag: "MMDHZ50S6M"
+slug: "kahler-mmp-step-def"
+kind: "definition"
+title: "The steps of the program for Kähler threefolds"
+statement: "Let $X$ be a normal $\\mathbb{Q}$-factorial compact Kähler threefold with terminal singularities, and let $R$ be a $K_X$-negative extremal ray of $\\mathrm{NA}(X)$. A contraction of $R$ is a morphism $\\varphi\\colon X\\to Y$ onto a normal compact Kähler space such that $-K_X$ is $\\varphi$-ample and a curve $C\\subset X$ is contracted if and only if $[C]\\in R$. The contraction is divisorial if its exceptional locus is a prime divisor, small if it is bimeromorphic and its exceptional locus has dimension one, and of fibre type if $\\dim Y<\\dim X$. In the last case $\\varphi$ is a Mori fibre space. The flip of a small contraction $\\varphi$ is a small bimeromorphic morphism $\\varphi^+\\colon X^+\\to Y$ from a normal $\\mathbb{Q}$-factorial space such that $K_{X^+}$ is $\\varphi^+$-ample. A program is a finite sequence of divisorial contractions and flips."
+sources:
+  - { paper: HP16, loc: "Definition 3.19 and Section 1 (arXiv:1304.4013v3)" }
+  - { paper: HP15, loc: "Theorem 1.1 (arXiv:1310.5837v3), the Mori fibre space" }
+uses: [MMA1VM5580, MMFNJ5B2ZT]
+tier: T11
+route: [R9]
+notes: "Layer 8 of the plan for S59. It is a definition that S59 needs, and it is not in mmp-lean (spec 06.2.2, G1b). HP16 contract extremal rays of $\\mathrm{NA}(X)$, not of the Mori cone, so that the target is again Kähler. The flips exist in the analytic category by Mori 1988, and the program terminates by Shokurov (HP16, Section 1). The steps of mmp-lean are steps of schemes, so they do not apply."
