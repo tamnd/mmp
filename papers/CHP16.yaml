@@ -1,0 +1,20 @@
+id: T11-15
+key: CHP16
+title: "Abundance for Kähler threefolds"
+authors: [Frédéric Campana, Andreas Höring, Thomas Peternell]
+where: "Ann. Sci. Éc. Norm. Supér. (4) 49 (2016), 971-1025"
+year: 2016
+doi: "10.24033/asens.2301"
+arxiv: "1403.3175"
+also: [T11-08, T11-14]
+read: { version: null, by: null, date: null, tag: U }
+tier: T11
+why: "abundance for compact Kähler threefolds with terminal singularities; the last part of the program for Kähler threefolds after S59"
+expert_status: accepted
+uses: [T11-08, T11-14]
+results: []
+lean_elsewhere: []
+lean_status: none
+code_licence: null
+handbook: { volume: 16, chapter: null }
+notes: "Spec 07 has no row for this paper. mmp needs one corpus id for each record, so this record takes the new id T11-15. Spec 07 must add the row. The journal, the volume, the issue 4, the pages and the DOI are from Crossref, and the arXiv id is from arXiv. Theorem 1.1 is checked against arXiv:1403.3175v2: for a normal Q-factorial compact Kähler threefold with at most terminal singularities and $K_X$ nef, $K_X$ is semi-ample. Spec 06.2.2 has no statement for this theorem, so the record has no result with a node. Nobody has read the source for the project yet, so the read tag is U."

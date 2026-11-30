@@ -1,0 +1,11 @@
+tag: "MMXBZN0XEJ"
+slug: "analytic-divisor-def"
+kind: "definition"
+title: "Divisors and the canonical divisor of a normal complex space"
+statement: "Let $X$ be a normal complex space. A prime divisor of $X$ is an irreducible analytic subset of codimension one. A Weil divisor is a locally finite combination of prime divisors with integer coefficients. It is Cartier if it is locally the divisor of a meromorphic function. The canonical divisor $K_X$ is the divisor of a meromorphic top form on $X_{\\mathrm{reg}}$, and its sheaf is $\\omega_X$. The space $X$ is $\\mathbb{Q}$-factorial if for each Weil divisor $D$ some multiple $mD$ is Cartier, and some reflexive power $(\\omega_X^{\\otimes m})^{**}$ is locally free."
+sources:
+  - { paper: HP16, loc: "Section 2 (arXiv:1304.4013v3), the definition of Q-factorial" }
+uses: [MM9Z4YDPKT]
+tier: T11
+route: [R9]
+notes: "Layers 2 and 3 of the plan for S59. It is a definition that S59 needs, and it is not in mmp-lean (spec 06.2.2, G1b). The algebraic divisors of mmp-lean live on schemes, so they do not apply. The definition of $\\mathbb{Q}$-factorial follows HP16, Section 2: it asks the condition for global Weil divisors, and it adds the condition on $\\omega_X$, because $K_X$ need not be a $\\mathbb{Q}$-Weil divisor in the analytic case."

@@ -1,0 +1,12 @@
+tag: "MMKGDASDNM"
+slug: "kahler-form-def"
+kind: "definition"
+title: "Kähler forms on complex spaces"
+statement: "Let $X$ be an irreducible reduced complex space. A Kähler form on $X$ is a positive closed real $(1,1)$-form $\\omega$ on $X_{\\mathrm{reg}}$ with this property: each point $x$ of $X$ has an open neighbourhood $U$ with a closed embedding $U\\subset V$ into an open set $V\\subset\\mathbb{C}^N$ and a strictly plurisubharmonic $C^\\infty$ function $f$ on $V$ such that $\\omega=i\\partial\\bar\\partial f$ on $U\\cap X_{\\mathrm{reg}}$. The space $X$ is Kähler if it has a Kähler form."
+sources:
+  - { paper: HP16, loc: "Definition 2.2 (arXiv:1304.4013v3)" }
+  - { paper: HP15, loc: "Definition 2.1 (arXiv:1310.5837v3)" }
+uses: [MM9Z4YDPKT]
+tier: T11
+route: [R9]
+notes: "Layer 5 of the plan for S59. It is a definition that S59 needs, and it is not in mmp-lean (spec 06.2.2, G1b). On a complex manifold, a Kähler form is the same as a family of local strictly plurisubharmonic potentials $f_U$ such that each difference $f_U-f_V$ is pluriharmonic on $U\\cap V$. The planned Lean form for the smooth case uses this description: the complex Hessian of a potential comes from the second derivative in Mathlib, so the definition needs no differential forms on manifolds, which Mathlib does not have."

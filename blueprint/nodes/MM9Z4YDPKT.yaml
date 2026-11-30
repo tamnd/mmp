@@ -1,0 +1,10 @@
+tag: "MM9Z4YDPKT"
+slug: "complex-space-def"
+kind: "definition"
+title: "Reduced complex spaces"
+statement: "A reduced complex space is a Hausdorff space $X$ with a sheaf $\\mathcal{O}_X$ of continuous complex functions such that each point has an open neighbourhood that is isomorphic to a local model. A local model is the common zero set $A$ of finitely many holomorphic functions on an open set $V\\subset\\mathbb{C}^N$, with the sheaf of the functions on $A$ that are locally the restrictions of holomorphic functions on open sets of $V$. The space $X$ is normal if each local ring $\\mathcal{O}_{X,x}$ is an integrally closed domain. The dimension of $X$ is the largest dimension of the complex manifold $X_{\\mathrm{reg}}$ of its regular points."
+sources:
+  - { paper: HP16, loc: "Section 2 (arXiv:1304.4013v3), the standard notions" }
+tier: T11
+route: [R9]
+notes: "Layer 1 of the plan for S59. It is a definition that S59 needs, and it is not in mmp-lean (spec 06.2.2, G1b). Mathlib has complex manifolds, as charted spaces with an analytic atlas over $\\mathbb{C}$, and the locally ringed space of a manifold. Mathlib has no analytic subsets and no complex spaces. The first Lean part is the smooth case: complex manifolds, with the compact ones as the models of the program. The singular spaces need the local models, the stalks of the sheaf of holomorphic functions and the dimension of analytic sets."

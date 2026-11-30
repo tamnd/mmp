@@ -3,7 +3,11 @@ slug: "kahler-mmp-statement"
 kind: "theorem"
 title: "The MMP for Kähler 3-folds"
 statement: "The MMP for compact Kähler 3-folds."
+sources:
+  - { paper: HP16, loc: "Theorem 1.1 (arXiv:1304.4013v3)" }
+  - { paper: HP15, loc: "Theorem 1.1 (arXiv:1310.5837v3)" }
+uses: [MMA1VM5580, MMFNJ5B2ZT, MMDHZ50S6M]
 lean: { statement: MinimalModel.KahlerThreefoldMMP }
 tier: S
 route: [R9]
-notes: "Statement S59 of spec 06.2.2, in the file MinimalModel/Statements/OtherSettings.lean. The class in the spec is theorem. The vocabulary is missing (Kähler). The statement is planned for milestone S6. The paper record of the source is not written yet (spec 07)."
+notes: "Statement S59 of spec 06.2.2, planned for the file MinimalModel/Statements/OtherSettings.lean. The class in the spec is theorem. The statement is planned for milestone S6, and it is not in mmp-lean yet. The vocabulary is missing, and the uses edges name the missing definitions (spec 06.2.2, G1b). The sources are HP16, Theorem 1.1, and HP15, Theorem 1.1. Let $X$ be a normal $\\mathbb{Q}$-factorial compact Kähler threefold with at most terminal singularities. If $K_X$ is pseudo-effective, some program $X\\dashrightarrow X'$ gives $K_{X'}$ nef (HP16). If the base of the MRC fibration of $X$ has dimension two, some program ends with a Mori fibre space over a normal compact Kähler surface (HP15). The abstract of HP15 states the result: a non-projective compact Kähler threefold has a minimal model or is bimeromorphic to a Mori fibre space. Each model of the program is a singular complex space, so the statement needs the vocabulary of singular complex spaces, and Mathlib has none. Mathlib has complex manifolds, but no analytic subsets, no differential forms or cohomology on manifolds, no plurisubharmonic functions and no currents. The first Lean step is the smooth part of the vocabulary: compact complex manifolds with a Kähler form. Abundance for these threefolds is CHP16, Theorem 1.1."

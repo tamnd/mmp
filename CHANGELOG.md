@@ -4,6 +4,15 @@ Each release has a section. The newest release is first.
 
 ## Unreleased
 
+### Added
+
+- The map has six definition nodes for the Kähler vocabulary of route R9, as a plan for S59: reduced complex spaces (`complex-space-def`), divisors and the canonical divisor of a normal complex space (`analytic-divisor-def`), Kähler forms on complex spaces (`kahler-form-def`), Kähler pairs and their singularities (`kahler-pair-def`, a first node of spec 04.10), classes, nef and pseudo-effective classes and curves on compact Kähler spaces (`kahler-positivity-def`), and the steps of the program for Kähler threefolds (`kahler-mmp-step-def`). None of them is in mmp-lean.
+- The paper records HP16 (Höring-Peternell, Invent. Math. 203, row T11-08), HP15 (Höring-Peternell, Mori fibre spaces for Kähler threefolds, new id T11-14) and CHP16 (Campana-Höring-Peternell, Ann. Sci. ENS 49, new id T11-15). Spec 07 must add the rows T11-14 and T11-15.
+
+### Changed
+
+- The node of S59 (`kahler-mmp-statement`) uses the new definition nodes, cites HP16 and HP15, and its notes give the precise statement of the sources and the reason why it is not in mmp-lean: Mathlib has no singular complex spaces. The route R9 links its first node `kahler-pair-def`.
+
 ## v0.0.18 - 2026-11-30
 
 ### Changed

@@ -1,0 +1,23 @@
+id: T11-14
+key: HP15
+title: "Mori fibre spaces for Kähler threefolds"
+authors: [Andreas Höring, Thomas Peternell]
+doi: null
+arxiv: "1310.5837"
+also: [T11-08, T11-15]
+read: { version: null, by: null, date: null, tag: U }
+tier: T11
+why: "the Mori fibre spaces of uniruled compact Kähler threefolds; with HP16 it completes the source of S59"
+expert_status: accepted
+uses: [T11-08]
+results:
+  - id: "Theorem 1.1"
+    statement: KahlerThreefoldMMP
+    node: MMK4VRWSWA
+    kind: theorem
+    status: unstated
+lean_elsewhere: []
+lean_status: none
+code_licence: null
+handbook: { volume: 16, chapter: null }
+notes: "Spec 07 has no row for this paper: row T11-08 names only the Invent. Math. paper of Höring and Peternell. mmp needs one corpus id for each record, so this record takes the new id T11-14. Spec 07 must add the row. The arXiv id is from arXiv. arXiv and Crossref give no journal reference, so the record has no journal, no year and no DOI. Theorem 1.1 is checked against arXiv:1310.5837v3: a normal Q-factorial compact Kähler threefold with at most terminal singularities such that the base of the MRC fibration has dimension two is bimeromorphic to a Mori fibre space by a program of contractions of extremal rays and flips. The paper calls HP16 [HP15]. Definition 2.1 of the paper is the definition of a Kähler space. Nobody has read the source for the project yet, so the read tag is U."
