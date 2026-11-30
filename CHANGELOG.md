@@ -4,6 +4,12 @@ Each release has a section. The newest release is first.
 
 ## Unreleased
 
+## v0.0.19 - 2026-11-30
+
+### Changed
+
+- `records/lean.json` is the record of the build of mmp-lean v0.0.19 at commit fc2bc6e.
+
 ### Added
 
 - The map has six definition nodes for the Kähler vocabulary of route R9, as a plan for S59: reduced complex spaces (`complex-space-def`), divisors and the canonical divisor of a normal complex space (`analytic-divisor-def`), Kähler forms on complex spaces (`kahler-form-def`), Kähler pairs and their singularities (`kahler-pair-def`, a first node of spec 04.10), classes, nef and pseudo-effective classes and curves on compact Kähler spaces (`kahler-positivity-def`), and the steps of the program for Kähler threefolds (`kahler-mmp-step-def`). None of them is in mmp-lean.
