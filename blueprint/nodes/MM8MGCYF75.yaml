@@ -7,4 +7,4 @@ sources:
   - { paper: KM98, loc: "Chapter 1" }
 lean: { statement: MinimalModel.SurfaceConeTheorem }
 tier: S
-notes: "Statement S11 of spec 06.2.2, in the file MinimalModel/Statements/LowDim.lean. The class in the spec is theorem. The vocabulary is ready. The statement is planned for milestone S0."
+notes: "Statement S11 of spec 06.2.2, in the file MinimalModel/Statements/LowDim.lean. The class in the spec is theorem. The statement is in mmp-lean. The check F2 has an instance on the projective plane: the pair (P^2, 0) is a smooth projective surface, its cone of curves is the one ray of the class of a line L, and K . L = -3 (tamnd/mmp-lean#68)."

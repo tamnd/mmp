@@ -12,6 +12,7 @@ Each release has a section. The newest release is first.
 ### Changed
 
 - The node of S59 (`kahler-mmp-statement`) uses the new definition nodes, cites HP16 and HP15, and its notes give the precise statement of the sources and the reason why it is not in mmp-lean: Mathlib has no singular complex spaces. The route R9 links its first node `kahler-pair-def`.
+- The fidelity record has F2 for S11 and S12, with the instance on the projective plane (tamnd/mmp-lean#68). The notes of the nodes of S10, S11 and S12 give the state of F2.
 
 ## v0.0.18 - 2026-11-30
 
