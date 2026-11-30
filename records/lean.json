@@ -1,9 +1,9 @@
 {
   "repository": "https://github.com/tamnd/mmp-lean",
-  "commit": "554b54cb6f1ac7fc39f0cd0fcbdbdccafaab24f5",
+  "commit": "fc3c89a03c892966cf5471fbf7b5599b96690891",
   "toolchain": "4.35.0",
   "mathlib": "v4.35.0",
-  "built": "2026-11-29",
+  "built": "2026-11-30",
   "decls": {
     "MinimalModel.ACCLct": {
       "kind": "def",
@@ -286,6 +286,28 @@
       ],
       "type": "{k : Type u} → [inst : Field k] → {X : MinimalModel.NormalVariety k} → MinimalModel.AlgIntFoliation X → ℕ"
     },
+    "MinimalModel.AlgIntFoliation.tangent": {
+      "kind": "def",
+      "file": "MinimalModel/Fidelity/ProjectiveLineFoliation.lean",
+      "line": 103,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{k : Type u} → [inst : Field k] → [IsAlgClosed k] → (X : MinimalModel.NormalVariety k) → MinimalModel.AlgIntFoliation X"
+    },
+    "MinimalModel.AlgIntFoliation.tangent_rank": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineFoliation.lean",
+      "line": 107,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] [inst_1 : IsAlgClosed k] (X : MinimalModel.NormalVariety k),\n  (MinimalModel.AlgIntFoliation.tangent X).rank = Module.finrank (MinimalModel.FF X) Ω[MinimalModel.FF X⁄k]"
+    },
     "MinimalModel.AlgIntFoliation.zeroForm": {
       "kind": "def",
       "file": "MinimalModel/Fidelity/Foliations.lean",
@@ -340,6 +362,17 @@
         "propext"
       ],
       "type": "{k : Type u} →\n  [inst : Field k] →\n    {X : MinimalModel.NormalVariety k} → MinimalModel.IntersectionData X → (X.toScheme ≅ X.toScheme) → Prop"
+    },
+    "MinimalModel.Away01": {
+      "kind": "def",
+      "file": "MinimalModel/Fidelity/ProjectiveLineDivisors.lean",
+      "line": 215,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "(k : Type u) → [Field k] → Type u"
     },
     "MinimalModel.BAB": {
       "kind": "def",
@@ -1059,6 +1092,17 @@
         "propext"
       ],
       "type": "{k : Type u} →\n  [inst : Field k] →\n    {X : MinimalModel.NormalVariety k} →\n      MinimalModel.FoliatedPair X → Valuation (MinimalModel.FF X) MinimalModel.VZ → ℝ → Prop"
+    },
+    "MinimalModel.FoliatedLogDiscrepancyIs.exists_eq_of_dim_eq_one": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineFoliation.lean",
+      "line": 63,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] {X : MinimalModel.NormalVariety k},\n  X.dim = 1 →\n    ∀ {P : MinimalModel.FoliatedPair X} {v : Valuation (MinimalModel.FF X) MinimalModel.VZ},\n      MinimalModel.IsDivisorial v → ∀ {A : ℝ}, MinimalModel.FoliatedLogDiscrepancyIs P v A → ∃ Q, A = 1 - P.B Q"
     },
     "MinimalModel.FoliatedModel": {
       "kind": "inductive",
@@ -2196,6 +2240,17 @@
       ],
       "type": "{k : Type u} → [inst : Field k] → {X : MinimalModel.NormalVariety k} → MinimalModel.Divisor ℝ X → Prop"
     },
+    "MinimalModel.IsAmple.curveDegree_nonneg_projectiveLine": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLinePrincipal.lean",
+      "line": 312,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] [IsAlgClosed k] {D : MinimalModel.Divisor ℝ (MinimalModel.projectiveLine k)},\n  MinimalModel.IsAmple D → 0 ≤ MinimalModel.curveDegree D"
+    },
     "MinimalModel.IsAmpleOn": {
       "kind": "def",
       "file": "MinimalModel/Statements/Basic.lean",
@@ -2239,6 +2294,17 @@
         "propext"
       ],
       "type": "{k : Type u} → [inst : Field k] → {X : MinimalModel.NormalVariety k} → MinimalModel.Divisor ℝ X → Prop"
+    },
+    "MinimalModel.IsBig.curveDegree_nonneg_projectiveLine": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLinePrincipal.lean",
+      "line": 321,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] [IsAlgClosed k] {D : MinimalModel.Divisor ℝ (MinimalModel.projectiveLine k)},\n  MinimalModel.IsBig D → 0 ≤ MinimalModel.curveDegree D"
     },
     "MinimalModel.IsBigRel": {
       "kind": "def",
@@ -2416,6 +2482,17 @@
       ],
       "type": "∀ {k : Type u} [inst : Field k] {X : MinimalModel.NormalVariety k} {v : Valuation (MinimalModel.FF X) MinimalModel.VZ}\n  {x y : ↥X.toScheme}, MinimalModel.IsCentre v x → MinimalModel.IsCentre v y → x = y"
     },
+    "MinimalModel.IsCentre.foliationFormOrd_eq": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineFoliation.lean",
+      "line": 37,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] {X : MinimalModel.NormalVariety k} {v : Valuation (MinimalModel.FF X) MinimalModel.VZ},\n  (∃ π, v π = WithZero.exp (-1)) →\n    ∀ {Q : MinimalModel.PrimeDivisor X},\n      MinimalModel.IsCentre v ↑Q →\n        ∀ {F : MinimalModel.AlgIntFoliation X} {D : MinimalModel.Divisor ℤ X} {ω : F.Form},\n          F.IsDivOfForm D ω → ∀ {m : ℤ}, F.FormOrd v ω m → m = D Q"
+    },
     "MinimalModel.IsCentre.formOrd_eq": {
       "kind": "theorem",
       "file": "MinimalModel/Fidelity/Centre.lean",
@@ -2437,6 +2514,17 @@
         "propext"
       ],
       "type": "∀ {k : Type u} [inst : Field k] {X : MinimalModel.NormalVariety k} {v : Valuation (MinimalModel.FF X) MinimalModel.VZ},\n  (∃ π, v π = WithZero.exp (-1)) →\n    ∀ {Q : MinimalModel.PrimeDivisor X}, MinimalModel.IsCentre v ↑Q → v.integer = MinimalModel.stalkSubring ↑Q"
+    },
+    "MinimalModel.IsCentre.of_isOpenImmersion": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/Places.lean",
+      "line": 118,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] {X Y : MinimalModel.NormalVariety k} (f : Y.toScheme ⟶ X.toScheme)\n  [inst_1 : AlgebraicGeometry.IsOpenImmersion f] {v : Valuation (MinimalModel.FF X) MinimalModel.VZ} {y : ↥Y.toScheme},\n  MinimalModel.IsCentre (Valuation.comap (AlgebraicGeometry.functionFieldEquivOfIsOpenImmersion f).symm.toRingHom v) y →\n    MinimalModel.IsCentre v (f y)"
     },
     "MinimalModel.IsCentre.valuation_eq_exp": {
       "kind": "theorem",
@@ -2525,6 +2613,50 @@
         "propext"
       ],
       "type": "{k : Type u} →\n  [inst : Field k] →\n    {X : MinimalModel.NormalVariety k} → MinimalModel.Divisor ℤ X → MinimalModel.FF X → Set ↥X.toScheme → Prop"
+    },
+    "MinimalModel.IsDivOn.eq_of_univ": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLinePrincipal.lean",
+      "line": 189,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] {X : MinimalModel.NormalVariety k} {D D' : MinimalModel.Divisor ℤ X}\n  {φ : MinimalModel.FF X}, MinimalModel.IsDivOn D φ Set.univ → MinimalModel.IsDivOn D' φ Set.univ → D = D'"
+    },
+    "MinimalModel.IsDivOn.mono": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/Places.lean",
+      "line": 68,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] {X : MinimalModel.NormalVariety k} {D : MinimalModel.Divisor ℤ X}\n  {φ : MinimalModel.FF X} {U V : Set ↥X.toScheme}, MinimalModel.IsDivOn D φ U → V ⊆ U → MinimalModel.IsDivOn D φ V"
+    },
+    "MinimalModel.IsDivOn.mul": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/Places.lean",
+      "line": 56,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] {X : MinimalModel.NormalVariety k} {D D' : MinimalModel.Divisor ℤ X}\n  {φ ψ : MinimalModel.FF X} {U : Set ↥X.toScheme},\n  MinimalModel.IsDivOn D φ U → MinimalModel.IsDivOn D' ψ U → MinimalModel.IsDivOn (D + D') (φ * ψ) U"
+    },
+    "MinimalModel.IsDivOn.zpow": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/Places.lean",
+      "line": 62,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] {X : MinimalModel.NormalVariety k} {D : MinimalModel.Divisor ℤ X}\n  {φ : MinimalModel.FF X} {U : Set ↥X.toScheme},\n  MinimalModel.IsDivOn D φ U → ∀ (n : ℤ), MinimalModel.IsDivOn (n • D) (φ ^ n) U"
     },
     "MinimalModel.IsDivisorial": {
       "kind": "def",
@@ -3283,6 +3415,17 @@
       ],
       "type": "{k : Type u} → [inst : Field k] → {X : MinimalModel.NormalVariety k} → MinimalModel.Divisor ℝ X → Prop"
     },
+    "MinimalModel.IsPseudoEffective.curveDegree_nonneg_projectiveLine": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLinePrincipal.lean",
+      "line": 328,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] [IsAlgClosed k] {D : MinimalModel.Divisor ℝ (MinimalModel.projectiveLine k)},\n  MinimalModel.IsPseudoEffective D → 0 ≤ MinimalModel.curveDegree D"
+    },
     "MinimalModel.IsPseudoEffectiveOver": {
       "kind": "def",
       "file": "MinimalModel/Statements/BasicRelative.lean",
@@ -3341,7 +3484,7 @@
     "MinimalModel.IsQSemiample.isSemiample": {
       "kind": "theorem",
       "file": "MinimalModel/Fidelity/LcTrivial.lean",
-      "line": 54,
+      "line": 48,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -3858,7 +4001,7 @@
     "MinimalModel.LcTrivialFibration.IsBoundaryPart.unique": {
       "kind": "theorem",
       "file": "MinimalModel/Fidelity/LcTrivial.lean",
-      "line": 85,
+      "line": 79,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -5117,6 +5260,72 @@
       ],
       "type": "∀ {k : Type u} [inst : Field k] {X : MinimalModel.NormalVariety k} {I : MinimalModel.IntersectionData X}\n  {D D' : MinimalModel.Divisor ℝ X}, MinimalModel.NumEquiv I D D' → MinimalModel.NumEquiv I D' D"
     },
+    "MinimalModel.P1": {
+      "kind": "def",
+      "file": "MinimalModel/Fidelity/ProjectiveLine.lean",
+      "line": 89,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "(k : Type u) → [Field k] → AlgebraicGeometry.Scheme"
+    },
+    "MinimalModel.P1Str": {
+      "kind": "def",
+      "file": "MinimalModel/Fidelity/ProjectiveLine.lean",
+      "line": 96,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "(k : Type u) → [inst : Field k] → MinimalModel.P1 k ⟶ AlgebraicGeometry.Spec ↧k"
+    },
+    "MinimalModel.P1coord": {
+      "kind": "def",
+      "file": "MinimalModel/Fidelity/ProjectiveLine.lean",
+      "line": 403,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "(k : Type u) → [inst : Field k] → MinimalModel.FF (MinimalModel.projectiveLine k)"
+    },
+    "MinimalModel.P1coord_mul_chartCoord_one": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineCanonical.lean",
+      "line": 154,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k], MinimalModel.P1coord k * MinimalModel.chartCoord k 1 = 1"
+    },
+    "MinimalModel.P1lin": {
+      "kind": "def",
+      "file": "MinimalModel/Fidelity/ProjectiveLinePrincipal.lean",
+      "line": 117,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "(k : Type u) → [inst : Field k] → k → MinimalModel.FF (MinimalModel.projectiveLine k)"
+    },
+    "MinimalModel.P1lin_eq": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLinePrincipal.lean",
+      "line": 125,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] (r : k),\n  MinimalModel.P1lin k r =\n    MinimalModel.P1coord k *\n      (1 - (algebraMap k (MinimalModel.FF (MinimalModel.projectiveLine k))) r * MinimalModel.chartCoord k 1)"
+    },
     "MinimalModel.Pair": {
       "kind": "inductive",
       "file": "MinimalModel/Statements/Basic.lean",
@@ -5301,7 +5510,7 @@
     "MinimalModel.Pair.toSubPair": {
       "kind": "def",
       "file": "MinimalModel/Fidelity/LcTrivial.lean",
-      "line": 90,
+      "line": 84,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -5312,7 +5521,7 @@
     "MinimalModel.Pair.toSubPair_kΔ": {
       "kind": "theorem",
       "file": "MinimalModel/Fidelity/LcTrivial.lean",
-      "line": 93,
+      "line": 87,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -5468,6 +5677,61 @@
         "propext"
       ],
       "type": "{k : Type u} →\n  [inst : Field k] → {X : MinimalModel.NormalVariety k} → {C : MinimalModel.Curve X} → MinimalModel.Place C → ℕ"
+    },
+    "MinimalModel.Place.degree_eq_one": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineDegree.lean",
+      "line": 33,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] {X : MinimalModel.NormalVariety k} {C : MinimalModel.Curve X}\n  (w : MinimalModel.Place C),\n  (∀ (a : ↑(X.toScheme.residueField ↑C)), ↑w a ≤ 1 → ∃ c, ↑w (a - (X.toResidueField ↑C) c) \u003c 1) → w.degree = 1"
+    },
+    "MinimalModel.Place.eq_placeAt": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/Places.lean",
+      "line": 217,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] {X : MinimalModel.NormalVariety k} {hη : Order.height (genericPoint ↥X.toScheme) = 1}\n  {w : MinimalModel.Place (MinimalModel.genericCurve hη)} {P : MinimalModel.PrimeDivisor X},\n  MinimalModel.IsCentre w.toFF ↑P → w = MinimalModel.placeAt hη P"
+    },
+    "MinimalModel.Place.exists_toFF_eq": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/Places.lean",
+      "line": 154,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] {X : MinimalModel.NormalVariety k} {hη : Order.height (genericPoint ↥X.toScheme) = 1}\n  (w : MinimalModel.Place (MinimalModel.genericCurve hη)), ∃ π, w.toFF π = WithZero.exp (-1)"
+    },
+    "MinimalModel.Place.toFF": {
+      "kind": "def",
+      "file": "MinimalModel/Fidelity/Places.lean",
+      "line": 146,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{k : Type u} →\n  [inst : Field k] →\n    {X : MinimalModel.NormalVariety k} →\n      {hη : Order.height (genericPoint ↥X.toScheme) = 1} →\n        MinimalModel.Place (MinimalModel.genericCurve hη) → Valuation (MinimalModel.FF X) MinimalModel.VZ"
+    },
+    "MinimalModel.Place.toFF_apply": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/Places.lean",
+      "line": 150,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] {X : MinimalModel.NormalVariety k} {hη : Order.height (genericPoint ↥X.toScheme) = 1}\n  (w : MinimalModel.Place (MinimalModel.genericCurve hη)) (φ : MinimalModel.FF X),\n  w.toFF φ = ↑w ((AlgebraicGeometry.functionFieldEquivResidueField X.toScheme) φ)"
     },
     "MinimalModel.PrimeDivisor": {
       "kind": "def",
@@ -5686,7 +5950,7 @@
     "MinimalModel.QLinEquivR.rLinEquiv": {
       "kind": "theorem",
       "file": "MinimalModel/Fidelity/LcTrivial.lean",
-      "line": 78,
+      "line": 72,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -5697,7 +5961,7 @@
     "MinimalModel.QLinEquivR.refl": {
       "kind": "theorem",
       "file": "MinimalModel/Fidelity/LcTrivial.lean",
-      "line": 67,
+      "line": 61,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -5708,7 +5972,7 @@
     "MinimalModel.QLinEquivR.symm": {
       "kind": "theorem",
       "file": "MinimalModel/Fidelity/LcTrivial.lean",
-      "line": 71,
+      "line": 65,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -5737,6 +6001,17 @@
         "propext"
       ],
       "type": "{k : Type u} →\n  [inst : Field k] → {X : MinimalModel.NormalVariety k} → MinimalModel.Divisor ℝ X → MinimalModel.Divisor ℝ X → Prop"
+    },
+    "MinimalModel.RLinEquiv.curveDegree_eq": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLinePrincipal.lean",
+      "line": 264,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] [IsAlgClosed k] {D D' : MinimalModel.Divisor ℝ (MinimalModel.projectiveLine k)},\n  MinimalModel.RLinEquiv D D' → MinimalModel.curveDegree D = MinimalModel.curveDegree D'"
     },
     "MinimalModel.RRSpace": {
       "kind": "def",
@@ -14501,6 +14776,17 @@
       ],
       "type": "∀ {k : Type u} [inst : Field k] {Q : MinimalModel.PrimeDivisor (MinimalModel.affineLine k)},\n  Q ≠ MinimalModel.zeroDivisor k → Polynomial.X ∉ (MinimalModel.toPrime ↑Q).asIdeal"
     },
+    "MinimalModel.X_sub_C_notMem_of_ne": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLinePrincipal.lean",
+      "line": 48,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] {r : k} {Q : MinimalModel.PrimeDivisor (MinimalModel.affineLine k)},\n  Q ≠ MinimalModel.pointDivisor r → Polynomial.X - Polynomial.C r ∉ (MinimalModel.toPrime ↑Q).asIdeal"
+    },
     "MinimalModel.affineLine": {
       "kind": "def",
       "file": "MinimalModel/Fidelity/AffineLine.lean",
@@ -14798,6 +15084,17 @@
       ],
       "type": "∀ (k : Type u) [inst : Field k] [inst_1 : IsAlgClosed k] [inst_2 : CharZero k],\n  MinimalModel.AlgIntFoliationMMPPseff k → MinimalModel.AlgIntFoliationMMP k"
     },
+    "MinimalModel.algebraMap_C_projectiveLine": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLinePrincipal.lean",
+      "line": 104,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] (c : k),\n  (algebraMap (Polynomial k) (MinimalModel.FF (MinimalModel.projectiveLine k))) (Polynomial.C c) =\n    (algebraMap k (MinimalModel.FF (MinimalModel.projectiveLine k))) c"
+    },
     "MinimalModel.algebraMap_mem_stalkSubring": {
       "kind": "theorem",
       "file": "MinimalModel/Fidelity/AffineLine.lean",
@@ -14819,6 +15116,17 @@
         "propext"
       ],
       "type": "{k : Type u} →\n  [inst : Field k] →\n    {X : MinimalModel.NormalVariety k} →\n      MinimalModel.IntersectionData X →\n        (X.toScheme ≅ X.toScheme) → Set (MinimalModel.Curve X → ℝ) → Set (MinimalModel.Curve X → ℝ)"
+    },
+    "MinimalModel.bijective_placeAt": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/Places.lean",
+      "line": 266,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] {X : MinimalModel.NormalVariety k} (hη : Order.height (genericPoint ↥X.toScheme) = 1),\n  (∀ (w : MinimalModel.Place (MinimalModel.genericCurve hη)), ∃ P, MinimalModel.IsCentre w.toFF ↑P) →\n    Function.Bijective (MinimalModel.placeAt hη)"
     },
     "MinimalModel.canonicalRing": {
       "kind": "def",
@@ -14897,6 +15205,435 @@
       ],
       "type": "∀ (k : Type u) [inst : Field k] [inst_1 : PerfectField k] (p : ℕ) [inst_2 : CharP k p],\n  (∀ (A : MinimalModel.PairModel k), A.X.dim = 3 → MinimalModel.IsLc A.P → MinimalModel.EveryProgramEnds A) →\n    MinimalModel.CharP3foldLcMMP k p"
     },
+    "MinimalModel.chart": {
+      "kind": "def",
+      "file": "MinimalModel/Fidelity/ProjectiveLine.lean",
+      "line": 119,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "(k : Type u) → [inst : Field k] → Fin 2 → ((MinimalModel.affineLine k).toScheme ⟶ MinimalModel.P1 k)"
+    },
+    "MinimalModel.chartCoord": {
+      "kind": "def",
+      "file": "MinimalModel/Fidelity/ProjectiveLineCanonical.lean",
+      "line": 83,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "(k : Type u) → [inst : Field k] → Fin 2 → MinimalModel.FF (MinimalModel.projectiveLine k)"
+    },
+    "MinimalModel.chartCoord_mem": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineCanonical.lean",
+      "line": 119,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] (i : Fin 2) (Q : MinimalModel.PrimeDivisor (MinimalModel.affineLine k)),\n  MinimalModel.chartCoord k i ∈ MinimalModel.stalkSubring ↑(MinimalModel.chartDivisor i Q)"
+    },
+    "MinimalModel.chartCoord_zero": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineCanonical.lean",
+      "line": 151,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k], MinimalModel.chartCoord k 0 = MinimalModel.P1coord k"
+    },
+    "MinimalModel.chartDeriv": {
+      "kind": "def",
+      "file": "MinimalModel/Fidelity/ProjectiveLineCanonical.lean",
+      "line": 31,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "(k : Type u) →\n  [inst : Field k] →\n    Fin 2 →\n      Derivation k (MinimalModel.FF (MinimalModel.projectiveLine k)) (MinimalModel.FF (MinimalModel.projectiveLine k))"
+    },
+    "MinimalModel.chartDeriv_apply": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineCanonical.lean",
+      "line": 51,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] (i : Fin 2) (a : MinimalModel.FF (MinimalModel.projectiveLine k)),\n  (MinimalModel.chartDeriv k i) a =\n    (MinimalModel.chartEquiv k i).symm\n      ((MinimalModel.derivL k)\n        ((KaehlerDifferential.D k (MinimalModel.FF (MinimalModel.affineLine k))) ((MinimalModel.chartEquiv k i) a)))"
+    },
+    "MinimalModel.chartDeriv_chartCoord": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineCanonical.lean",
+      "line": 107,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] (i : Fin 2), (MinimalModel.chartDeriv k i) (MinimalModel.chartCoord k i) = 1"
+    },
+    "MinimalModel.chartDeriv_mem": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineCanonical.lean",
+      "line": 66,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] (i : Fin 2) (Q : MinimalModel.PrimeDivisor (MinimalModel.affineLine k))\n  {a : MinimalModel.FF (MinimalModel.projectiveLine k)},\n  a ∈ MinimalModel.stalkSubring ↑(MinimalModel.chartDivisor i Q) →\n    (MinimalModel.chartDeriv k i) a ∈ MinimalModel.stalkSubring ↑(MinimalModel.chartDivisor i Q)"
+    },
+    "MinimalModel.chartDivisor": {
+      "kind": "def",
+      "file": "MinimalModel/Fidelity/ProjectiveLine.lean",
+      "line": 253,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{k : Type u} →\n  [inst : Field k] →\n    Fin 2 →\n      MinimalModel.PrimeDivisor (MinimalModel.affineLine k) → MinimalModel.PrimeDivisor (MinimalModel.projectiveLine k)"
+    },
+    "MinimalModel.chartDivisor_injective": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLine.lean",
+      "line": 345,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] (i : Fin 2), Function.Injective (MinimalModel.chartDivisor i)"
+    },
+    "MinimalModel.chartEquiv": {
+      "kind": "def",
+      "file": "MinimalModel/Fidelity/ProjectiveLineDivisors.lean",
+      "line": 211,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "(k : Type u) →\n  [inst : Field k] →\n    Fin 2 → MinimalModel.FF (MinimalModel.projectiveLine k) ≃+* MinimalModel.FF (MinimalModel.affineLine k)"
+    },
+    "MinimalModel.chartEquiv_algebraMap": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineDivisors.lean",
+      "line": 246,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] (i : Fin 2) (c : k),\n  (MinimalModel.chartEquiv k i) ((algebraMap k (MinimalModel.FF (MinimalModel.projectiveLine k))) c) =\n    (algebraMap k (MinimalModel.FF (MinimalModel.affineLine k))) c"
+    },
+    "MinimalModel.chartEquiv_one_P1coord_mul_coord": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineDivisors.lean",
+      "line": 292,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k], (MinimalModel.chartEquiv k 1) (MinimalModel.P1coord k) * MinimalModel.coord k = 1"
+    },
+    "MinimalModel.chartEquiv_one_P1coord_ne_zero": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineDivisors.lean",
+      "line": 401,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k], (MinimalModel.chartEquiv k 1) (MinimalModel.P1coord k) ≠ 0"
+    },
+    "MinimalModel.chartEquiv_one_sub": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLinePrincipal.lean",
+      "line": 132,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] (r : k),\n  (MinimalModel.chartEquiv k 1)\n      (1 - (algebraMap k (MinimalModel.FF (MinimalModel.projectiveLine k))) r * MinimalModel.chartCoord k 1) =\n    (algebraMap (Polynomial k) (MinimalModel.FF (MinimalModel.affineLine k))) (1 - Polynomial.C r * Polynomial.X)"
+    },
+    "MinimalModel.chartEquiv_zero": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineDivisors.lean",
+      "line": 243,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k], MinimalModel.chartEquiv k 0 = MinimalModel.functionFieldEquiv k"
+    },
+    "MinimalModel.chartForm": {
+      "kind": "def",
+      "file": "MinimalModel/Fidelity/ProjectiveLineCanonical.lean",
+      "line": 95,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "(k : Type u) → [inst : Field k] → Fin 2 → MinimalModel.TopForm (MinimalModel.projectiveLine k)"
+    },
+    "MinimalModel.chartFormCoeff": {
+      "kind": "def",
+      "file": "MinimalModel/Fidelity/ProjectiveLineCanonical.lean",
+      "line": 87,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "(k : Type u) →\n  [inst : Field k] →\n    Fin 2 →\n      MinimalModel.TopForm (MinimalModel.projectiveLine k) →ₗ[MinimalModel.FF (MinimalModel.projectiveLine k)]\n        MinimalModel.FF (MinimalModel.projectiveLine k)"
+    },
+    "MinimalModel.chartFormCoeffT": {
+      "kind": "def",
+      "file": "MinimalModel/Fidelity/ProjectiveLineFoliation.lean",
+      "line": 156,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "(k : Type u) →\n  [inst : Field k] →\n    [inst_1 : IsAlgClosed k] →\n      Fin 2 →\n        (MinimalModel.tangentP1 k).Form →ₗ[MinimalModel.FF (MinimalModel.projectiveLine k)]\n          MinimalModel.FF (MinimalModel.projectiveLine k)"
+    },
+    "MinimalModel.chartFormCoeffT_mem": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineFoliation.lean",
+      "line": 189,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] [inst_1 : IsAlgClosed k] (i : Fin 2)\n  (Q : MinimalModel.PrimeDivisor (MinimalModel.affineLine k)) {ω : (MinimalModel.tangentP1 k).Form},\n  ω ∈ (MinimalModel.tangentP1 k).formLattice (MinimalModel.stalkSubring ↑(MinimalModel.chartDivisor i Q)) →\n    (MinimalModel.chartFormCoeffT k i) ω ∈ MinimalModel.stalkSubring ↑(MinimalModel.chartDivisor i Q)"
+    },
+    "MinimalModel.chartFormCoeffT_smul_chartFormT": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineFoliation.lean",
+      "line": 180,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] [inst_1 : IsAlgClosed k] (i : Fin 2)\n  (g : MinimalModel.FF (MinimalModel.projectiveLine k)),\n  (MinimalModel.chartFormCoeffT k i) (g • MinimalModel.chartFormT k i) = g"
+    },
+    "MinimalModel.chartFormCoeffT_ιMulti": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineFoliation.lean",
+      "line": 169,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] [inst_1 : IsAlgClosed k] (i : Fin 2)\n  (a : Fin (MinimalModel.tangentP1 k).rank → MinimalModel.FF (MinimalModel.projectiveLine k)),\n  (MinimalModel.chartFormCoeffT k i)\n      ((exteriorPower.ιMulti (MinimalModel.FF (MinimalModel.projectiveLine k)) (MinimalModel.tangentP1 k).rank) fun j =\u003e\n        (KaehlerDifferential.D (↥(MinimalModel.tangentP1 k).L) (MinimalModel.FF (MinimalModel.projectiveLine k)))\n          (a j)) =\n    (MinimalModel.chartDeriv k i) (a MinimalModel.indexT)"
+    },
+    "MinimalModel.chartFormCoeff_mem": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineCanonical.lean",
+      "line": 124,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] (i : Fin 2) (Q : MinimalModel.PrimeDivisor (MinimalModel.affineLine k))\n  {ω : MinimalModel.TopForm (MinimalModel.projectiveLine k)},\n  ω ∈ MinimalModel.formLattice (MinimalModel.stalkSubring ↑(MinimalModel.chartDivisor i Q)) →\n    (MinimalModel.chartFormCoeff k i) ω ∈ MinimalModel.stalkSubring ↑(MinimalModel.chartDivisor i Q)"
+    },
+    "MinimalModel.chartFormCoeff_smul_chartForm": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineCanonical.lean",
+      "line": 110,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] (i : Fin 2) (g : MinimalModel.FF (MinimalModel.projectiveLine k)),\n  (MinimalModel.chartFormCoeff k i) (g • MinimalModel.chartForm k i) = g"
+    },
+    "MinimalModel.chartFormCoeff_ιMulti": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineCanonical.lean",
+      "line": 100,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] (i : Fin 2)\n  (a : Fin (MinimalModel.projectiveLine k).dim → MinimalModel.FF (MinimalModel.projectiveLine k)),\n  (MinimalModel.chartFormCoeff k i)\n      ((exteriorPower.ιMulti (MinimalModel.FF (MinimalModel.projectiveLine k)) (MinimalModel.projectiveLine k).dim)\n        fun j =\u003e (KaehlerDifferential.D k (MinimalModel.FF (MinimalModel.projectiveLine k))) (a j)) =\n    (MinimalModel.chartDeriv k i) (a MinimalModel.indexP1)"
+    },
+    "MinimalModel.chartFormT": {
+      "kind": "def",
+      "file": "MinimalModel/Fidelity/ProjectiveLineFoliation.lean",
+      "line": 164,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "(k : Type u) → [inst : Field k] → [inst_1 : IsAlgClosed k] → Fin 2 → (MinimalModel.tangentP1 k).Form"
+    },
+    "MinimalModel.chartFormT_ne_zero": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineFoliation.lean",
+      "line": 184,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] [inst_1 : IsAlgClosed k] (i : Fin 2), MinimalModel.chartFormT k i ≠ 0"
+    },
+    "MinimalModel.chartFormT_zero_eq": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineFoliation.lean",
+      "line": 225,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] [inst_1 : IsAlgClosed k],\n  MinimalModel.chartFormT k 0 = -MinimalModel.P1coord k ^ 2 • MinimalModel.chartFormT k 1"
+    },
+    "MinimalModel.chartForm_ne_zero": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineCanonical.lean",
+      "line": 114,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] (i : Fin 2), MinimalModel.chartForm k i ≠ 0"
+    },
+    "MinimalModel.chartForm_zero_eq": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineCanonical.lean",
+      "line": 169,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k], MinimalModel.chartForm k 0 = -MinimalModel.P1coord k ^ 2 • MinimalModel.chartForm k 1"
+    },
+    "MinimalModel.chartRingIso": {
+      "kind": "def",
+      "file": "MinimalModel/Fidelity/ProjectiveLine.lean",
+      "line": 105,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "(k : Type u) →\n  [inst : Field k] →\n    (i : Fin 2) → ↧(HomogeneousLocalization.Away (MvPolynomial.grading2 k) (MvPolynomial.X i)) ≅ ↧(Polynomial k)"
+    },
+    "MinimalModel.chartSpec": {
+      "kind": "def",
+      "file": "MinimalModel/Fidelity/ProjectiveLine.lean",
+      "line": 110,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "(k : Type u) → [inst : Field k] → Fin 2 → (AlgebraicGeometry.Spec ↧(Polynomial k) ⟶ MinimalModel.P1 k)"
+    },
+    "MinimalModel.chart_comp_P1Str": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLine.lean",
+      "line": 145,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ (k : Type u) [inst : Field k] (i : Fin 2),\n  CategoryTheory.CategoryStruct.comp (MinimalModel.chart k i) (MinimalModel.P1Str k) = (MinimalModel.affineLine k).str"
+    },
+    "MinimalModel.chart_genericPoint": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLine.lean",
+      "line": 233,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] (i : Fin 2),\n  (MinimalModel.chart k i) (genericPoint ↥(MinimalModel.affineLine k).toScheme) = genericPoint ↥(MinimalModel.P1 k)"
+    },
+    "MinimalModel.chart_mem_range_other_iff": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineDivisors.lean",
+      "line": 330,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] (i : Fin 2) (y : ↥(MinimalModel.affineLine k).toScheme),\n  (MinimalModel.chart k i) y ∈ Set.range ⇑(MinimalModel.chart k (MvPolynomial.other i)) ↔\n    Polynomial.X ∉ (MinimalModel.toPrime y).asIdeal"
+    },
+    "MinimalModel.chart_one_mem_basicOpen_iff": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLine.lean",
+      "line": 296,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] (y : ↥(MinimalModel.affineLine k).toScheme),\n  (MinimalModel.chart k 1) y ∈ AlgebraicGeometry.Proj.basicOpen (MvPolynomial.grading2 k) (MvPolynomial.X 0) ↔\n    Polynomial.X ∉ (MinimalModel.toPrime y).asIdeal"
+    },
+    "MinimalModel.chart_one_preimage_basicOpen": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLine.lean",
+      "line": 283,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k],\n  (TopologicalSpace.Opens.map (MinimalModel.chart k 1).base).obj\n      (AlgebraicGeometry.Proj.basicOpen (MvPolynomial.grading2 k) (MvPolynomial.X 0)) =\n    PrimeSpectrum.basicOpen Polynomial.X"
+    },
+    "MinimalModel.chart_preimage_basicOpen": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineDivisors.lean",
+      "line": 317,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] (i : Fin 2),\n  (TopologicalSpace.Opens.map (MinimalModel.chart k i).base).obj\n      (AlgebraicGeometry.Proj.basicOpen (MvPolynomial.grading2 k) (MvPolynomial.X (MvPolynomial.other i))) =\n    PrimeSpectrum.basicOpen Polynomial.X"
+    },
+    "MinimalModel.chart_zeroPoint_notMem": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineDivisors.lean",
+      "line": 339,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] (i : Fin 2),\n  (MinimalModel.chart k i) (MinimalModel.zeroPoint k) ∉ Set.range ⇑(MinimalModel.chart k (MvPolynomial.other i))"
+    },
     "MinimalModel.closedMovCone": {
       "kind": "def",
       "file": "MinimalModel/Statements/Cones.lean",
@@ -14907,6 +15644,61 @@
         "propext"
       ],
       "type": "{k : Type u} →\n  [inst : Field k] →\n    {X : MinimalModel.NormalVariety k} → MinimalModel.IntersectionData X → Set (MinimalModel.Curve X → ℝ)"
+    },
+    "MinimalModel.coheight_affineLine_of_ne": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLine.lean",
+      "line": 196,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] {y : ↥(MinimalModel.affineLine k).toScheme},\n  y ≠ genericPoint ↥(MinimalModel.affineLine k).toScheme → Order.coheight y = 1"
+    },
+    "MinimalModel.coheight_chart": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLine.lean",
+      "line": 228,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] (i : Fin 2) (y : ↥(MinimalModel.affineLine k).toScheme),\n  Order.coheight ((MinimalModel.chart k i) y) = Order.coheight y"
+    },
+    "MinimalModel.coheight_eq_one_iff": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLine.lean",
+      "line": 246,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] (x : ↥(MinimalModel.projectiveLine k).toScheme),\n  Order.coheight x = 1 ↔ x ≠ genericPoint ↥(MinimalModel.projectiveLine k).toScheme"
+    },
+    "MinimalModel.coheight_eq_one_of_ne_genericPoint": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLine.lean",
+      "line": 238,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] (x : ↥(MinimalModel.projectiveLine k).toScheme),\n  x ≠ genericPoint ↥(MinimalModel.projectiveLine k).toScheme → Order.coheight x = 1"
+    },
+    "MinimalModel.coheight_genericPoint": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLine.lean",
+      "line": 37,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] {X : MinimalModel.NormalVariety k}, Order.coheight (genericPoint ↥X.toScheme) = 0"
     },
     "MinimalModel.coheight_le_one_of_dim_eq_one": {
       "kind": "theorem",
@@ -14919,6 +15711,17 @@
       ],
       "type": "∀ {k : Type u} [inst : Field k] {X : MinimalModel.NormalVariety k},\n  X.dim = 1 → ∀ (x : ↥X.toScheme), Order.coheight x ≤ 1"
     },
+    "MinimalModel.coheight_le_one_of_forall": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLine.lean",
+      "line": 41,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] {X : MinimalModel.NormalVariety k},\n  (∀ (x : ↥X.toScheme), x ≠ genericPoint ↥X.toScheme → Order.coheight x = 1) → ∀ (x : ↥X.toScheme), Order.coheight x ≤ 1"
+    },
     "MinimalModel.coheight_le_topologicalKrullDim": {
       "kind": "theorem",
       "file": "MinimalModel/Fidelity/Centre.lean",
@@ -14929,6 +15732,17 @@
         "propext"
       ],
       "type": "∀ {k : Type u} [inst : Field k] {X : MinimalModel.NormalVariety k} (x : ↥X.toScheme),\n  ↑(Order.coheight x) ≤ topologicalKrullDim ↥X.toScheme"
+    },
+    "MinimalModel.coheight_pointAt": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLinePrincipal.lean",
+      "line": 39,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] (r : k), Order.coheight (MinimalModel.pointAt r) = 1"
     },
     "MinimalModel.coheight_zeroPoint": {
       "kind": "theorem",
@@ -15040,6 +15854,181 @@
       ],
       "type": "∀ (k : Type u) [inst : Field k], MinimalModel.coord k ≠ 0"
     },
+    "MinimalModel.curveClass_infinityRC": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineF2.lean",
+      "line": 135,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] [IsAlgClosed k] (C : MinimalModel.Curve (MinimalModel.projectiveLine k)),\n  (MinimalModel.intersectionDataProjectiveLine k).curveClass C (MinimalModel.infinityRC k) = 1"
+    },
+    "MinimalModel.curveDegree": {
+      "kind": "def",
+      "file": "MinimalModel/Fidelity/Places.lean",
+      "line": 235,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{k : Type u} →\n  [inst : Field k] →\n    {X : MinimalModel.NormalVariety k} →\n      {hη : Order.height (genericPoint ↥X.toScheme) = 1} →\n        {R : Type u_1} → [inst_1 : CommSemiring R] → MinimalModel.Divisor R X → R"
+    },
+    "MinimalModel.curveDegree.congr_simp": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLinePrincipal.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] {X : MinimalModel.NormalVariety k} {hη : Order.height (genericPoint ↥X.toScheme) = 1}\n  {R : Type u_1} [inst_1 : CommSemiring R] (D D_1 : MinimalModel.Divisor R X),\n  D = D_1 → MinimalModel.curveDegree D = MinimalModel.curveDegree D_1"
+    },
+    "MinimalModel.curveDegree_P1lin": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLinePrincipal.lean",
+      "line": 196,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] [IsAlgClosed k] (r : k),\n  MinimalModel.curveDegree\n      ((fun₀ | MinimalModel.chartDivisor 0 (MinimalModel.pointDivisor r) =\u003e 1) - fun₀ | MinimalModel.infinity k =\u003e 1) =\n    0"
+    },
+    "MinimalModel.curveDegree_add": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/Places.lean",
+      "line": 239,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] {X : MinimalModel.NormalVariety k} {hη : Order.height (genericPoint ↥X.toScheme) = 1}\n  {R : Type u_1} [inst_1 : CommSemiring R] (D D' : MinimalModel.Divisor R X),\n  MinimalModel.curveDegree (D + D') = MinimalModel.curveDegree D + MinimalModel.curveDegree D'"
+    },
+    "MinimalModel.curveDegree_eq_zero_of_isPrincipal": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLinePrincipal.lean",
+      "line": 236,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] [IsAlgClosed k] {D : MinimalModel.Divisor ℤ (MinimalModel.projectiveLine k)},\n  MinimalModel.IsPrincipal D → MinimalModel.curveDegree D = 0"
+    },
+    "MinimalModel.curveDegree_eq_zero_of_mem_span": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLinePrincipal.lean",
+      "line": 252,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] [IsAlgClosed k] {D : MinimalModel.Divisor ℝ (MinimalModel.projectiveLine k)},\n  D ∈ Submodule.span ℝ (MinimalModel.Divisor.toReal '' {E | MinimalModel.IsPrincipal E}) →\n    MinimalModel.curveDegree D = 0"
+    },
+    "MinimalModel.curveDegree_nonneg_of_isRelAmple": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLinePrincipal.lean",
+      "line": 299,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] [IsAlgClosed k] {D : MinimalModel.Divisor ℤ (MinimalModel.projectiveLine k)},\n  MinimalModel.IsRelAmple D (MinimalModel.projectiveLine k).str → 0 ≤ MinimalModel.curveDegree D"
+    },
+    "MinimalModel.curveDegree_nonneg_of_nonneg": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLinePrincipal.lean",
+      "line": 292,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] [IsAlgClosed k] {R : Type u_1} [inst_2 : CommSemiring R] [inst_3 : PartialOrder R]\n  [IsOrderedRing R] {E : MinimalModel.Divisor R (MinimalModel.projectiveLine k)},\n  (∀ (P : MinimalModel.PrimeDivisor (MinimalModel.projectiveLine k)), 0 ≤ E P) → 0 ≤ MinimalModel.curveDegree E"
+    },
+    "MinimalModel.curveDegree_projectiveLine": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineDegree.lean",
+      "line": 226,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] [IsAlgClosed k] {R : Type u_1} [inst_2 : CommSemiring R]\n  (D : MinimalModel.Divisor R (MinimalModel.projectiveLine k)), MinimalModel.curveDegree D = Finsupp.sum D fun x r =\u003e r"
+    },
+    "MinimalModel.curveDegree_single": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineDegree.lean",
+      "line": 116,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] {X : MinimalModel.NormalVariety k} {hη : Order.height (genericPoint ↥X.toScheme) = 1}\n  {R : Type u_1} [inst_1 : CommSemiring R] (P : MinimalModel.PrimeDivisor X) (r : R),\n  (MinimalModel.curveDegree fun₀ | P =\u003e r) = r * ↑(MinimalModel.placeAt hη P).degree"
+    },
+    "MinimalModel.curveDegree_single_projectiveLine": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineDegree.lean",
+      "line": 232,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] [IsAlgClosed k] {R : Type u_1} [inst_2 : CommSemiring R]\n  (P : MinimalModel.PrimeDivisor (MinimalModel.projectiveLine k)) (r : R), (MinimalModel.curveDegree fun₀ | P =\u003e r) = r"
+    },
+    "MinimalModel.curveDegree_smul": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/Places.lean",
+      "line": 243,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] {X : MinimalModel.NormalVariety k} {hη : Order.height (genericPoint ↥X.toScheme) = 1}\n  {R : Type u_1} [inst_1 : CommSemiring R] (r : R) (D : MinimalModel.Divisor R X),\n  MinimalModel.curveDegree (r • D) = r * MinimalModel.curveDegree D"
+    },
+    "MinimalModel.curveDegree_sub_projectiveLine": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLinePrincipal.lean",
+      "line": 182,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] (D D' : MinimalModel.Divisor ℤ (MinimalModel.projectiveLine k)),\n  MinimalModel.curveDegree (D - D') = MinimalModel.curveDegree D - MinimalModel.curveDegree D'"
+    },
+    "MinimalModel.curveDegree_tangentFoliatedPairP1_KFB": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineFoliation.lean",
+      "line": 287,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] [inst_1 : IsAlgClosed k],\n  MinimalModel.curveDegree (MinimalModel.tangentFoliatedPairP1 k).KFB = -2"
+    },
+    "MinimalModel.curveDegree_toReal": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/Places.lean",
+      "line": 249,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] {X : MinimalModel.NormalVariety k} {hη : Order.height (genericPoint ↥X.toScheme) = 1}\n  (D : MinimalModel.Divisor ℤ X), MinimalModel.curveDegree D.toReal = ↑(MinimalModel.curveDegree D)"
+    },
     "MinimalModel.dX": {
       "kind": "def",
       "file": "MinimalModel/Fidelity/AffineLine.lean",
@@ -15061,6 +16050,28 @@
         "propext"
       ],
       "type": "∀ {k : Type u} [inst : Field k], MinimalModel.dX k ≠ 0"
+    },
+    "MinimalModel.degreeP1": {
+      "kind": "def",
+      "file": "MinimalModel/Fidelity/ProjectiveLinePrincipal.lean",
+      "line": 280,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "(k : Type u) → [inst : Field k] → MinimalModel.Divisor ℝ (MinimalModel.projectiveLine k) →ₗ[ℝ] ℝ"
+    },
+    "MinimalModel.degreeP1_apply": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLinePrincipal.lean",
+      "line": 286,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] (D : MinimalModel.Divisor ℝ (MinimalModel.projectiveLine k)),\n  (MinimalModel.degreeP1 k) D = MinimalModel.curveDegree D"
     },
     "MinimalModel.derivL": {
       "kind": "def",
@@ -15150,6 +16161,17 @@
       ],
       "type": "{k : Type u} →\n  [inst : Field k] →\n    {X : MinimalModel.NormalVariety k} →\n      MinimalModel.Divisor ℤ X →\n        (V : X.toScheme.Opens) → CategoryTheory.Sheaf (Opens.grothendieckTopology ↥↑V) AddCommGrpCat"
     },
+    "MinimalModel.dot_projectiveLineCanonical": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineDegree.lean",
+      "line": 238,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] [IsAlgClosed k] (C : MinimalModel.Curve (MinimalModel.projectiveLine k)),\n  (MinimalModel.intersectionDataProjectiveLine k).dot (MinimalModel.projectiveLineCanonical k).K.toReal C = -2"
+    },
     "MinimalModel.effCone": {
       "kind": "def",
       "file": "MinimalModel/Statements/Cones.lean",
@@ -15194,6 +16216,61 @@
       ],
       "type": "∀ {k : Type u} [inst : Field k] {X : MinimalModel.NormalVariety k} (I : MinimalModel.IntersectionData X),\n  MinimalModel.effNefCone I ⊆ MinimalModel.nefCone I"
     },
+    "MinimalModel.eq_chart_zeroPoint_of_notMem": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineDivisors.lean",
+      "line": 345,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] (i : Fin 2) {x : ↥(MinimalModel.P1 k)},\n  x ∉ Set.range ⇑(MinimalModel.chart k (MvPolynomial.other i)) → x = (MinimalModel.chart k i) (MinimalModel.zeroPoint k)"
+    },
+    "MinimalModel.eq_genericPoint_of_height_eq_one": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLine.lean",
+      "line": 71,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] {X : MinimalModel.NormalVariety k},\n  (∀ (x : ↥X.toScheme), x ≠ genericPoint ↥X.toScheme → Order.coheight x = 1) →\n    ∀ {c : ↥X.toScheme}, Order.height c = 1 → c = genericPoint ↥X.toScheme"
+    },
+    "MinimalModel.eq_infinityPoint_of_notMem": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLine.lean",
+      "line": 317,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] {x : ↥(MinimalModel.P1 k)},\n  x ∉ Set.range ⇑(MinimalModel.chart k 0) → x = MinimalModel.infinityPoint k"
+    },
+    "MinimalModel.eq_infinity_or_mem_range_chart_zero": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLine.lean",
+      "line": 331,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] (P : MinimalModel.PrimeDivisor (MinimalModel.projectiveLine k)),\n  P = MinimalModel.infinity k ∨ ∃ Q, P = MinimalModel.chartDivisor 0 Q"
+    },
+    "MinimalModel.eq_of_specializes": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineDivisors.lean",
+      "line": 367,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] (P : MinimalModel.PrimeDivisor (MinimalModel.projectiveLine k))\n  {y : ↥(MinimalModel.projectiveLine k).toScheme}, ↑P ⤳ y → y = ↑P"
+    },
     "MinimalModel.eq_zero_of_mem_coneOfCurves": {
       "kind": "theorem",
       "file": "MinimalModel/Fidelity/PointPairs.lean",
@@ -15204,6 +16281,28 @@
         "propext"
       ],
       "type": "∀ {k : Type u} [inst : Field k] {A : MinimalModel.PairModel k},\n  IsEmpty (MinimalModel.Curve A.X) → ∀ {z : MinimalModel.CurveSpace A.X}, z ∈ A.I.coneOfCurves → z = 0"
+    },
+    "MinimalModel.exists_chartEquiv_transition": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineDivisors.lean",
+      "line": 257,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] (i : Fin 2)\n  (g : HomogeneousLocalization.Away (MvPolynomial.grading2 k) (MvPolynomial.X i) →+* MinimalModel.Away01 k),\n  CategoryTheory.CategoryStruct.comp (AlgebraicGeometry.Spec.map (CommRingCat.ofHom g))\n        (AlgebraicGeometry.Proj.awayι (MvPolynomial.grading2 k) (MvPolynomial.X i) ⋯ ⋯) =\n      MinimalModel.ι01 k →\n    ∃ e,\n      (∀ (φ : MinimalModel.FF (MinimalModel.projectiveLine k)),\n          (AlgebraicGeometry.functionFieldEquivOfIsOpenImmersion (MinimalModel.ι01 k)) φ =\n            e ((MinimalModel.chartEquiv k i) φ)) ∧\n        e (MinimalModel.coord k) =\n          (CategoryTheory.ConcreteCategory.hom\n              ((AlgebraicGeometry.Spec ↧(MinimalModel.Away01 k)).presheaf.germ ⊤\n                (genericPoint ↥(AlgebraicGeometry.Spec ↧(MinimalModel.Away01 k))) trivial))\n            ((CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.ΓSpecIso ↧(MinimalModel.Away01 k)).inv)\n              (g (MvPolynomial.awayCoord i)))"
+    },
+    "MinimalModel.exists_eq_chartDivisor": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineDivisors.lean",
+      "line": 360,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] (i : Fin 2) {P : MinimalModel.PrimeDivisor (MinimalModel.projectiveLine k)},\n  ↑P ∈ Set.range ⇑(MinimalModel.chart k i) → ∃ Q, P = MinimalModel.chartDivisor i Q"
     },
     "MinimalModel.exists_finite_program": {
       "kind": "theorem",
@@ -15227,6 +16326,72 @@
       ],
       "type": "∀ {k : Type u} [inst : Field k] {X : MinimalModel.NormalVariety k},\n  MinimalModel.IsProjective X → ∃ H, MinimalModel.IsAmple H"
     },
+    "MinimalModel.exists_isCentre_affineLine": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineDivisors.lean",
+      "line": 122,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] (v : Valuation (MinimalModel.FF (MinimalModel.affineLine k)) MinimalModel.VZ),\n  (∀ (c : k), c ≠ 0 → v ((algebraMap k (MinimalModel.FF (MinimalModel.affineLine k))) c) = 1) →\n    v (MinimalModel.coord k) ≤ 1 → (∃ π, v π = WithZero.exp (-1)) → ∃ Q, MinimalModel.IsCentre v ↑Q"
+    },
+    "MinimalModel.exists_isCentre_place": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineDivisors.lean",
+      "line": 526,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] (w : MinimalModel.Place (MinimalModel.genericCurve ⋯)),\n  ∃ P, MinimalModel.IsCentre w.toFF ↑P"
+    },
+    "MinimalModel.exists_isCentre_projectiveLine": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineDivisors.lean",
+      "line": 493,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] (v : Valuation (MinimalModel.FF (MinimalModel.projectiveLine k)) MinimalModel.VZ),\n  (∀ (c : k), c ≠ 0 → v ((algebraMap k (MinimalModel.FF (MinimalModel.projectiveLine k))) c) = 1) →\n    (∃ π, v π = WithZero.exp (-1)) → ∃ P, MinimalModel.IsCentre v ↑P"
+    },
+    "MinimalModel.exists_isDivOn_algebraMap_polynomial": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLinePrincipal.lean",
+      "line": 203,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] [IsAlgClosed k] {p : Polynomial k},\n  p ≠ 0 →\n    ∃ D,\n      MinimalModel.IsDivOn D ((algebraMap (Polynomial k) (MinimalModel.FF (MinimalModel.projectiveLine k))) p)\n          Set.univ ∧\n        MinimalModel.curveDegree D = 0"
+    },
+    "MinimalModel.exists_isDivOn_of_single": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/Places.lean",
+      "line": 73,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] {X : MinimalModel.NormalVariety k} {U : Set ↥X.toScheme},\n  (∀ (P : MinimalModel.PrimeDivisor X), ∃ φ, MinimalModel.IsDivOn (fun₀ | P =\u003e 1) φ U) →\n    ∀ (D : MinimalModel.Divisor ℤ X), ∃ φ, MinimalModel.IsDivOn D φ U"
+    },
+    "MinimalModel.exists_isDivOn_single_chart": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineDivisors.lean",
+      "line": 375,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] (i : Fin 2) (P : MinimalModel.PrimeDivisor (MinimalModel.projectiveLine k)),\n  ∃ φ, MinimalModel.IsDivOn (fun₀ | P =\u003e 1) φ (Set.range ⇑(MinimalModel.chart k i))"
+    },
     "MinimalModel.exists_isMinimalModel_of_isEmpty": {
       "kind": "theorem",
       "file": "MinimalModel/Fidelity/Milestone0.lean",
@@ -15238,6 +16403,17 @@
       ],
       "type": "∀ {k : Type u} [inst : Field k] {A : MinimalModel.PairModel k},\n  IsEmpty (MinimalModel.Curve A.X) → MinimalModel.IsLc A.P → ∃ B, MinimalModel.IsMinimalModel A B"
     },
+    "MinimalModel.exists_mem_range_chart": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLine.lean",
+      "line": 134,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ (k : Type u) [inst : Field k] (x : ↥(MinimalModel.P1 k)), ∃ i, x ∈ Set.range ⇑(MinimalModel.chart k i)"
+    },
     "MinimalModel.exists_of_mem_stalkSubring": {
       "kind": "theorem",
       "file": "MinimalModel/Fidelity/AffineLine.lean",
@@ -15248,6 +16424,50 @@
         "propext"
       ],
       "type": "∀ {k : Type u} [inst : Field k] {Q : ↥(MinimalModel.affineLine k).toScheme}\n  {y : MinimalModel.FF (MinimalModel.affineLine k)},\n  y ∈ MinimalModel.stalkSubring Q →\n    ∃ a,\n      ∃ b ∉ (MinimalModel.toPrime Q).asIdeal,\n        y * (algebraMap (Polynomial k) (MinimalModel.FF (MinimalModel.affineLine k))) b =\n          (algebraMap (Polynomial k) (MinimalModel.FF (MinimalModel.affineLine k))) a"
+    },
+    "MinimalModel.exists_primeValuation_eq": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/Places.lean",
+      "line": 177,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] {X : MinimalModel.NormalVariety k} (P : MinimalModel.PrimeDivisor X),\n  ∃ π, (MinimalModel.primeValuation P) π = WithZero.exp (-1)"
+    },
+    "MinimalModel.exists_root_primeGen": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineDegree.lean",
+      "line": 155,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] [IsAlgClosed k] (Q : MinimalModel.PrimeDivisor (MinimalModel.affineLine k)),\n  ∃ r, ∀ (f : Polynomial k), Polynomial.eval r f = 0 ↔ f ∈ (MinimalModel.toPrime ↑Q).asIdeal"
+    },
+    "MinimalModel.exists_sub_algebraMap_affineLine": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineDegree.lean",
+      "line": 172,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] [IsAlgClosed k] (Q : MinimalModel.PrimeDivisor (MinimalModel.affineLine k))\n  {y : MinimalModel.FF (MinimalModel.affineLine k)},\n  y ∈ MinimalModel.stalkSubring ↑Q →\n    ∃ c,\n      y - (algebraMap k (MinimalModel.FF (MinimalModel.affineLine k))) c = 0 ∨\n        1 ≤ MinimalModel.ordAt (y - (algebraMap k (MinimalModel.FF (MinimalModel.affineLine k))) c) Q"
+    },
+    "MinimalModel.finrank_kaehler_projectiveLine": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineFoliation.lean",
+      "line": 131,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k],\n  Module.finrank (MinimalModel.FF (MinimalModel.projectiveLine k))\n      Ω[MinimalModel.FF (MinimalModel.projectiveLine k)⁄k] =\n    1"
     },
     "MinimalModel.formCoeff": {
       "kind": "def",
@@ -15293,6 +16513,94 @@
       ],
       "type": "{k : Type u} →\n  [inst : Field k] →\n    {X : MinimalModel.NormalVariety k} → Subring (MinimalModel.FF X) → AddSubgroup (MinimalModel.TopForm X)"
     },
+    "MinimalModel.functionFieldAlgEquiv": {
+      "kind": "def",
+      "file": "MinimalModel/Fidelity/ProjectiveLine.lean",
+      "line": 389,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "(k : Type u) →\n  [inst : Field k] → MinimalModel.FF (MinimalModel.projectiveLine k) ≃ₐ[k] MinimalModel.FF (MinimalModel.affineLine k)"
+    },
+    "MinimalModel.functionFieldEquiv": {
+      "kind": "def",
+      "file": "MinimalModel/Fidelity/ProjectiveLine.lean",
+      "line": 355,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "(k : Type u) →\n  [inst : Field k] → MinimalModel.FF (MinimalModel.projectiveLine k) ≃+* MinimalModel.FF (MinimalModel.affineLine k)"
+    },
+    "MinimalModel.functionFieldEquivOfIsOpenImmersion_algebraMap_of_comp": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/Places.lean",
+      "line": 99,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] {X Y : MinimalModel.NormalVariety k} (f : Y.toScheme ⟶ X.toScheme)\n  [inst_1 : AlgebraicGeometry.IsOpenImmersion f],\n  CategoryTheory.CategoryStruct.comp f X.str = Y.str →\n    ∀ (c : k),\n      (AlgebraicGeometry.functionFieldEquivOfIsOpenImmersion f) ((algebraMap k (MinimalModel.FF X)) c) =\n        (algebraMap k (MinimalModel.FF Y)) c"
+    },
+    "MinimalModel.functionFieldEquiv_P1coord": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLine.lean",
+      "line": 406,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ (k : Type u) [inst : Field k], (MinimalModel.functionFieldEquiv k) (MinimalModel.P1coord k) = MinimalModel.coord k"
+    },
+    "MinimalModel.functionFieldEquiv_algebraMap": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLine.lean",
+      "line": 376,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] (c : k),\n  (MinimalModel.functionFieldEquiv k) ((algebraMap k (MinimalModel.FF (MinimalModel.projectiveLine k))) c) =\n    (algebraMap k (MinimalModel.FF (MinimalModel.affineLine k))) c"
+    },
+    "MinimalModel.functionFieldEquiv_algebraMap_polynomial": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLinePrincipal.lean",
+      "line": 97,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] (p : Polynomial k),\n  (MinimalModel.functionFieldEquiv k)\n      ((algebraMap (Polynomial k) (MinimalModel.FF (MinimalModel.projectiveLine k))) p) =\n    (algebraMap (Polynomial k) (MinimalModel.FF (MinimalModel.affineLine k))) p"
+    },
+    "MinimalModel.functionFieldEquiv_germ": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLine.lean",
+      "line": 362,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] (s : ↑((MinimalModel.P1 k).presheaf.obj (Opposite.op ⊤))),\n  (MinimalModel.functionFieldEquiv k)\n      ((CategoryTheory.ConcreteCategory.hom\n          ((MinimalModel.P1 k).presheaf.germ ⊤ (genericPoint ↥(MinimalModel.P1 k)) trivial))\n        s) =\n    (CategoryTheory.ConcreteCategory.hom\n        ((MinimalModel.affineLine k).toScheme.presheaf.germ ⊤ (genericPoint ↥(MinimalModel.affineLine k).toScheme)\n          trivial))\n      ((CategoryTheory.ConcreteCategory.hom (AlgebraicGeometry.Scheme.Hom.appTop (MinimalModel.chart k 0))) s)"
+    },
+    "MinimalModel.genericCurve": {
+      "kind": "def",
+      "file": "MinimalModel/Fidelity/Places.lean",
+      "line": 141,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{k : Type u} →\n  [inst : Field k] →\n    {X : MinimalModel.NormalVariety k} → Order.height (genericPoint ↥X.toScheme) = 1 → MinimalModel.Curve X"
+    },
     "MinimalModel.globalMld": {
       "kind": "def",
       "file": "MinimalModel/Statements/Enc.lean",
@@ -15314,6 +16622,28 @@
         "propext"
       ],
       "type": "{k : Type u} → [inst : Field k] → {X : MinimalModel.NormalVariety k} → MinimalModel.Divisor ℤ X → ℕ"
+    },
+    "MinimalModel.height_genericPoint_of_forall": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLine.lean",
+      "line": 58,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] {X : MinimalModel.NormalVariety k},\n  (∀ (x : ↥X.toScheme), x ≠ genericPoint ↥X.toScheme → Order.coheight x = 1) →\n    ∀ {x₀ : ↥X.toScheme}, x₀ ≠ genericPoint ↥X.toScheme → Order.height (genericPoint ↥X.toScheme) = 1"
+    },
+    "MinimalModel.height_genericPoint_projectiveLine": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLine.lean",
+      "line": 273,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k], Order.height (genericPoint ↥(MinimalModel.projectiveLine k).toScheme) = 1"
     },
     "MinimalModel.iitakaDim": {
       "kind": "def",
@@ -15337,6 +16667,105 @@
       ],
       "type": "{k : Type u} → [inst : Field k] → Fin (MinimalModel.affineLine k).dim"
     },
+    "MinimalModel.indexP1": {
+      "kind": "def",
+      "file": "MinimalModel/Fidelity/ProjectiveLineCanonical.lean",
+      "line": 79,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{k : Type u} → [inst : Field k] → Fin (MinimalModel.projectiveLine k).dim"
+    },
+    "MinimalModel.indexT": {
+      "kind": "def",
+      "file": "MinimalModel/Fidelity/ProjectiveLineFoliation.lean",
+      "line": 150,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{k : Type u} → [inst : Field k] → [inst_1 : IsAlgClosed k] → Fin (MinimalModel.tangentP1 k).rank"
+    },
+    "MinimalModel.infinity": {
+      "kind": "def",
+      "file": "MinimalModel/Fidelity/ProjectiveLine.lean",
+      "line": 262,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "(k : Type u) → [inst : Field k] → MinimalModel.PrimeDivisor (MinimalModel.projectiveLine k)"
+    },
+    "MinimalModel.infinityPoint": {
+      "kind": "def",
+      "file": "MinimalModel/Fidelity/ProjectiveLine.lean",
+      "line": 258,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "(k : Type u) → [inst : Field k] → ↥(MinimalModel.projectiveLine k).toScheme"
+    },
+    "MinimalModel.infinityPoint_ne_genericPoint": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLine.lean",
+      "line": 268,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k], MinimalModel.infinityPoint k ≠ genericPoint ↥(MinimalModel.projectiveLine k).toScheme"
+    },
+    "MinimalModel.infinityPoint_notMem_range_chart_zero": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLine.lean",
+      "line": 309,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k], MinimalModel.infinityPoint k ∉ Set.range ⇑(MinimalModel.chart k 0)"
+    },
+    "MinimalModel.infinityRC": {
+      "kind": "def",
+      "file": "MinimalModel/Fidelity/ProjectiveLineF2.lean",
+      "line": 64,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "(k : Type u) → [inst : Field k] → MinimalModel.RCartier (MinimalModel.projectiveLine k)"
+    },
+    "MinimalModel.infinity_ne_chartDivisor_zero": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLine.lean",
+      "line": 340,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] (Q : MinimalModel.PrimeDivisor (MinimalModel.affineLine k)),\n  MinimalModel.infinity k ≠ MinimalModel.chartDivisor 0 Q"
+    },
+    "MinimalModel.infinity_val": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLine.lean",
+      "line": 265,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k], ↑(MinimalModel.infinity k) = MinimalModel.infinityPoint k"
+    },
     "MinimalModel.instAlgebraPolynomialCarrierStalkCommRingCatPresheafToSchemeAffineLine": {
       "kind": "def",
       "file": "MinimalModel/Fidelity/AffineLine.lean",
@@ -15359,6 +16788,17 @@
       ],
       "type": "(k : Type u) → [inst : Field k] → Algebra (Polynomial k) (MinimalModel.FF (MinimalModel.affineLine k))"
     },
+    "MinimalModel.instAlgebraPolynomialFFProjectiveLine": {
+      "kind": "def",
+      "file": "MinimalModel/Fidelity/ProjectiveLine.lean",
+      "line": 393,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "(k : Type u) → [inst : Field k] → Algebra (Polynomial k) (MinimalModel.FF (MinimalModel.projectiveLine k))"
+    },
     "MinimalModel.instAtPrimePolynomialCarrierStalkCommRingCatPresheafToSchemeAffineLineAsIdealToPrime": {
       "kind": "theorem",
       "file": "MinimalModel/Fidelity/AffineLine.lean",
@@ -15380,6 +16820,28 @@
         "propext"
       ],
       "type": "∀ (k : Type u) [inst : Field k], Algebra.FormallyEtale (Polynomial k) (MinimalModel.FF (MinimalModel.affineLine k))"
+    },
+    "MinimalModel.instFormallyEtalePolynomialFFProjectiveLine": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineFoliation.lean",
+      "line": 120,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k], Algebra.FormallyEtale (Polynomial k) (MinimalModel.FF (MinimalModel.projectiveLine k))"
+    },
+    "MinimalModel.instIsDomainAway01": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineDivisors.lean",
+      "line": 218,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ (k : Type u) [inst : Field k], IsDomain (MinimalModel.Away01 k)"
     },
     "MinimalModel.instIsEmptyCurvePointVariety": {
       "kind": "theorem",
@@ -15436,6 +16898,72 @@
       ],
       "type": "∀ (k : Type u) [inst : Field k], IsFractionRing (Polynomial k) (MinimalModel.FF (MinimalModel.affineLine k))"
     },
+    "MinimalModel.instIsFractionRingPolynomialFFProjectiveLine": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLine.lean",
+      "line": 398,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ (k : Type u) [inst : Field k], IsFractionRing (Polynomial k) (MinimalModel.FF (MinimalModel.projectiveLine k))"
+    },
+    "MinimalModel.instIsIntegralP1": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLine.lean",
+      "line": 92,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ (k : Type u) [inst : Field k], AlgebraicGeometry.IsIntegral (MinimalModel.P1 k)"
+    },
+    "MinimalModel.instIsOpenImmersionChart": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLine.lean",
+      "line": 123,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ (k : Type u) [inst : Field k] (i : Fin 2), AlgebraicGeometry.IsOpenImmersion (MinimalModel.chart k i)"
+    },
+    "MinimalModel.instIsOpenImmersionChartSpec": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLine.lean",
+      "line": 114,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ (k : Type u) [inst : Field k] (i : Fin 2), AlgebraicGeometry.IsOpenImmersion (MinimalModel.chartSpec k i)"
+    },
+    "MinimalModel.instIsOpenImmersionι01": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineDivisors.lean",
+      "line": 231,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ (k : Type u) [inst : Field k], AlgebraicGeometry.IsOpenImmersion (MinimalModel.ι01 k)"
+    },
+    "MinimalModel.instIsProperP1Str": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLine.lean",
+      "line": 100,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ (k : Type u) [inst : Field k], AlgebraicGeometry.IsProper (MinimalModel.P1Str k)"
+    },
     "MinimalModel.instIsScalarTowerPolynomialCarrierStalkCommRingCatPresheafToSchemeAffineLineFF": {
       "kind": "theorem",
       "file": "MinimalModel/Fidelity/AffineLine.lean",
@@ -15457,6 +16985,17 @@
         "propext"
       ],
       "type": "∀ (k : Type u) [inst : Field k], IsScalarTower k (Polynomial k) (MinimalModel.FF (MinimalModel.affineLine k))"
+    },
+    "MinimalModel.instIsScalarTowerPolynomialFFProjectiveLine": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLinePrincipal.lean",
+      "line": 111,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k], IsScalarTower k (Polynomial k) (MinimalModel.FF (MinimalModel.projectiveLine k))"
     },
     "MinimalModel.instLocallyOfFiniteTypeMapOfHomPolynomialAlgebraMap_minimalModel": {
       "kind": "theorem",
@@ -15502,6 +17041,39 @@
       ],
       "type": "∀ {k : Type u} [inst : Field k], Subsingleton (Fin (MinimalModel.affineLine k).dim)"
     },
+    "MinimalModel.instSubsingletonFinDimProjectiveLine": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineCanonical.lean",
+      "line": 75,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k], Subsingleton (Fin (MinimalModel.projectiveLine k).dim)"
+    },
+    "MinimalModel.instSubsingletonFinRankTangentP1": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineFoliation.lean",
+      "line": 146,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] [inst_1 : IsAlgClosed k], Subsingleton (Fin (MinimalModel.tangentP1 k).rank)"
+    },
+    "MinimalModel.instUniqueCurveProjectiveLine": {
+      "kind": "def",
+      "file": "MinimalModel/Fidelity/ProjectiveLine.lean",
+      "line": 278,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{k : Type u} → [inst : Field k] → Unique (MinimalModel.Curve (MinimalModel.projectiveLine k))"
+    },
     "MinimalModel.interiorN1": {
       "kind": "def",
       "file": "MinimalModel/Statements/Cones.lean",
@@ -15512,6 +17084,39 @@
         "propext"
       ],
       "type": "{k : Type u} →\n  [inst : Field k] →\n    {X : MinimalModel.NormalVariety k} →\n      MinimalModel.IntersectionData X → Set (MinimalModel.Curve X → ℝ) → Set (MinimalModel.Curve X → ℝ)"
+    },
+    "MinimalModel.intersectionDataOfCurve": {
+      "kind": "def",
+      "file": "MinimalModel/Fidelity/Places.lean",
+      "line": 311,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{k : Type u} →\n  [inst : Field k] →\n    {X : MinimalModel.NormalVariety k} →\n      (hη : Order.height (genericPoint ↥X.toScheme) = 1) →\n        (∀ (C : MinimalModel.Curve X), ↑C = genericPoint ↥X.toScheme) →\n          (∀ (w : MinimalModel.Place (MinimalModel.genericCurve hη)), ∃ P, MinimalModel.IsCentre w.toFF ↑P) →\n            MinimalModel.IntersectionData X"
+    },
+    "MinimalModel.intersectionDataProjectiveLine": {
+      "kind": "def",
+      "file": "MinimalModel/Fidelity/ProjectiveLineDivisors.lean",
+      "line": 532,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "(k : Type u) → [inst : Field k] → MinimalModel.IntersectionData (MinimalModel.projectiveLine k)"
+    },
+    "MinimalModel.intersectionDataProjectiveLine_dot": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineDivisors.lean",
+      "line": 537,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] (D : MinimalModel.Divisor ℝ (MinimalModel.projectiveLine k))\n  (C : MinimalModel.Curve (MinimalModel.projectiveLine k)),\n  (MinimalModel.intersectionDataProjectiveLine k).dot D C = MinimalModel.curveDegree D"
     },
     "MinimalModel.inv_algebraMap_mem_stalkSubring": {
       "kind": "theorem",
@@ -15535,6 +17140,17 @@
       ],
       "type": "∀ {k : Type u} [inst : Field k] {X : MinimalModel.NormalVariety k} [IsEmpty (MinimalModel.PrimeDivisor X)]\n  (W : X.toScheme.Opens), AlgebraicGeometry.IsAffineOpen W → MinimalModel.IsAmpleOn 0 W"
     },
+    "MinimalModel.isAmple_infinity": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineF2.lean",
+      "line": 54,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k], MinimalModel.IsAmple (MinimalModel.Divisor.toReal fun₀ | MinimalModel.infinity k =\u003e 1)"
+    },
     "MinimalModel.isAmple_of_isEmpty": {
       "kind": "theorem",
       "file": "MinimalModel/Fidelity/PointStatements.lean",
@@ -15545,6 +17161,17 @@
         "propext"
       ],
       "type": "∀ {k : Type u} [inst : Field k] {X : MinimalModel.NormalVariety k} [IsEmpty (MinimalModel.PrimeDivisor X)],\n  MinimalModel.IsProjective X → ∀ (D : MinimalModel.Divisor ℝ X), MinimalModel.IsAmple D"
+    },
+    "MinimalModel.isAmple_smul_infinity": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineF2.lean",
+      "line": 46,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] {ε : ℝ},\n  0 \u003c ε → MinimalModel.IsAmple (ε • MinimalModel.Divisor.toReal fun₀ | MinimalModel.infinity k =\u003e 1)"
     },
     "MinimalModel.isBigRel_str_iff": {
       "kind": "theorem",
@@ -15590,10 +17217,21 @@
       ],
       "type": "∀ {k : Type u} [inst : Field k] {X : MinimalModel.NormalVariety k} [IsEmpty (MinimalModel.PrimeDivisor X)]\n  (D : MinimalModel.Divisor ℤ X), MinimalModel.IsCartier D"
     },
+    "MinimalModel.isCartier_projectiveLine": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineDivisors.lean",
+      "line": 391,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] (D : MinimalModel.Divisor ℤ (MinimalModel.projectiveLine k)), MinimalModel.IsCartier D"
+    },
     "MinimalModel.isCartier_zero": {
       "kind": "theorem",
       "file": "MinimalModel/Fidelity/LcTrivial.lean",
-      "line": 41,
+      "line": 35,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -15611,6 +17249,28 @@
         "propext"
       ],
       "type": "∀ {k : Type u} [inst : Field k], MinimalModel.IsCartier fun₀ | MinimalModel.zeroDivisor k =\u003e 1"
+    },
+    "MinimalModel.isCentre_placeAt": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/Places.lean",
+      "line": 211,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] {X : MinimalModel.NormalVariety k} {hη : Order.height (genericPoint ↥X.toScheme) = 1}\n  (P : MinimalModel.PrimeDivisor X), MinimalModel.IsCentre (MinimalModel.placeAt hη P).toFF ↑P"
+    },
+    "MinimalModel.isCentre_primeValuation": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/Places.lean",
+      "line": 171,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] {X : MinimalModel.NormalVariety k} (P : MinimalModel.PrimeDivisor X),\n  MinimalModel.IsCentre (MinimalModel.primeValuation P) ↑P"
     },
     "MinimalModel.isDiscreteValuationRing_stalk": {
       "kind": "theorem",
@@ -15634,10 +17294,54 @@
       ],
       "type": "∀ {k : Type u} [inst : Field k] {X : MinimalModel.NormalVariety k} (P : MinimalModel.PrimeDivisor X),\n  IsDiscreteValuationRing ↑(X.toScheme.presheaf.stalk ↑P)"
     },
+    "MinimalModel.isDivOn_P1coord": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineDivisors.lean",
+      "line": 417,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k],\n  MinimalModel.IsDivOn ((fun₀ | MinimalModel.zeroP1 k =\u003e 1) - fun₀ | MinimalModel.infinity k =\u003e 1)\n    (MinimalModel.P1coord k) Set.univ"
+    },
+    "MinimalModel.isDivOn_P1lin": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLinePrincipal.lean",
+      "line": 156,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] (r : k),\n  MinimalModel.IsDivOn\n    ((fun₀ | MinimalModel.chartDivisor 0 (MinimalModel.pointDivisor r) =\u003e 1) - fun₀ | MinimalModel.infinity k =\u003e 1)\n    (MinimalModel.P1lin k r) Set.univ"
+    },
+    "MinimalModel.isDivOn_X_sub_C": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLinePrincipal.lean",
+      "line": 79,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] (r : k),\n  MinimalModel.IsDivOn (fun₀ | MinimalModel.pointDivisor r =\u003e 1)\n    ((algebraMap (Polynomial k) (MinimalModel.FF (MinimalModel.affineLine k))) (Polynomial.X - Polynomial.C r)) Set.univ"
+    },
+    "MinimalModel.isDivOn_primeFun": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineDivisors.lean",
+      "line": 112,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] (Q : MinimalModel.PrimeDivisor (MinimalModel.affineLine k)),\n  MinimalModel.IsDivOn (fun₀ | Q =\u003e 1) (MinimalModel.primeFun Q) Set.univ"
+    },
     "MinimalModel.isDivOn_zero_one": {
       "kind": "theorem",
       "file": "MinimalModel/Fidelity/LcTrivial.lean",
-      "line": 37,
+      "line": 31,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -15711,16 +17415,49 @@
       ],
       "type": "∀ {k : Type u} [inst : Field k] (X : MinimalModel.NormalVariety k),\n  MinimalModel.IsFieldPullback (CategoryTheory.CategoryStruct.id X.toScheme) AlgEquiv.refl"
     },
+    "MinimalModel.isFoliatedLc_of_dim_eq_one": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineFoliation.lean",
+      "line": 88,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] {X : MinimalModel.NormalVariety k},\n  X.dim = 1 →\n    ∀ {P : MinimalModel.FoliatedPair X}, (∀ (Q : MinimalModel.PrimeDivisor X), P.B Q ≤ 1) → MinimalModel.IsFoliatedLc P"
+    },
     "MinimalModel.isFree_zero": {
       "kind": "theorem",
       "file": "MinimalModel/Fidelity/LcTrivial.lean",
-      "line": 45,
+      "line": 39,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
         "propext"
       ],
       "type": "∀ {k : Type u} [inst : Field k] {X : MinimalModel.NormalVariety k}, MinimalModel.IsFree 0"
+    },
+    "MinimalModel.isIntersectionNumber_curveDegree": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/Places.lean",
+      "line": 277,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] {X : MinimalModel.NormalVariety k} (hη : Order.height (genericPoint ↥X.toScheme) = 1),\n  (∀ (C : MinimalModel.Curve X), ↑C = genericPoint ↥X.toScheme) →\n    (∀ (w : MinimalModel.Place (MinimalModel.genericCurve hη)), ∃ P, MinimalModel.IsCentre w.toFF ↑P) →\n      ∀ {D : MinimalModel.Divisor ℤ X},\n        MinimalModel.IsCartier D →\n          ∀ (C : MinimalModel.Curve X), MinimalModel.IsIntersectionNumber D C (MinimalModel.curveDegree D)"
+    },
+    "MinimalModel.isIntersectionNumber_projectiveLine": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineDivisors.lean",
+      "line": 544,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] (D : MinimalModel.Divisor ℤ (MinimalModel.projectiveLine k))\n  (C : MinimalModel.Curve (MinimalModel.projectiveLine k)),\n  MinimalModel.IsIntersectionNumber D C (MinimalModel.curveDegree D)"
     },
     "MinimalModel.isKlt_of_dim_eq_one": {
       "kind": "theorem",
@@ -15766,6 +17503,17 @@
       ],
       "type": "∀ {k : Type u} [inst : Field k] (A : MinimalModel.PairModel k), MinimalModel.IsMMPRun A A AlgEquiv.refl"
     },
+    "MinimalModel.isMin_of_forall": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLine.lean",
+      "line": 48,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] {X : MinimalModel.NormalVariety k},\n  (∀ (x : ↥X.toScheme), x ≠ genericPoint ↥X.toScheme → Order.coheight x = 1) →\n    ∀ {x : ↥X.toScheme}, x ≠ genericPoint ↥X.toScheme → IsMin x"
+    },
     "MinimalModel.isMinimalModel_self": {
       "kind": "theorem",
       "file": "MinimalModel/Fidelity/Milestone0.lean",
@@ -15787,6 +17535,17 @@
         "propext"
       ],
       "type": "∀ {k : Type u} [inst : Field k] {A : MinimalModel.PairModel k},\n  IsEmpty (MinimalModel.Curve A.X) → MinimalModel.IsMinimal A"
+    },
+    "MinimalModel.isNormalScheme_P1": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLine.lean",
+      "line": 155,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ (k : Type u) [inst : Field k], MinimalModel.IsNormalScheme (MinimalModel.P1 k)"
     },
     "MinimalModel.isNormalScheme_affineLine": {
       "kind": "theorem",
@@ -15810,6 +17569,28 @@
       ],
       "type": "∀ (k : Type u) [inst : Field k], MinimalModel.IsNormalScheme (AlgebraicGeometry.Spec ↧k)"
     },
+    "MinimalModel.isOpenImmersion_chart'": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineDivisors.lean",
+      "line": 236,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ (k : Type u) [inst : Field k] (i : Fin 2), AlgebraicGeometry.IsOpenImmersion (MinimalModel.chart k i)"
+    },
+    "MinimalModel.isPlaceCentre_iff": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/Places.lean",
+      "line": 161,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] {X : MinimalModel.NormalVariety k} {hη : Order.height (genericPoint ↥X.toScheme) = 1}\n  (w : MinimalModel.Place (MinimalModel.genericCurve hη)) (p : ↥X.toScheme) (h : ↑(MinimalModel.genericCurve hη) ⤳ p),\n  MinimalModel.IsPlaceCentre w p h ↔ MinimalModel.IsCentre w.toFF p"
+    },
     "MinimalModel.isPlt_of_dim_eq_one": {
       "kind": "theorem",
       "file": "MinimalModel/Fidelity/Centre.lean",
@@ -15820,6 +17601,28 @@
         "propext"
       ],
       "type": "∀ {k : Type u} [inst : Field k] {X : MinimalModel.NormalVariety k},\n  X.dim = 1 → ∀ {P : MinimalModel.Pair X}, (∀ (Q : MinimalModel.PrimeDivisor X), P.Δ Q ≤ 1) → MinimalModel.IsPlt P"
+    },
+    "MinimalModel.isProjective_projectiveLine": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineDivisors.lean",
+      "line": 487,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k], MinimalModel.IsProjective (MinimalModel.projectiveLine k)"
+    },
+    "MinimalModel.isProper_projectiveLine": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLine.lean",
+      "line": 170,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ (k : Type u) [inst : Field k], AlgebraicGeometry.IsProper (MinimalModel.projectiveLine k).str"
     },
     "MinimalModel.isPseudoEffectiveOver_str_iff": {
       "kind": "theorem",
@@ -15835,7 +17638,7 @@
     "MinimalModel.isQSemiample_zero": {
       "kind": "theorem",
       "file": "MinimalModel/Fidelity/LcTrivial.lean",
-      "line": 50,
+      "line": 44,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -15853,6 +17656,17 @@
         "propext"
       ],
       "type": "∀ {k : Type u} [inst : Field k] {X : MinimalModel.NormalVariety k} [IsEmpty (MinimalModel.PrimeDivisor X)]\n  (D : MinimalModel.Divisor ℝ X), MinimalModel.IsRCartier D"
+    },
+    "MinimalModel.isRCartier_projectiveLine": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineF2.lean",
+      "line": 34,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] (D : MinimalModel.Divisor ℝ (MinimalModel.projectiveLine k)), MinimalModel.IsRCartier D"
     },
     "MinimalModel.isRCartier_smul_zeroDivisor": {
       "kind": "theorem",
@@ -15876,6 +17690,17 @@
       ],
       "type": "∀ {k : Type u} [inst : Field k] {X Y : MinimalModel.NormalVariety k} (f : Y.toScheme ⟶ X.toScheme)\n  (σ : MinimalModel.FF X ≃ₐ[k] MinimalModel.FF Y), MinimalModel.IsRPullback f σ 0 0"
     },
+    "MinimalModel.isRelAmple_infinity": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineDivisors.lean",
+      "line": 447,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k],\n  MinimalModel.IsRelAmple (fun₀ | MinimalModel.infinity k =\u003e 1) (MinimalModel.projectiveLine k).str"
+    },
     "MinimalModel.isTerminal_of_dim_eq_one": {
       "kind": "theorem",
       "file": "MinimalModel/Fidelity/Centre.lean",
@@ -15897,6 +17722,17 @@
         "propext"
       ],
       "type": "∀ {k : Type u} [inst : Field k] {V : Type u_1} [inst_1 : AddCommGroup V] [inst_2 : Module k V],\n  MinimalModel.IsVeryGeneral k Set.univ"
+    },
+    "MinimalModel.kaehlerEquivP1": {
+      "kind": "def",
+      "file": "MinimalModel/Fidelity/ProjectiveLineFoliation.lean",
+      "line": 124,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "(k : Type u) →\n  [inst : Field k] →\n    Ω[MinimalModel.FF (MinimalModel.projectiveLine k)⁄k] ≃ₗ[MinimalModel.FF (MinimalModel.projectiveLine k)]\n      MinimalModel.FF (MinimalModel.projectiveLine k)"
     },
     "MinimalModel.kodairaDim": {
       "kind": "def",
@@ -15952,6 +17788,50 @@
         "propext"
       ],
       "type": "∀ {k : Type u} [inst : Field k] {X : MinimalModel.NormalVariety k} {D : MinimalModel.Divisor ℤ X}\n  {φ : MinimalModel.FF X},\n  φ ∈ MinimalModel.RRSpace D ↔ φ = 0 ∨ ∀ (P : MinimalModel.PrimeDivisor X), 0 ≤ MinimalModel.ordAt φ P + D P"
+    },
+    "MinimalModel.mem_nonvanishing_single_iff": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineDivisors.lean",
+      "line": 434,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] {W : Set ↥(MinimalModel.projectiveLine k).toScheme}\n  (P : MinimalModel.PrimeDivisor (MinimalModel.projectiveLine k)) {y : ↥(MinimalModel.projectiveLine k).toScheme},\n  y ∈ W → (y ∈ MinimalModel.nonvanishing (fun₀ | P =\u003e 1) W ↔ y ≠ ↑P)"
+    },
+    "MinimalModel.mem_range_chart_zero_iff": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLine.lean",
+      "line": 303,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] (x : ↥(MinimalModel.P1 k)),\n  x ∈ Set.range ⇑(MinimalModel.chart k 0) ↔\n    x ∈ AlgebraicGeometry.Proj.basicOpen (MvPolynomial.grading2 k) (MvPolynomial.X 0)"
+    },
+    "MinimalModel.mem_ray_of_mem_coneOfCurves": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineF2.lean",
+      "line": 142,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] [IsAlgClosed k] (C : MinimalModel.Curve (MinimalModel.projectiveLine k))\n  {z : MinimalModel.CurveSpace (MinimalModel.projectiveLine k)},\n  z ∈ (MinimalModel.intersectionDataProjectiveLine k).coneOfCurves →\n    z ∈ MinimalModel.ray ((MinimalModel.intersectionDataProjectiveLine k).curveClass C)"
+    },
+    "MinimalModel.mem_stalkSubring_chartDivisor_iff": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineCanonical.lean",
+      "line": 56,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] (i : Fin 2) (Q : MinimalModel.PrimeDivisor (MinimalModel.affineLine k))\n  (φ : MinimalModel.FF (MinimalModel.projectiveLine k)),\n  φ ∈ MinimalModel.stalkSubring ↑(MinimalModel.chartDivisor i Q) ↔\n    (MinimalModel.chartEquiv k i) φ ∈ MinimalModel.stalkSubring ↑Q"
     },
     "MinimalModel.mem_stalkSubring_iff": {
       "kind": "theorem",
@@ -16272,6 +18152,17 @@
       ],
       "type": "∀ {k : Type u} [inst : Field k] {X : MinimalModel.NormalVariety k} {P : MinimalModel.Pair X}\n  {Q : MinimalModel.PrimeDivisor X}, 1 \u003c P.Δ Q → ¬MinimalModel.IsPlt P"
     },
+    "MinimalModel.not_isPseudoEffective_of_curveDegree_neg": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLinePrincipal.lean",
+      "line": 343,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] [IsAlgClosed k] {D : MinimalModel.Divisor ℝ (MinimalModel.projectiveLine k)},\n  MinimalModel.curveDegree D \u003c 0 → ¬MinimalModel.IsPseudoEffective D"
+    },
     "MinimalModel.not_numEquiv_of_not_isRCartier": {
       "kind": "theorem",
       "file": "MinimalModel/Fidelity/Relative.lean",
@@ -16316,6 +18207,17 @@
       ],
       "type": "{k : Type u} → [inst : Field k] → {X : MinimalModel.NormalVariety k} → MinimalModel.Divisor ℝ X → WithBot ℕ"
     },
+    "MinimalModel.one_le_ordAt_algebraMap_of_mem": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineDegree.lean",
+      "line": 139,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] (Q : MinimalModel.PrimeDivisor (MinimalModel.affineLine k)) {f : Polynomial k},\n  f ∈ (MinimalModel.toPrime ↑Q).asIdeal →\n    f ≠ 0 → 1 ≤ MinimalModel.ordAt ((algebraMap (Polynomial k) (MinimalModel.FF (MinimalModel.affineLine k))) f) Q"
+    },
     "MinimalModel.one_mem_RRSpace": {
       "kind": "theorem",
       "file": "MinimalModel/Fidelity/LinearSystems.lean",
@@ -16326,6 +18228,28 @@
         "propext"
       ],
       "type": "∀ {k : Type u} [inst : Field k] {X : MinimalModel.NormalVariety k} {D : MinimalModel.Divisor ℤ X},\n  0 ≤ D → 1 ∈ MinimalModel.RRSpace D"
+    },
+    "MinimalModel.one_sub_C_mul_X_notMem": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLinePrincipal.lean",
+      "line": 141,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] (r : k),\n  1 - Polynomial.C r * Polynomial.X ∉ (MinimalModel.toPrime (MinimalModel.zeroPoint k)).asIdeal"
+    },
+    "MinimalModel.opensRange_chart": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLine.lean",
+      "line": 127,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ (k : Type u) [inst : Field k] (i : Fin 2),\n  AlgebraicGeometry.Scheme.Hom.opensRange (MinimalModel.chart k i) =\n    AlgebraicGeometry.Proj.basicOpen (MvPolynomial.grading2 k) (MvPolynomial.X i)"
     },
     "MinimalModel.ordAt": {
       "kind": "def",
@@ -16338,6 +18262,61 @@
       ],
       "type": "{k : Type u} →\n  [inst : Field k] → {X : MinimalModel.NormalVariety k} → MinimalModel.FF X → MinimalModel.PrimeDivisor X → ℤ"
     },
+    "MinimalModel.ordAt_P1coord_chartDivisor_zero": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineDivisors.lean",
+      "line": 412,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] (Q : MinimalModel.PrimeDivisor (MinimalModel.affineLine k)),\n  MinimalModel.ordAt (MinimalModel.P1coord k) (MinimalModel.chartDivisor 0 Q) =\n    MinimalModel.ordAt (MinimalModel.coord k) Q"
+    },
+    "MinimalModel.ordAt_P1coord_infinity": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineDivisors.lean",
+      "line": 405,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k], MinimalModel.ordAt (MinimalModel.P1coord k) (MinimalModel.infinity k) = -1"
+    },
+    "MinimalModel.ordAt_P1lin_chartDivisor_zero": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLinePrincipal.lean",
+      "line": 120,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] (r : k) (Q : MinimalModel.PrimeDivisor (MinimalModel.affineLine k)),\n  MinimalModel.ordAt (MinimalModel.P1lin k r) (MinimalModel.chartDivisor 0 Q) =\n    MinimalModel.ordAt\n      ((algebraMap (Polynomial k) (MinimalModel.FF (MinimalModel.affineLine k))) (Polynomial.X - Polynomial.C r)) Q"
+    },
+    "MinimalModel.ordAt_P1lin_infinity": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLinePrincipal.lean",
+      "line": 145,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] (r : k), MinimalModel.ordAt (MinimalModel.P1lin k r) (MinimalModel.infinity k) = -1"
+    },
+    "MinimalModel.ordAt_X_sub_C_self": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLinePrincipal.lean",
+      "line": 58,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] (r : k),\n  MinimalModel.ordAt\n      ((algebraMap (Polynomial k) (MinimalModel.FF (MinimalModel.affineLine k))) (Polynomial.X - Polynomial.C r))\n      (MinimalModel.pointDivisor r) =\n    1"
+    },
     "MinimalModel.ordAt_algebraMap": {
       "kind": "theorem",
       "file": "MinimalModel/Statements/LinearSystems.lean",
@@ -16348,6 +18327,28 @@
         "propext"
       ],
       "type": "∀ {k : Type u} [inst : Field k] {X : MinimalModel.NormalVariety k} (c : k) (P : MinimalModel.PrimeDivisor X),\n  MinimalModel.ordAt ((algebraMap k (MinimalModel.FF X)) c) P = 0"
+    },
+    "MinimalModel.ordAt_algebraMap_of_notMem": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineDegree.lean",
+      "line": 127,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] (Q : MinimalModel.PrimeDivisor (MinimalModel.affineLine k)) {b : Polynomial k},\n  b ∉ (MinimalModel.toPrime ↑Q).asIdeal →\n    MinimalModel.ordAt ((algebraMap (Polynomial k) (MinimalModel.FF (MinimalModel.affineLine k))) b) Q = 0"
+    },
+    "MinimalModel.ordAt_chartDivisor": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineDivisors.lean",
+      "line": 252,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] (i : Fin 2) (Q : MinimalModel.PrimeDivisor (MinimalModel.affineLine k))\n  (φ : MinimalModel.FF (MinimalModel.projectiveLine k)),\n  MinimalModel.ordAt φ (MinimalModel.chartDivisor i Q) = MinimalModel.ordAt ((MinimalModel.chartEquiv k i) φ) Q"
     },
     "MinimalModel.ordAt_coord_of_ne": {
       "kind": "theorem",
@@ -16371,16 +18372,60 @@
       ],
       "type": "∀ {k : Type u} [inst : Field k], MinimalModel.ordAt (MinimalModel.coord k) (MinimalModel.zeroDivisor k) = 1"
     },
+    "MinimalModel.ordAt_isOpenImmersion": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/Places.lean",
+      "line": 108,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] {X Y : MinimalModel.NormalVariety k} (f : Y.toScheme ⟶ X.toScheme)\n  [inst_1 : AlgebraicGeometry.IsOpenImmersion f] {P : MinimalModel.PrimeDivisor X} {Q : MinimalModel.PrimeDivisor Y},\n  ↑P = f ↑Q →\n    ∀ (φ : MinimalModel.FF X),\n      MinimalModel.ordAt φ P = MinimalModel.ordAt ((AlgebraicGeometry.functionFieldEquivOfIsOpenImmersion f) φ) Q"
+    },
+    "MinimalModel.ordAt_mul": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/Places.lean",
+      "line": 42,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] {X : MinimalModel.NormalVariety k} {φ ψ : MinimalModel.FF X},\n  φ ≠ 0 →\n    ψ ≠ 0 →\n      ∀ (P : MinimalModel.PrimeDivisor X),\n        MinimalModel.ordAt (φ * ψ) P = MinimalModel.ordAt φ P + MinimalModel.ordAt ψ P"
+    },
     "MinimalModel.ordAt_one": {
       "kind": "theorem",
-      "file": "MinimalModel/Fidelity/LcTrivial.lean",
-      "line": 30,
+      "file": "MinimalModel/Fidelity/Places.lean",
+      "line": 36,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
         "propext"
       ],
       "type": "∀ {k : Type u} [inst : Field k] {X : MinimalModel.NormalVariety k} (P : MinimalModel.PrimeDivisor X),\n  MinimalModel.ordAt 1 P = 0"
+    },
+    "MinimalModel.ordAt_primeFun_of_ne": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineDivisors.lean",
+      "line": 98,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] {Q Q' : MinimalModel.PrimeDivisor (MinimalModel.affineLine k)},\n  Q' ≠ Q → MinimalModel.ordAt (MinimalModel.primeFun Q) Q' = 0"
+    },
+    "MinimalModel.ordAt_primeFun_self": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineDivisors.lean",
+      "line": 81,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] (Q : MinimalModel.PrimeDivisor (MinimalModel.affineLine k)),\n  MinimalModel.ordAt (MinimalModel.primeFun Q) Q = 1"
     },
     "MinimalModel.ordAt_smul": {
       "kind": "theorem",
@@ -16393,6 +18438,17 @@
       ],
       "type": "∀ {k : Type u} [inst : Field k] {X : MinimalModel.NormalVariety k} {c : k},\n  c ≠ 0 →\n    ∀ {φ : MinimalModel.FF X},\n      φ ≠ 0 → ∀ (P : MinimalModel.PrimeDivisor X), MinimalModel.ordAt (c • φ) P = MinimalModel.ordAt φ P"
     },
+    "MinimalModel.ordAt_zpow": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/Places.lean",
+      "line": 47,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] {X : MinimalModel.NormalVariety k} {φ : MinimalModel.FF X},\n  φ ≠ 0 → ∀ (n : ℤ) (P : MinimalModel.PrimeDivisor X), MinimalModel.ordAt (φ ^ n) P = n * MinimalModel.ordAt φ P"
+    },
     "MinimalModel.partiallyWellOrderedOn_ge_of_acc": {
       "kind": "theorem",
       "file": "MinimalModel/Reductions/Shokurov.lean",
@@ -16404,6 +18460,83 @@
       ],
       "type": "∀ {β : Type u_1} [inst : LinearOrder β] {S : Set β},\n  (S.WellFoundedOn fun x1 x2 =\u003e x1 \u003e x2) → S.PartiallyWellOrderedOn fun a b =\u003e b ≤ a"
     },
+    "MinimalModel.placeAt": {
+      "kind": "def",
+      "file": "MinimalModel/Fidelity/Places.lean",
+      "line": 190,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{k : Type u} →\n  [inst : Field k] →\n    {X : MinimalModel.NormalVariety k} →\n      (hη : Order.height (genericPoint ↥X.toScheme) = 1) →\n        MinimalModel.PrimeDivisor X → MinimalModel.Place (MinimalModel.genericCurve hη)"
+    },
+    "MinimalModel.placeAt_degree_eq_one": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineDegree.lean",
+      "line": 83,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] {X : MinimalModel.NormalVariety k} {hη : Order.height (genericPoint ↥X.toScheme) = 1}\n  (P : MinimalModel.PrimeDivisor X),\n  (∀ φ ∈ MinimalModel.stalkSubring ↑P,\n      ∃ c,\n        φ - (algebraMap k (MinimalModel.FF X)) c = 0 ∨\n          1 ≤ MinimalModel.ordAt (φ - (algebraMap k (MinimalModel.FF X)) c) P) →\n    (MinimalModel.placeAt hη P).degree = 1"
+    },
+    "MinimalModel.placeAt_degree_projectiveLine": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineDegree.lean",
+      "line": 209,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] [IsAlgClosed k] (P : MinimalModel.PrimeDivisor (MinimalModel.projectiveLine k)),\n  (MinimalModel.placeAt ⋯ P).degree = 1"
+    },
+    "MinimalModel.placeAt_injective": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/Places.lean",
+      "line": 228,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] {X : MinimalModel.NormalVariety k} {hη : Order.height (genericPoint ↥X.toScheme) = 1},\n  Function.Injective (MinimalModel.placeAt hη)"
+    },
+    "MinimalModel.placeAt_toFF": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/Places.lean",
+      "line": 205,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] {X : MinimalModel.NormalVariety k} {hη : Order.height (genericPoint ↥X.toScheme) = 1}\n  (P : MinimalModel.PrimeDivisor X) (φ : MinimalModel.FF X),\n  (MinimalModel.placeAt hη P).toFF φ = (MinimalModel.primeValuation P) φ"
+    },
+    "MinimalModel.placeEquiv": {
+      "kind": "def",
+      "file": "MinimalModel/Fidelity/Places.lean",
+      "line": 272,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{k : Type u} →\n  [inst : Field k] →\n    {X : MinimalModel.NormalVariety k} →\n      (hη : Order.height (genericPoint ↥X.toScheme) = 1) →\n        (∀ (w : MinimalModel.Place (MinimalModel.genericCurve hη)), ∃ P, MinimalModel.IsCentre w.toFF ↑P) →\n          MinimalModel.PrimeDivisor X ≃ MinimalModel.Place (MinimalModel.genericCurve hη)"
+    },
+    "MinimalModel.pointAt": {
+      "kind": "def",
+      "file": "MinimalModel/Fidelity/ProjectiveLinePrincipal.lean",
+      "line": 32,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{k : Type u} → [inst : Field k] → k → ↥(MinimalModel.affineLine k).toScheme"
+    },
     "MinimalModel.pointCanonical": {
       "kind": "def",
       "file": "MinimalModel/Fidelity/Point.lean",
@@ -16414,6 +18547,17 @@
         "propext"
       ],
       "type": "(k : Type u) → [inst : Field k] → MinimalModel.CanonicalDivisor (MinimalModel.pointVariety k)"
+    },
+    "MinimalModel.pointDivisor": {
+      "kind": "def",
+      "file": "MinimalModel/Fidelity/ProjectiveLinePrincipal.lean",
+      "line": 45,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{k : Type u} → [inst : Field k] → k → MinimalModel.PrimeDivisor (MinimalModel.affineLine k)"
     },
     "MinimalModel.pointFoliatedModel": {
       "kind": "def",
@@ -16855,6 +18999,270 @@
       ],
       "type": "(k : Type u) → [inst : Field k] → (V : Type u_1) → [inst_1 : AddCommGroup V] → [Module k V] → Subalgebra k (V → k)"
     },
+    "MinimalModel.primeFun": {
+      "kind": "def",
+      "file": "MinimalModel/Fidelity/ProjectiveLineDivisors.lean",
+      "line": 72,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{k : Type u} →\n  [inst : Field k] → MinimalModel.PrimeDivisor (MinimalModel.affineLine k) → MinimalModel.FF (MinimalModel.affineLine k)"
+    },
+    "MinimalModel.primeFun_ne_zero": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineDivisors.lean",
+      "line": 76,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] (Q : MinimalModel.PrimeDivisor (MinimalModel.affineLine k)), MinimalModel.primeFun Q ≠ 0"
+    },
+    "MinimalModel.primeGen": {
+      "kind": "def",
+      "file": "MinimalModel/Fidelity/ProjectiveLineDivisors.lean",
+      "line": 49,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{k : Type u} → [inst : Field k] → MinimalModel.PrimeDivisor (MinimalModel.affineLine k) → Polynomial k"
+    },
+    "MinimalModel.primeGen_ne_zero": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineDivisors.lean",
+      "line": 58,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] (Q : MinimalModel.PrimeDivisor (MinimalModel.affineLine k)), MinimalModel.primeGen Q ≠ 0"
+    },
+    "MinimalModel.primeGen_notMem_of_ne": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineDivisors.lean",
+      "line": 62,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] {Q Q' : MinimalModel.PrimeDivisor (MinimalModel.affineLine k)},\n  Q' ≠ Q → MinimalModel.primeGen Q ∉ (MinimalModel.toPrime ↑Q').asIdeal"
+    },
+    "MinimalModel.primeValuation": {
+      "kind": "def",
+      "file": "MinimalModel/Fidelity/Places.lean",
+      "line": 166,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "{k : Type u} →\n  [inst : Field k] →\n    {X : MinimalModel.NormalVariety k} → MinimalModel.PrimeDivisor X → Valuation (MinimalModel.FF X) MinimalModel.VZ"
+    },
+    "MinimalModel.primeValuation_eq": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/Places.lean",
+      "line": 184,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] {X : MinimalModel.NormalVariety k} (P : MinimalModel.PrimeDivisor X)\n  {φ : MinimalModel.FF X}, φ ≠ 0 → (MinimalModel.primeValuation P) φ = WithZero.exp (-MinimalModel.ordAt φ P)"
+    },
+    "MinimalModel.projectiveLine": {
+      "kind": "def",
+      "file": "MinimalModel/Fidelity/ProjectiveLine.lean",
+      "line": 162,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "(k : Type u) → [inst : Field k] → MinimalModel.NormalVariety k"
+    },
+    "MinimalModel.projectiveLineCanonical": {
+      "kind": "def",
+      "file": "MinimalModel/Fidelity/ProjectiveLineCanonical.lean",
+      "line": 193,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "(k : Type u) → [inst : Field k] → MinimalModel.CanonicalDivisor (MinimalModel.projectiveLine k)"
+    },
+    "MinimalModel.projectiveLineCanonical_K": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineCanonical.lean",
+      "line": 202,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k], (MinimalModel.projectiveLineCanonical k).K = fun₀ | MinimalModel.infinity k =\u003e -2"
+    },
+    "MinimalModel.projectiveLineCanonical_ω": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineCanonical.lean",
+      "line": 207,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k],\n  (MinimalModel.projectiveLineCanonical k).ω =\n    (exteriorPower.ιMulti (MinimalModel.FF (MinimalModel.projectiveLine k)) (MinimalModel.projectiveLine k).dim)\n      fun x =\u003e (KaehlerDifferential.D k (MinimalModel.FF (MinimalModel.projectiveLine k))) (MinimalModel.P1coord k)"
+    },
+    "MinimalModel.projectiveLineLcModel": {
+      "kind": "def",
+      "file": "MinimalModel/Fidelity/ProjectiveLineF2.lean",
+      "line": 85,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "(k : Type u) → [inst : Field k] → MinimalModel.PairModel k"
+    },
+    "MinimalModel.projectiveLineLcModel_isMinimal": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineF2.lean",
+      "line": 218,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] [IsAlgClosed k], MinimalModel.IsMinimal (MinimalModel.projectiveLineLcModel k)"
+    },
+    "MinimalModel.projectiveLineLcModel_minimalModelConj": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineF2.lean",
+      "line": 226,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] [IsAlgClosed k],\n  (MinimalModel.projectiveLineLcModel k).X.dim = 1 ∧\n    MinimalModel.IsLc (MinimalModel.projectiveLineLcModel k).P ∧\n      MinimalModel.IsPseudoEffective (MinimalModel.projectiveLineLcModel k).P.KΔ ∧\n        ∃ B, MinimalModel.IsMinimalModel (MinimalModel.projectiveLineLcModel k) B"
+    },
+    "MinimalModel.projectiveLineLcPair": {
+      "kind": "def",
+      "file": "MinimalModel/Fidelity/ProjectiveLineF2.lean",
+      "line": 77,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "(k : Type u) → [inst : Field k] → MinimalModel.Pair (MinimalModel.projectiveLine k)"
+    },
+    "MinimalModel.projectiveLineLcPair_KΔ": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineF2.lean",
+      "line": 102,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k],\n  (MinimalModel.projectiveLineLcPair k).KΔ = (fun₀ | MinimalModel.zeroP1 k =\u003e 1) + fun₀ | MinimalModel.infinity k =\u003e -1"
+    },
+    "MinimalModel.projectiveLineLcPair_isLc": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineF2.lean",
+      "line": 115,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k], MinimalModel.IsLc (MinimalModel.projectiveLineLcPair k)"
+    },
+    "MinimalModel.projectiveLineLcPair_isPseudoEffective": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineF2.lean",
+      "line": 125,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k], MinimalModel.IsPseudoEffective (MinimalModel.projectiveLineLcPair k).KΔ"
+    },
+    "MinimalModel.projectiveLinePair": {
+      "kind": "def",
+      "file": "MinimalModel/Fidelity/ProjectiveLineCanonical.lean",
+      "line": 218,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "(k : Type u) → [inst : Field k] → MinimalModel.Pair (MinimalModel.projectiveLine k)"
+    },
+    "MinimalModel.projectiveLinePairModel": {
+      "kind": "def",
+      "file": "MinimalModel/Fidelity/ProjectiveLineCanonical.lean",
+      "line": 228,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "(k : Type u) → [inst : Field k] → MinimalModel.PairModel k"
+    },
+    "MinimalModel.projectiveLinePairModel_coneDecomposition": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineF2.lean",
+      "line": 181,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] [IsAlgClosed k], MinimalModel.ConeDecomposition (MinimalModel.projectiveLinePairModel k)"
+    },
+    "MinimalModel.projectiveLinePairModel_coneTheorem": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineF2.lean",
+      "line": 211,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] [IsAlgClosed k],\n  MinimalModel.IsKlt (MinimalModel.projectiveLinePairModel k).P ∧\n    MinimalModel.ConeDecomposition (MinimalModel.projectiveLinePairModel k)"
+    },
+    "MinimalModel.projectiveLinePair_isKlt": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineF2.lean",
+      "line": 68,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k], MinimalModel.IsKlt (MinimalModel.projectiveLinePair k)"
+    },
+    "MinimalModel.projectiveLine_dim": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLine.lean",
+      "line": 185,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ (k : Type u) [inst : Field k], (MinimalModel.projectiveLine k).dim = 1"
+    },
     "MinimalModel.psAutPull": {
       "kind": "def",
       "file": "MinimalModel/Statements/Cones.lean",
@@ -16976,6 +19384,50 @@
       ],
       "type": "∀ {α : Type u_1} {ι : Type u_2} {β : Type u_3} [Finite ι] [inst : LinearOrder β] {S : ι → Set β},\n  (∀ (i : ι), (S i).WellFoundedOn fun x1 x2 =\u003e x1 \u003e x2) →\n    ∀ {step : α → α → Prop} (v : α → ι → β),\n      (∀ (x : α) (i : ι), v x i ∈ S i) → (∀ (x y : α), step x y → v x \u003c v y) → ¬∃ f, ∀ (n : ℕ), step (f n) (f (n + 1))"
     },
+    "MinimalModel.smul_chartFormT_mem_formLattice_iff": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineFoliation.lean",
+      "line": 203,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] [inst_1 : IsAlgClosed k] (i : Fin 2)\n  (Q : MinimalModel.PrimeDivisor (MinimalModel.affineLine k)) (g : MinimalModel.FF (MinimalModel.projectiveLine k)),\n  g • MinimalModel.chartFormT k i ∈\n      (MinimalModel.tangentP1 k).formLattice (MinimalModel.stalkSubring ↑(MinimalModel.chartDivisor i Q)) ↔\n    g ∈ MinimalModel.stalkSubring ↑(MinimalModel.chartDivisor i Q)"
+    },
+    "MinimalModel.smul_chartFormT_zero_mem_formLattice_infinity_iff": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineFoliation.lean",
+      "line": 233,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] [inst_1 : IsAlgClosed k] {g : MinimalModel.FF (MinimalModel.projectiveLine k)},\n  g ≠ 0 →\n    (g • MinimalModel.chartFormT k 0 ∈\n        (MinimalModel.tangentP1 k).formLattice (MinimalModel.stalkSubring ↑(MinimalModel.infinity k)) ↔\n      2 ≤ MinimalModel.ordAt g (MinimalModel.infinity k))"
+    },
+    "MinimalModel.smul_chartForm_mem_formLattice_iff": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineCanonical.lean",
+      "line": 138,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] (i : Fin 2) (Q : MinimalModel.PrimeDivisor (MinimalModel.affineLine k))\n  (g : MinimalModel.FF (MinimalModel.projectiveLine k)),\n  g • MinimalModel.chartForm k i ∈\n      MinimalModel.formLattice (MinimalModel.stalkSubring ↑(MinimalModel.chartDivisor i Q)) ↔\n    g ∈ MinimalModel.stalkSubring ↑(MinimalModel.chartDivisor i Q)"
+    },
+    "MinimalModel.smul_chartForm_zero_mem_formLattice_infinity_iff": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineCanonical.lean",
+      "line": 179,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] {g : MinimalModel.FF (MinimalModel.projectiveLine k)},\n  g ≠ 0 →\n    (g • MinimalModel.chartForm k 0 ∈ MinimalModel.formLattice (MinimalModel.stalkSubring ↑(MinimalModel.infinity k)) ↔\n      2 ≤ MinimalModel.ordAt g (MinimalModel.infinity k))"
+    },
     "MinimalModel.smul_dX_mem_formLattice_iff": {
       "kind": "theorem",
       "file": "MinimalModel/Fidelity/AffineLine.lean",
@@ -16986,6 +19438,17 @@
         "propext"
       ],
       "type": "∀ {k : Type u} [inst : Field k] (Q : ↥(MinimalModel.affineLine k).toScheme)\n  (g : MinimalModel.FF (MinimalModel.affineLine k)),\n  g • MinimalModel.dX k ∈ MinimalModel.formLattice (MinimalModel.stalkSubring Q) ↔ g ∈ MinimalModel.stalkSubring Q"
+    },
+    "MinimalModel.span_primeGen": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineDivisors.lean",
+      "line": 53,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] (Q : MinimalModel.PrimeDivisor (MinimalModel.affineLine k)),\n  Ideal.span {MinimalModel.primeGen Q} = (MinimalModel.toPrime ↑Q).asIdeal"
     },
     "MinimalModel.specMap_comp_centreMorphism": {
       "kind": "theorem",
@@ -17042,6 +19505,105 @@
       ],
       "type": "∀ (k : Type u) [inst : Field k], MinimalModel.SurfaceMMPNoOutput k"
     },
+    "MinimalModel.tangentCanonicalP1": {
+      "kind": "def",
+      "file": "MinimalModel/Fidelity/ProjectiveLineFoliation.lean",
+      "line": 245,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "(k : Type u) →\n  [inst : Field k] → [inst_1 : IsAlgClosed k] → MinimalModel.FoliationCanonicalDivisor (MinimalModel.tangentP1 k)"
+    },
+    "MinimalModel.tangentCanonicalP1_K": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineFoliation.lean",
+      "line": 254,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] [inst_1 : IsAlgClosed k],\n  (MinimalModel.tangentCanonicalP1 k).K = (MinimalModel.projectiveLineCanonical k).K"
+    },
+    "MinimalModel.tangentFoliatedModelP1": {
+      "kind": "def",
+      "file": "MinimalModel/Fidelity/ProjectiveLineFoliation.lean",
+      "line": 276,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "(k : Type u) → [inst : Field k] → [IsAlgClosed k] → MinimalModel.FoliatedModel k"
+    },
+    "MinimalModel.tangentFoliatedModelP1_hypotheses": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineFoliation.lean",
+      "line": 300,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] [inst_1 : IsAlgClosed k],\n  MinimalModel.IsFoliatedLc (MinimalModel.tangentFoliatedModelP1 k).P ∧\n    (∃ P₀, MinimalModel.IsKlt P₀ ∧ P₀.Δ ≤ (MinimalModel.tangentFoliatedModelP1 k).P.B) ∧\n      ¬MinimalModel.IsPseudoEffective (MinimalModel.tangentFoliatedModelP1 k).P.KFB"
+    },
+    "MinimalModel.tangentFoliatedPairP1": {
+      "kind": "def",
+      "file": "MinimalModel/Fidelity/ProjectiveLineFoliation.lean",
+      "line": 267,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "(k : Type u) → [inst : Field k] → [IsAlgClosed k] → MinimalModel.FoliatedPair (MinimalModel.projectiveLine k)"
+    },
+    "MinimalModel.tangentFoliatedPairP1_isFoliatedLc": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineFoliation.lean",
+      "line": 283,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] [inst_1 : IsAlgClosed k],\n  MinimalModel.IsFoliatedLc (MinimalModel.tangentFoliatedPairP1 k)"
+    },
+    "MinimalModel.tangentFoliatedPairP1_not_isPseudoEffective": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineFoliation.lean",
+      "line": 295,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] [inst_1 : IsAlgClosed k],\n  ¬MinimalModel.IsPseudoEffective (MinimalModel.tangentFoliatedPairP1 k).KFB"
+    },
+    "MinimalModel.tangentP1": {
+      "kind": "def",
+      "file": "MinimalModel/Fidelity/ProjectiveLineFoliation.lean",
+      "line": 139,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "(k : Type u) → [inst : Field k] → [IsAlgClosed k] → MinimalModel.AlgIntFoliation (MinimalModel.projectiveLine k)"
+    },
+    "MinimalModel.tangentP1_rank": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineFoliation.lean",
+      "line": 142,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] [inst_1 : IsAlgClosed k], (MinimalModel.tangentP1 k).rank = 1"
+    },
     "MinimalModel.terminationLc4RationalSomeProgram": {
       "kind": "theorem",
       "file": "MinimalModel/Fidelity/Milestone0.lean",
@@ -17075,6 +19637,28 @@
       ],
       "type": "{k : Type u} → [inst : Field k] → ↥(MinimalModel.affineLine k).toScheme → PrimeSpectrum (Polynomial k)"
     },
+    "MinimalModel.toPrime_ne_bot": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineDivisors.lean",
+      "line": 37,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] (Q : MinimalModel.PrimeDivisor (MinimalModel.affineLine k)),\n  (MinimalModel.toPrime ↑Q).asIdeal ≠ ⊥"
+    },
+    "MinimalModel.toPrime_pointAt": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLinePrincipal.lean",
+      "line": 37,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] (r : k),\n  (MinimalModel.toPrime (MinimalModel.pointAt r)).asIdeal = Ideal.span {Polynomial.X - Polynomial.C r}"
+    },
     "MinimalModel.toPrime_zeroPoint": {
       "kind": "theorem",
       "file": "MinimalModel/Fidelity/AffineLine.lean",
@@ -17085,6 +19669,39 @@
         "propext"
       ],
       "type": "∀ (k : Type u) [inst : Field k], (MinimalModel.toPrime (MinimalModel.zeroPoint k)).asIdeal = Ideal.span {Polynomial.X}"
+    },
+    "MinimalModel.toReal_divisor_P1coord": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineF2.lean",
+      "line": 92,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k],\n  ((fun₀ | MinimalModel.zeroP1 k =\u003e 1) - fun₀ | MinimalModel.infinity k =\u003e 1).toReal =\n    (fun₀ | MinimalModel.zeroP1 k =\u003e 1) + fun₀ | MinimalModel.infinity k =\u003e -1"
+    },
+    "MinimalModel.topologicalKrullDim_affineLine": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLine.lean",
+      "line": 174,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ (k : Type u) [inst : Field k], topologicalKrullDim ↥(MinimalModel.affineLine k).toScheme = 1"
+    },
+    "MinimalModel.topologicalKrullDim_projectiveLine": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLine.lean",
+      "line": 179,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ (k : Type u) [inst : Field k], topologicalKrullDim ↥(MinimalModel.projectiveLine k).toScheme = 1"
     },
     "MinimalModel.toricMMP": {
       "kind": "theorem",
@@ -17119,6 +19736,28 @@
       ],
       "type": "(k : Type u) → [inst : Field k] → MinimalModel.PrimeDivisor (MinimalModel.affineLine k)"
     },
+    "MinimalModel.zeroP1": {
+      "kind": "def",
+      "file": "MinimalModel/Fidelity/ProjectiveLineDivisors.lean",
+      "line": 398,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "(k : Type u) → [inst : Field k] → MinimalModel.PrimeDivisor (MinimalModel.projectiveLine k)"
+    },
+    "MinimalModel.zeroP1_ne_infinity": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineF2.lean",
+      "line": 59,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k], MinimalModel.zeroP1 k ≠ MinimalModel.infinity k"
+    },
     "MinimalModel.zeroPoint": {
       "kind": "def",
       "file": "MinimalModel/Fidelity/AffineLine.lean",
@@ -17129,6 +19768,17 @@
         "propext"
       ],
       "type": "(k : Type u) → [inst : Field k] → ↥(MinimalModel.affineLine k).toScheme"
+    },
+    "MinimalModel.zeroPoint_ne_genericPoint": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLine.lean",
+      "line": 220,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k], MinimalModel.zeroPoint k ≠ genericPoint ↥(MinimalModel.affineLine k).toScheme"
     },
     "MinimalModel.zero_mem_RRSpace": {
       "kind": "theorem",
@@ -17162,6 +19812,39 @@
         "propext"
       ],
       "type": "∀ {k : Type u} [inst : Field k] {X : MinimalModel.NormalVariety k} (I : MinimalModel.IntersectionData X),\n  0 ∈ MinimalModel.movingCone I"
+    },
+    "MinimalModel.ι01": {
+      "kind": "def",
+      "file": "MinimalModel/Fidelity/ProjectiveLineDivisors.lean",
+      "line": 226,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "(k : Type u) → [inst : Field k] → AlgebraicGeometry.Spec ↧(MinimalModel.Away01 k) ⟶ MinimalModel.P1 k"
+    },
+    "MinimalModel.ιMulti_smul": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineCanonical.lean",
+      "line": 158,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] (c : MinimalModel.FF (MinimalModel.projectiveLine k))\n  (v : Ω[MinimalModel.FF (MinimalModel.projectiveLine k)⁄k]),\n  ((exteriorPower.ιMulti (MinimalModel.FF (MinimalModel.projectiveLine k)) (MinimalModel.projectiveLine k).dim) fun x =\u003e\n      c • v) =\n    c •\n      (exteriorPower.ιMulti (MinimalModel.FF (MinimalModel.projectiveLine k)) (MinimalModel.projectiveLine k).dim)\n        fun x =\u003e v"
+    },
+    "MinimalModel.ιMulti_smulT": {
+      "kind": "theorem",
+      "file": "MinimalModel/Fidelity/ProjectiveLineFoliation.lean",
+      "line": 214,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type": "∀ {k : Type u} [inst : Field k] [inst_1 : IsAlgClosed k] (c : MinimalModel.FF (MinimalModel.projectiveLine k))\n  (v : Ω[MinimalModel.FF (MinimalModel.projectiveLine k)⁄↥(MinimalModel.tangentP1 k).L]),\n  ((exteriorPower.ιMulti (MinimalModel.FF (MinimalModel.projectiveLine k)) (MinimalModel.tangentP1 k).rank) fun x =\u003e\n      c • v) =\n    c •\n      (exteriorPower.ιMulti (MinimalModel.FF (MinimalModel.projectiveLine k)) (MinimalModel.tangentP1 k).rank) fun x =\u003e\n        v"
     }
   }
 }
