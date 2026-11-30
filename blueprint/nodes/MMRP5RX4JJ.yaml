@@ -7,4 +7,4 @@ sources:
   - { paper: Har77, loc: "Chapter V, Section 5" }
 lean: { statement: MinimalModel.Castelnuovo }
 tier: S
-notes: "Statement S10 of spec 06.2.2, in the file MinimalModel/Statements/LowDim.lean. The class in the spec is theorem. The statement is in mmp-lean. The check F2 needs a surface with a (-1)-curve, and P^2 has none. The plan is the Hirzebruch surface F_1, the blow-up of P^2 at a point."
+notes: "Statement S10 of spec 06.2.2, in the file MinimalModel/Statements/LowDim.lean. The class in the spec is theorem. The statement is in mmp-lean. The check F2 holds with the Hirzebruch surface F_1, the blow-up of P^2 at a point (tamnd/mmp-lean#78): the pair (F_1, 0) is a smooth projective surface, and the exceptional curve E has E^2 = -1 and K . E = -1, with K = -2E - 3F. The proof is MinimalModel.blowUpPlanePairModel_castelnuovo_hyp in MinimalModel/Fidelity/BlowUpPlaneCanonical.lean."
