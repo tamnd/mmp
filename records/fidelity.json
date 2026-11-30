@@ -1,4 +1,15 @@
 {
+  "MinimalModel.AlgIntFoliationMMP": {
+    "class": "theorem",
+    "checks": {
+      "F1": true,
+      "F2": true,
+      "F3": true,
+      "F4": false,
+      "F5": false
+    },
+    "pass": false
+  },
   "MinimalModel.Castelnuovo": {
     "class": "theorem",
     "checks": {

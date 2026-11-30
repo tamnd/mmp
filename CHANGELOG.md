@@ -4,9 +4,14 @@ Each release has a section. The newest release is first.
 
 ## Unreleased
 
+### Added
+
+- The fidelity record of S60, with F1, F2 and F3 done.
+
 ### Changed
 
 - The notes of the map nodes of S58 and S60 say that the two statements are in mmp-lean, and give the release of each.
+- The notes of the map nodes of S04, S33 and S60 give the F2 instances on the projective line (tamnd/mmp-lean#60).
 
 ## v0.0.17 - 2026-11-30
 

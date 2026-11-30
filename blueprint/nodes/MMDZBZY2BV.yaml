@@ -8,4 +8,4 @@ sources:
 uses: [MMSMTZS83C, MM0VJ1HARY] # RationalityTheorem, BasepointFree
 lean: { statement: MinimalModel.ConeTheoremKlt }
 tier: S
-notes: "Statement S04 of spec 06.2.2, in the file MinimalModel/Statements/Foundations.lean. The class in the spec is theorem. The vocabulary is ready. The statement is planned for milestone S0."
+notes: "Statement S04 of spec 06.2.2, in the file MinimalModel/Statements/Foundations.lean. The class in the spec is theorem. The statement is in mmp-lean. The check F2 has an instance on the projective line: the pair (P^1, 0) is klt and its cone of curves is one ray with K . C = -2 (tamnd/mmp-lean#60)."
