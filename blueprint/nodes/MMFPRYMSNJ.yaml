@@ -5,7 +5,7 @@ title: "The Shokurov reduction"
 statement: "Fix $n$. Assume ACC for mld in dimension $n$ (S49) and the lower semicontinuity of mld in dimension $n$ (S50). Then T(n) holds (S20)."
 sources:
   - { paper: Sho04, loc: "the reduction of termination to ACC and LSC" }
-uses: [MMTJ3YNHTG, MMWK2DDDPC, MMFKZ7VB29] # Termination, ACCMld, LSCMld
+uses: [MMTJ3YNHTG, MMWK2DDDPC, MMFKZ7VB29, MM43H6ZSWY] # Termination, ACCMld, LSCMld, ShokurovLemma
 lean: { statement: MinimalModel.ShokurovReduction }
 tier: S
 route: [R4]

@@ -1,0 +1,11 @@
+tag: "MM43H6ZSWY"
+slug: "shokurov-abstract"
+kind: "lemma"
+title: "The abstract Shokurov lemma"
+statement: "Let a relation on a set of states be the steps of a sequence of flips. Each state $x$ has a compact nonempty locus $L_x$ in a topological space and an invariant $a_x$ that is lower semicontinuous on $L_x$, with values in a set $S$ of a linear order with the ascending chain condition. Assume that the invariant improves at each step: for each point $q$ of the locus of the next state, there is a point $p$ of the locus of the current state with $a_x(p)<a_y(q)$. Then there is no infinite sequence of steps."
+sources:
+  - { paper: Sho04, loc: "the reduction of termination to ACC and LSC, in abstract form" }
+lean: { statement: MinimalModel.ShokurovLemma, proof: MinimalModel.shokurovLemma }
+tier: T8
+route: [R4]
+notes: "Route item O-R4-1 of spec 04.5 and a top theorem of spec 14.2 (milestone S3). The pinned statement is in MinimalModel/Statements/Shokurov.lean, and lake comparator checks the proof against it (row Q4). The proof is in MinimalModel/Reductions/Shokurov.lean: the minimum of $a_x$ on $L_x$ exists by lower semicontinuity and compactness, so it lies in $S$, and it increases strictly at each step (`MinimalModel.not_exists_chain_of_lsc`). The statement has no geometry and uses Mathlib only. In the Shokurov reduction S28, the states are the models of a sequence of flips, the invariant is the minimal log discrepancy and $S$ is the ACC set of S49."

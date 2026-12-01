@@ -138,6 +138,18 @@ status:
       kind: statement
       status: open
       note: S50, the lower semicontinuity conjecture for minimal log discrepancies. It is open for n at least 4.
+    - name: MinimalModel.Toric.toricConeTheorem
+      kind: theorem
+      status: proved
+      note: Route R3. The toric cone theorem in combinatorial form, the pinned statement ToricConeTheorem. The job comparator of the workflow trust of mmp-lean checks it against the pinned statement (row Q4 of spec 14).
+    - name: MinimalModel.toricMMP
+      kind: theorem
+      status: proved
+      note: S39, route R3. The toric minimal model program on fans, the pinned statement ToricMMP. The toric formula for the mld at a torus-fixed point is not stated yet. The job comparator checks it against the pinned statement.
+    - name: MinimalModel.shokurovLemma
+      kind: theorem
+      status: proved
+      note: Route item O-R4-1. The abstract Shokurov lemma, the pinned statement ShokurovLemma. The job comparator checks it against the pinned statement.
     - name: MinimalModel.IsKlt.isLc
       kind: theorem
       status: proved
