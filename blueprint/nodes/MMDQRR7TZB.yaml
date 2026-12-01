@@ -8,4 +8,4 @@ sources:
   - { paper: HX13, loc: "the main theorem" }
 lean: { statement: MinimalModel.LcFlips }
 tier: S
-notes: "Statement S26 of spec 06.2.2, in the file MinimalModel/Statements/Termination.lean. The class in the spec is theorem. The vocabulary is ready. The statement is planned for milestone S1."
+notes: "Statement S26 of spec 06.2.2, in the file MinimalModel/Statements/Termination.lean. The class in the spec is theorem. The vocabulary is ready. The statement is planned for milestone S1. The check F5 of spec 06.3 on S30 found that Z was not assumed projective, while the flip must be a projective model. The statement now assumes that Z is projective, as in the source (tamnd/mmp-lean#101)."
