@@ -1,0 +1,15 @@
+name: e9-toric-mmp-3
+experiment: E9
+question: For 10000 random projective simplicial toric 3-folds, does the toric MMP with scaling of an ample divisor end at a Mori fibre space, with each step a divisorial contraction or a flip of type (2,2) whose next model is a projective simplicial fan, and how many steps, flips and ends of each kind are there?
+tool: mmp
+node: MMAWP4SA44 # ToricMMP
+nodes: [MMF21K27F6, MMQE0PF3MJ] # ToricFlip, ToricTermination
+inputs:
+  dimension: 3
+  runs: 10000
+  seed: 1
+  rays: 10
+  max_coord: 3
+  list_runs: 50
+outputs: [runs.json, stats.json, summary.md]
+notes: E9 in Go, with no container and no network. A fan is the normal fan of a random polytope with at most 10 facets and normals in [-3, 3]^3, so H, the sum of the heights times the divisors, is ample. runs.json lists the first 50 runs in full, as the lists of fans of spec 13.5, and stats.json counts all of them. The run takes about a second. The dimension 4 is the same spec with dimension 4. The steps have no Lean check yet (S39), and the run does not compare with Yasuda 2603.13703 (13.4).
