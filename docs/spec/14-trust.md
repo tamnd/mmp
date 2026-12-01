@@ -40,8 +40,8 @@ The trust report covers these theorems. More are added as the map grows. Each ha
 | Theorem | Meaning | Status expected | Credit line | Milestone |
 |---|---|---|---|---|
 | `MinimalModel.Toric.toricConeTheorem` | the toric cone theorem, in combinatorial form (the pinned statement `ToricConeTheorem`, from `Fan.coneTheorem`) | `proved` | the project | S2 |
-| `MinimalModel.Toric.flipExists`, `MinimalModel.Toric.terminationOfFlips` | toric flips exist and terminate | `proved` | the project | S4 |
-| `MinimalModel.Toric.mmp` (S39) | the toric MMP ends in a minimal model or a Mori fibre space | `proved` | the project | S4 |
+| `MinimalModel.Toric.Fan.IsExtremalRay.flipExists`, `MinimalModel.Toric.not_exists_infinite_toricStep` | toric flips exist and terminate (the termination is of each sequence of toric steps, flips and divisorial contractions) | `proved` | the project | S4 |
+| `MinimalModel.toricMMP` (S39) | the toric MMP ends in a minimal model or a Mori fibre space (the pinned statement `ToricMMP`) | `proved` | the project | S4 |
 | `MinimalModel.Surface.castelnuovo`, `MinimalModel.Surface.minimalModel` | the surface program, on Mathlib alone | `proved` or `proved-mod` | the project | S5 |
 | `MinimalModel.shokurovLemma` (O-R4-1) | the abstract termination lemma over an ACC and LSC invariant | `proved` | the project | S3 |
 | `MinimalModel.Reductions.hanLiu` (S29) | the Han-Liu reduction, over named hypotheses | `proved-mod` | the project, from Han-Liu (Geom. Topol. 29 (2025)) | S5 |
