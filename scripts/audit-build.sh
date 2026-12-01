@@ -54,6 +54,20 @@ build)
       --uid="$(id -u)" --gid="$(id -g)" env PATH="$PATH" HOME="$HOME")
     echo "the build runs in a scope with MemoryMax=${limit_mb}M and MemorySwapMax=4G"
   fi
+  # /usr/bin/time writes no record when the timeout stops the build, so a segment that runs out of time had no memory record.
+  # A sampler reads the resident memory of the lean processes every 15 seconds: the largest single process and the largest sum.
+  (
+    set +e
+    one=0 sum=0
+    while :; do
+      read -r a b < <(ps -A -o rss=,comm= | awk '$2 == "lean" { s += $1; if ($1 > m) m = $1 } END { print m + 0, s + 0 }')
+      [ "${a:-0}" -gt "$one" ] && one=$a
+      [ "${b:-0}" -gt "$sum" ] && sum=$b
+      echo "$one $sum" > "../$OUT/mem.txt"
+      sleep 15
+    done
+  ) >/dev/null 2>&1 &
+  sampler=$!
   set +e
   # Some modules need more memory than the runner has when lake builds them next to others: segments 6 and 9 lost the same ones to the OOM killer, and so their dependents never built.
   # Each module of audit/axiom-mmp/heavy.txt is built first, alone in the scope, so that it has all the memory. A module already built costs only the check of its trace.
@@ -72,9 +86,13 @@ build)
   [ "$left" -gt 60 ] || left=60
   "${scope[@]}" timeout -k 2m "${left}s" /usr/bin/time -v -o "../$OUT/time.txt" lake build >> "../$OUT/build.log" 2>&1
   status=$?
+  kill "$sampler" 2>/dev/null
+  wait "$sampler" 2>/dev/null
   set -e
   end=$(date +%s)
   cd ..
+  peak_one='' peak_sum=''
+  if [ -f "$OUT/mem.txt" ]; then read -r peak_one peak_sum < "$OUT/mem.txt" || true; fi
   sudo -n dmesg 2>/dev/null | grep -iE "out of memory|oom-kill|killed process" | tail -n 20 > "$OUT/oom.txt" || true
   built=$(grep -c "^✔ \[" "$OUT/build.log" || true)
   rss=$(grep "Maximum resident set size" "$OUT/time.txt" 2>/dev/null | awk '{print $NF}' || true)
@@ -83,6 +101,8 @@ build)
     echo "status=$status"
     echo "seconds=$((end - start))"
     echo "max_rss_kb=${rss:-unknown}"
+    echo "peak_lean_rss_kb=${peak_one:-unknown}"
+    echo "peak_lean_sum_kb=${peak_sum:-unknown}"
     echo "lines_built=$built"
     echo "oom_kills=$(grep -ciE "killed process" "$OUT/oom.txt" || true)"
   } > "$OUT/segment.txt"
@@ -106,7 +126,8 @@ record)
   git rev-parse HEAD > "../$OUT/commit.txt"
   cp lake-manifest.json "../$OUT/lake-manifest.json"
   cat lean-toolchain > "../$OUT/lean-toolchain"
-  find .lake -name '*.olean' -type f | LC_ALL=C sort | xargs -d '\n' sha256sum > "../$OUT/olean.sha256"
+  # AxiomMath/MMP uses the module system, so a module has three parts: X.olean, X.olean.server and X.olean.private. The proofs are in the private part, so all three are hashed.
+  find .lake -type f \( -name '*.olean' -o -name '*.olean.server' -o -name '*.olean.private' \) | LC_ALL=C sort | xargs -d '\n' sha256sum > "../$OUT/olean.sha256"
   wc -l < "../$OUT/olean.sha256"
   du -sh .lake/build .lake/packages/*/.lake/build 2>/dev/null | tee "../$OUT/sizes.txt"
   cp ../audit/axiom-mmp/A2.lean ../audit/axiom-mmp/A4.lean .
