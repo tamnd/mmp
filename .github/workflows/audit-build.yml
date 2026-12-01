@@ -64,6 +64,11 @@ jobs:
         env:
           SEGMENT: ${{ inputs.segment }}
         run: scripts/audit-build.sh build 120
+      # Segment 40 (run 46511496241) lost its cache: tar ran out of disk while it wrote the archive of about 6.5 GB, the action only warned, and the next step deleted the cache of segment 39.
+      # So the build frees the swap file and the Mathlib downloads before the save, and the next step deletes the older caches only when the new one exists.
+      - name: free disk space for the save
+        if: always() && steps.build.outcome == 'success'
+        run: scripts/audit-build.sh unroom
       - name: save the partial build
         if: always() && steps.build.outcome == 'success'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -78,6 +83,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           KEEP: axiom-mmp-${{ env.AXIOM_COMMIT }}-${{ github.run_id }}
         run: |
+          saved=$(gh cache list --repo "$GITHUB_REPOSITORY" --key "$KEEP" --limit 1 --json key --jq 'length')
+          if [ "$saved" != 1 ]; then
+            echo "::error::the cache $KEEP was not saved, so the older caches stay"
+            exit 1
+          fi
           gh cache list --repo "$GITHUB_REPOSITORY" --key axiom-mmp- --limit 100 --json id,key \
             --jq ".[] | select(.key != \"$KEEP\") | .id" | while read -r id; do
             gh cache delete "$id" --repo "$GITHUB_REPOSITORY"
