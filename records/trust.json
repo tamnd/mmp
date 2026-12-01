@@ -22,14 +22,14 @@
     {
       "id": "Q3",
       "question": "Do two more kernels accept it?",
-      "state": "not run",
-      "note": "The replay record is of commit 4c70d47, but records/lean.json is of commit c20dd75."
+      "state": "yes",
+      "note": "On 2026-12-01 leanchecker --fresh, lean4lean, nanoda accepted commit c20dd75."
     },
     {
       "id": "Q4",
       "question": "Do the proved theorems have the pinned statements?",
-      "state": "not run",
-      "note": "The comparator result is not of the commit of records/lean.json. The statement files match manifests/statements.sha256."
+      "state": "yes",
+      "note": "On 2026-12-01 lake comparator matched each proof of commit c20dd75 to its pinned statement. The statement files match manifests/statements.sha256."
     },
     {
       "id": "Q5",
