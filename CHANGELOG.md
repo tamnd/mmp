@@ -4,6 +4,10 @@ Each release has a section. The newest release is first.
 
 ## Unreleased
 
+### Changed
+
+- The fidelity record has F2 for S22 (`TerminationLc4Rational`), with the instance on the projective space P⁴ (tamnd/mmp-lean#95): `(P⁴, 0)` is a projective lc pair of dimension 4 with rational boundary, and no step of a program starts at it, so it has no infinite program. The notes of the node of S22 give the instance. `pass` stays false, because F4 to F7 are not done, and the status stays claimed.
+
 ## v0.0.20 - 2026-11-30
 
 ### Changed
