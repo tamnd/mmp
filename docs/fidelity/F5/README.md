@@ -1,0 +1,85 @@
+# Fidelity check F5: the round trips of the statements of milestone S0
+
+Check F5 of the fidelity battery (`docs/spec/06-lean-statements.md`, section 06.3) is a round trip. A model that did not write the statement reads the Lean statement without its docstring and writes what it says in English. Then a person compares that English with the docstring and with KM98 or the source paper. This directory keeps the round trips of the fourteen statements of milestone S0, one file per statement, and a checklist for the person who compares. F5 is no for all fourteen in `records/fidelity.json`. It becomes yes only when a person compares and signs, as the section "How to sign" says.
+
+## How the round trips were made
+
+The first round trip read a copy of `MinimalModel/Statements` of tamnd/mmp-lean with the file headers and the docstrings removed. It read the Lean statement and the definitions that it uses, wrote an informal reading, and compared it with the statement of the literature as the model knows it. That comparison is the opinion of the model, not a check. The round trip was made before tamnd/mmp-lean#101, after the fix of the field in tamnd/mmp-lean#52 (commit efcd48b). The exact commit of mmp-lean was not recorded. Its text was not committed until now. The files keep it as it was, with only the dashes changed for the style rules of this repository.
+
+The round trip found two defects, which tamnd/mmp-lean#101 fixed, and the notes of the nodes record them (tamnd/mmp#67):
+
+1. S10 (`Castelnuovo`): the conclusion did not say that the fibre over the point is the curve `E`. So a morphism that contracts a longer chain of curves to a smooth point also satisfied it, and the statement was weaker than the theorem of Castelnuovo. Now the conclusion has `f.base ⁻¹' {p} = closure {E.1}`.
+2. S30 (`KltFlips`), and by the same pattern S15 and S26: the base `Z` was not assumed projective, but the flip had to be projective. That is possibly stronger than BCHM. Now `IsProjective Z` is a hypothesis.
+
+It also left two points for a person:
+
+3. S22 (`TerminationLc4Rational`) and S28 (`ShokurovReduction`): the reading is clear, but the cited sources must be checked to cover this generality (lc pairs, no `ℚ`-factoriality, `ℝ`-coefficients, any sequence of steps of the program).
+4. The round trip could not check the order on the points of a scheme, on which `PrimeDivisor` (coheight 1) and `Curve` (height 1) depend. Mathlib at the revision that mmp-lean pins (56a0058) settles it: `Mathlib/AlgebraicGeometry/Scheme.lean` gives each scheme the specialization preorder, with `a ≤ b` if and only if `b ⤳ a`. So closed points are minimal, a prime divisor is a point of codimension 1, and a curve is a point whose closure has dimension 1, as the names say.
+
+The other ten statements read back as intended. The caveats are that they are absolute and not relative, and that S33 (`MinimalModelConj`) does not ask for `ℚ`-factorial dlt pairs, which makes it weaker.
+
+## Changes after the first round trip
+
+The files compare with mmp-lean at commit c20dd75 (`c20dd754005af46e622882f11effb32134c70aae`). Between the first round trip and that commit, two changes touched `MinimalModel/Statements`:
+
+- tamnd/mmp-lean#101 (commit fe9b0d3) changed S10 and S30. Their round trips were redone on 2026-12-01 at commit c20dd75 by a fresh model instance. It had no part in the first round trip, and it read only a copy of `MinimalModel/Statements` with every docstring and every comment removed. Their files keep the first round trip too, as the record of the finding. #101 also changed S15 and S26, which are not in S0.
+- tamnd/mmp-lean#50 (commit 0f7bd50) changed `IsIntersectionNumber` in `Basic.lean`, so that the intersection number is `∑ᶠ w, e w * w.degree` with the degree `Place.degree` of a place. If the first round trip was made before this change, it read a sum without degrees. Over an algebraically closed field each place of a curve has degree one, so the meaning does not change. The redone round trips read the new form.
+
+No other statement of S0 changed. All the definitions that the statements use are in `MinimalModel/Statements`.
+
+## The shared conventions
+
+The first round trip read these conventions in `Basic.lean`. They hold for every statement, and the checklist of each statement asks the person to check them once more for it.
+
+- `k` is algebraically closed of characteristic 0 in every statement.
+- `NormalVariety`: an integral, separated, normal `k`-scheme of finite type, quasi-compact and locally noetherian. `dim` is the topological Krull dimension.
+- `PrimeDivisor` is a point of coheight 1, and `Curve` is a point of height 1. This is right because the order is the specialization preorder, see point 4 above.
+- `Pair X`: a canonical divisor `K` (the divisor of a rational top form), an `ℝ`-divisor `Δ ≥ 0`, and `K + Δ` `ℝ`-Cartier.
+- `PairModel`: a projective normal variety `X`, a pair on `X`, and intersection data `I`. `I` is fixed on `ℝ`-Cartier divisors by `dot_cartier` and linearity, so a statement over all `I` is harmless. Its values on divisors that are not `ℝ`-Cartier are free, and no statement uses them.
+- `IsLc` and `IsKlt`: the coefficients of `Δ` are at most 1 (below 1), and each divisorial valuation of the function field has log discrepancy at least 0 (above 0). Divisorial means discrete, normalised, trivial on `k`, with residue transcendence degree `dim - 1` (the characterisation of Zariski and Abhyankar).
+- `mld P x`: bottom if a divisorial valuation centred at `x` has negative log discrepancy, else the real infimum over the divisorial valuations with centre exactly `x`.
+- A step of the program (`MMPStepData`): `f : X → Z` is a birational extremal contraction (projective, `f_* 𝒪_X = 𝒪_Z`, all contracted curves numerically proportional) with `-(K + Δ)` `f`-ample. Then `g : X' → Z` is a small contraction with `K' + Δ'` `g`-ample, and `Δ'` is the strict transform of `Δ`. A flip (`IsFlip`) is a step with `f` small. `ℚ`-factoriality is not asked.
+- `HasInfiniteFlips` and `HasInfiniteProgram`: an infinite sequence of flips, or of steps of the program, from `A`.
+- Positivity: ample is `ℝ`-linearly equivalent to a positive combination of ample Cartier divisors. Big is `ℝ`-linearly equivalent to ample plus effective. Pseudo-effective is `D + εA` big for all `ε > 0`. `ℝ`-effective is `ℝ`-linearly equivalent to an effective `ℝ`-divisor. Semiample is `ℝ`-linearly equivalent to a nonnegative combination of Cartier divisors that each have a basepoint-free multiple. Nef is nonnegative on all curves.
+- `ConeDecomposition A`: a countable family of curves `C_i` with `(K + Δ) · C_i < 0`, such that `NE(X) = NE(X)_{K+Δ≥0} + Σ ℝ≥0 [C_i]` (finite sums), each `[C_i]` spans an extremal ray, and for every ample `H` and `ε > 0` only finitely many of the rays have `(K + Δ + εH) · C_i < 0`. `NE(X)` is the closure of the cone of curve classes.
+
+Checklist for the conventions, once per person:
+
+- [ ] Linear equivalence is absolute, not over a base, in every positivity notion and in `IsRAmpleOver`. Confirm that each relative statement still means the relative notion.
+- [ ] `IntersectionData` is free on divisors that are not `ℝ`-Cartier. Confirm that no statement uses `dot` on such a divisor in a way that matters.
+- [ ] The log discrepancy and the divisorial valuations are the ones of KM98 2.25 and 2.34.
+- [ ] Characteristic 0 and algebraically closed is intended for every statement.
+
+## The statements
+
+| Statement | File | Round trip | Finding of the round trip | F5 |
+| --- | --- | --- | --- | --- |
+| S04 `ConeTheoremKlt` | [S04-ConeTheoremKlt.md](S04-ConeTheoremKlt.md) | first | reads as intended | no |
+| S10 `Castelnuovo` | [S10-Castelnuovo.md](S10-Castelnuovo.md) | redone 2026-12-01 at c20dd75 | the fibre was not fixed; fixed in #101 | no |
+| S11 `SurfaceConeTheorem` | [S11-SurfaceConeTheorem.md](S11-SurfaceConeTheorem.md) | first | reads as intended | no |
+| S12 `SurfaceMMP` | [S12-SurfaceMMP.md](S12-SurfaceMMP.md) | first | reads as intended | no |
+| S20 `Termination` | [S20-Termination.md](S20-Termination.md) | first | reads as intended; absolute | no |
+| S22 `TerminationLc4Rational` | [S22-TerminationLc4Rational.md](S22-TerminationLc4Rational.md) | first | check that the source covers this generality | no |
+| S28 `ShokurovReduction` | [S28-ShokurovReduction.md](S28-ShokurovReduction.md) | first | check that the source covers this generality | no |
+| S30 `KltFlips` | [S30-KltFlips.md](S30-KltFlips.md) | redone 2026-12-01 at c20dd75 | the base was not projective; fixed in #101 | no |
+| S32 `FiniteGenerationCanonical` | [S32-FiniteGenerationCanonical.md](S32-FiniteGenerationCanonical.md) | first | reads as intended | no |
+| S33 `MinimalModelConj` | [S33-MinimalModelConj.md](S33-MinimalModelConj.md) | first | reads as intended; no `ℚ`-factorial dlt | no |
+| S40 `Abundance` | [S40-Abundance.md](S40-Abundance.md) | first | reads as intended | no |
+| S41 `NonVanishing` | [S41-NonVanishing.md](S41-NonVanishing.md) | first | reads as intended | no |
+| S49 `ACCMld` | [S49-ACCMld.md](S49-ACCMld.md) | first | reads as intended | no |
+| S50 `LSCMld` | [S50-LSCMld.md](S50-LSCMld.md) | first | reads as intended | no |
+
+## How to sign
+
+1. Read the file of the statement: the round trip, the docstring and the Lean statement at commit c20dd75. Read KM98 or the source paper where the checklist names it.
+2. Check each item of its checklist and of the checklist of the conventions above. Write the answer next to each item.
+3. If the round trip and the docstring mean the same statement, record F5 with your name and the date of the comparison, in a checkout of tamnd/mmp, with mmp-agent that has tamnd/mmp-agent#25 or later:
+
+   ```
+   mmp fidelity set -content . -comparer "NAME|YYYY-MM-DD" MinimalModel.Castelnuovo F5=true
+   ```
+
+   The command refuses `F5=true` without `-comparer`, and `mmp check` refuses an F5 that is yes without a name and a date. Then run `mmp check -content .` and `mmp trust`, and open a pull request with the record and the ticked checklist.
+4. If they differ, open an issue in tamnd/mmp-lean with the item and the statement. F5 stays no.
+
+A change of the statement after this round trip needs a new round trip before F5 can be yes. Compare the commit of mmp-lean in the file with `git log MinimalModel/Statements` in mmp-lean.
