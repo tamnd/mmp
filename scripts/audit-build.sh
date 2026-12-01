@@ -3,6 +3,7 @@
 #
 #   audit-build.sh room            free disk space on the runner and add swap
 #   audit-build.sh build MINUTES   run lake build in src/ for at most MINUTES minutes
+#   audit-build.sh unroom          free the swap file and the Mathlib downloads before the save of the cache
 #   audit-build.sh record          after a full build: the hashes, the manifest, A2 and A4
 #
 # The build of AxiomMath/MMP is longer than one job of 6 hours on a standard runner. So each run builds for at most MINUTES minutes, the workflow saves the partial build in the cache, and the next run goes on from it. Lake rebuilds a module only when its trace changes, so a module that one run built is not built again.
@@ -25,6 +26,15 @@ room)
   sudo swapon /swapfile2
   df -h / | tail -1
   free -g
+  ;;
+unroom)
+  # Before the save of the partial build: the archive of the cache needs several GB on the same disk.
+  # The swap file of the step room and the downloads of the Mathlib cache are not needed any more.
+  df -h / | tail -1
+  sudo swapoff /swapfile2 || true
+  sudo rm -f /swapfile2
+  rm -rf "$HOME/.cache/mathlib"
+  df -h / | tail -1
   ;;
 build)
   minutes=${2:?minutes}
