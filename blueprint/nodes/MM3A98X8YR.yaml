@@ -8,4 +8,4 @@ sources:
   - { paper: KM98, loc: "Chapter 6" }
 lean: { statement: MinimalModel.ThreefoldFlips }
 tier: S
-notes: "Statement S15 of spec 06.2.2, in the file MinimalModel/Statements/LowDim.lean. The class in the spec is theorem. The vocabulary is ready. The statement is planned for milestone S1."
+notes: "Statement S15 of spec 06.2.2, in the file MinimalModel/Statements/LowDim.lean. The class in the spec is theorem. The vocabulary is ready. The statement is planned for milestone S1. The check F5 of spec 06.3 on S30 found that Z was not assumed projective, while the flip must be a projective model. The statement now assumes that Z is projective, as in the source (tamnd/mmp-lean#101)."
