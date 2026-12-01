@@ -8,4 +8,4 @@ sources:
 lean: { statement: MinimalModel.Termination }
 tier: S
 route: [R4]
-notes: "Statement S20 of spec 06.2.2, in the file MinimalModel/Statements/Termination.lean. The class in the spec is open. The vocabulary is ready. The statement is planned for milestone S0. The Lean statement takes the dimension as an argument: Termination (n : ℕ)."
+notes: "Statement S20 of spec 06.2.2, in the file MinimalModel/Statements/Termination.lean. The class in the spec is open. The vocabulary is ready. The statement is planned for milestone S0. The Lean statement takes the dimension as an argument: Termination (n : ℕ). Check F4 of spec 06.3 is open: the attack that no step exists at all is not blocked in Lean, because the library has no instance of IsMMPStep. A step is not an isomorphism (MMPStepData.not_isIso_f), and the hypotheses can hold (tamnd/mmp-lean#102)."
