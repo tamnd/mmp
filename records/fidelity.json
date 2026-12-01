@@ -180,7 +180,7 @@
     "pass": false
   },
   "MinimalModel.ShokurovReduction": {
-    "class": "reduction",
+    "class": "theorem",
     "checks": {
       "F1": true,
       "F2": true,
