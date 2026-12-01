@@ -1,7 +1,7 @@
 {
-  "commit": "600aa922144dc0c3b5abf071bcb99f0bd2cdeb58",
-  "date": "2026-11-26",
-  "run": "https://github.com/tamnd/mmp-lean/actions/runs/45833492926",
+  "commit": "4c70d471c963b036d637eb05d2810c4eb375c444",
+  "date": "2026-11-30",
+  "run": "https://github.com/tamnd/mmp-lean/actions/runs/46347221374",
   "checkers": [
     {
       "name": "leanchecker --fresh",
@@ -24,6 +24,6 @@
   ],
   "comparator": {
     "ok": true,
-    "note": "lake comparator --paranoid on 1 theorems: success"
+    "note": "lake comparator --paranoid on 3 theorems: success"
   }
 }

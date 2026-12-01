@@ -1,41 +1,41 @@
 {
-  "updated": "2026-11-26",
+  "updated": "2026-12-01",
   "checks": [
     {
       "id": "Q0",
       "question": "Is the source the one that the site describes?",
       "state": "yes",
-      "note": "records/lean.json and the checkout of mmp-lean are both at commit 600aa92."
+      "note": "records/lean.json and the checkout of mmp-lean are both at commit c20dd75."
     },
     {
       "id": "Q1",
       "question": "Does it build?",
       "state": "yes",
-      "note": "records/lean.json is the record of the build of commit 600aa92 with Lean 4.35.0 and Mathlib v4.35.0 on 2026-11-26. mmp trust reads the record and does not build."
+      "note": "records/lean.json is the record of the build of commit c20dd75 with Lean 4.35.0 and Mathlib v4.35.0 on 2026-12-01. mmp trust reads the record and does not build."
     },
     {
       "id": "Q2",
       "question": "Which axioms do the top theorems use?",
       "state": "yes",
-      "note": "The nodes name 65 declarations, and records/lean.json has 53 of them. Each of them uses only propext, Classical.choice and Quot.sound. The record has a complete proof for 2 nodes."
+      "note": "The nodes name 68 declarations, and records/lean.json has 66 of them. Each of them uses only propext, Classical.choice and Quot.sound. The record has a complete proof for 4 nodes."
     },
     {
       "id": "Q3",
       "question": "Do two more kernels accept it?",
-      "state": "yes",
-      "note": "On 2026-11-26 leanchecker --fresh, lean4lean, nanoda accepted commit 600aa92."
+      "state": "not run",
+      "note": "The replay record is of commit 4c70d47, but records/lean.json is of commit c20dd75."
     },
     {
       "id": "Q4",
       "question": "Do the proved theorems have the pinned statements?",
-      "state": "yes",
-      "note": "On 2026-11-26 lake comparator matched each proof of commit 600aa92 to its pinned statement. The statement files match manifests/statements.sha256."
+      "state": "not run",
+      "note": "The comparator result is not of the commit of records/lean.json. The statement files match manifests/statements.sha256."
     },
     {
       "id": "Q5",
       "question": "Do the statements mean what the docstrings say?",
       "state": "open",
-      "note": "0 of the 62 Lean statements of the map pass the fidelity checks of their class (spec 06.3). 4 have an entry in records/fidelity.json."
+      "note": "0 of the 63 Lean statements of the map pass the fidelity checks of their class (spec 06.3). 21 have an entry in records/fidelity.json."
     },
     {
       "id": "Q6",
@@ -70,11 +70,11 @@
   ],
   "lean": {
     "repository": "https://github.com/tamnd/mmp-lean",
-    "commit": "600aa922144dc0c3b5abf071bcb99f0bd2cdeb58",
+    "commit": "c20dd754005af46e622882f11effb32134c70aae",
     "toolchain": "4.35.0",
     "mathlib": "v4.35.0",
-    "built": "2026-11-26",
-    "checkout": "600aa922144dc0c3b5abf071bcb99f0bd2cdeb58"
+    "built": "2026-12-01",
+    "checkout": "c20dd754005af46e622882f11effb32134c70aae"
   },
   "replay": "records/replay.json",
   "theorems": [
@@ -94,21 +94,22 @@
         {
           "id": "Q5",
           "question": "Does the statement mean what the docstring says?",
-          "state": "not run",
-          "note": "records/fidelity.json has no entry for the statement."
+          "state": "open",
+          "note": "The statement does not pass yet: F4 is not passed; F5 is not passed; F6 is not passed."
         }
       ]
     },
     {
       "theorem": "MinimalModel.shokurovLemma",
       "milestone": "S3",
-      "status": "not in the map",
+      "node": "MM43H6ZSWY",
+      "status": "proved",
       "checks": [
         {
           "id": "Q2",
           "question": "Which axioms does the theorem use?",
-          "state": "not run",
-          "note": "The record of the build has no proof MinimalModel.shokurovLemma."
+          "state": "yes",
+          "note": "The proof uses Classical.choice, Quot.sound, propext."
         },
         {
           "id": "Q5",
@@ -161,7 +162,7 @@
       "statement": "MinimalModel.ToricMMP",
       "milestone": "S4",
       "node": "MMAWP4SA44",
-      "status": "stated",
+      "status": "proved",
       "checks": [
         {
           "id": "Q2",
@@ -193,8 +194,8 @@
         {
           "id": "Q5",
           "question": "Does the statement mean what the docstring says?",
-          "state": "not run",
-          "note": "records/fidelity.json has no entry for the statement."
+          "state": "open",
+          "note": "The statement does not pass yet: F5 is not passed; F6 is not passed."
         }
       ]
     },
@@ -214,8 +215,8 @@
         {
           "id": "Q5",
           "question": "Does the statement mean what the docstring says?",
-          "state": "not run",
-          "note": "records/fidelity.json has no entry for the statement."
+          "state": "open",
+          "note": "The statement does not pass yet: F5 is not passed; F6 is not passed."
         }
       ]
     },
@@ -320,13 +321,23 @@
       "name": "MinimalModel.AlgIntFoliationMMP",
       "node": "MMRWTZFN7D",
       "role": "statement",
-      "found": false
+      "found": true,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     {
       "name": "MinimalModel.BAB",
       "node": "MMB93N0PQZ",
       "role": "statement",
-      "found": false
+      "found": true,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     {
       "name": "MinimalModel.BCHM",
@@ -343,7 +354,12 @@
       "name": "MinimalModel.BSemiampleness",
       "node": "MMRXDSNJQ7",
       "role": "statement",
-      "found": false
+      "found": true,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     {
       "name": "MinimalModel.BasepointFree",
@@ -371,13 +387,23 @@
       "name": "MinimalModel.CharP3foldLcMMP",
       "node": "MMD90YG1TD",
       "role": "statement",
-      "found": false
+      "found": true,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     {
       "name": "MinimalModel.ConeConj",
       "node": "MM1B2V5Q7P",
       "role": "statement",
-      "found": false
+      "found": true,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     {
       "name": "MinimalModel.ConeTheoremKlt",
@@ -416,7 +442,12 @@
       "name": "MinimalModel.FanoTypeMDS",
       "node": "MMZ1VFD6K4",
       "role": "statement",
-      "found": false
+      "found": true,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     {
       "name": "MinimalModel.FiniteGenerationCanonical",
@@ -433,7 +464,12 @@
       "name": "MinimalModel.FinitenessOfModels",
       "node": "MM8GY5VB02",
       "role": "statement",
-      "found": false
+      "found": true,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     {
       "name": "MinimalModel.FujitaFreeness",
@@ -461,7 +497,12 @@
       "name": "MinimalModel.GeneralizedLcFlips",
       "node": "MMQMD68H79",
       "role": "statement",
-      "found": false
+      "found": true,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     {
       "name": "MinimalModel.HanLiuEncACC",
@@ -550,7 +591,12 @@
       "name": "MinimalModel.KollarTorsionFree",
       "node": "MMP0Y69ZRN",
       "role": "statement",
-      "found": false
+      "found": true,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     {
       "name": "MinimalModel.LSCMld",
@@ -677,7 +723,22 @@
       "name": "MinimalModel.Sarkisov",
       "node": "MM3YGGD1TZ",
       "role": "statement",
-      "found": false
+      "found": true,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "MinimalModel.ShokurovLemma",
+      "node": "MM43H6ZSWY",
+      "role": "statement",
+      "found": true,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
     },
     {
       "name": "MinimalModel.ShokurovReduction",
@@ -909,6 +970,28 @@
       "name": "MinimalModel.ToricMMP",
       "node": "MMAWP4SA44",
       "role": "statement",
+      "found": true,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "MinimalModel.shokurovLemma",
+      "node": "MM43H6ZSWY",
+      "role": "proof",
+      "found": true,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "MinimalModel.toricMMP",
+      "node": "MMAWP4SA44",
+      "role": "proof",
       "found": true,
       "axioms": [
         "Classical.choice",

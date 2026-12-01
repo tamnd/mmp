@@ -6,6 +6,7 @@ Each release has a section. The newest release is first.
 
 ### Changed
 
+- `records/trust.json` is the trust report of mmp-lean at commit c20dd75, the commit of `records/lean.json`, with a checkout of mmp-lean at that commit. `records/replay.json` is the newest replay record, of the scheduled trust run 46347221374 at commit 4c70d47. No trust run of c20dd75 exists yet, so the rows Q3 (the other kernels) and Q4 (lake comparator) are not run. They come back with the next trust run of a commit of `records/lean.json`. Q2 now covers 4 proved nodes, all with the standard axioms only.
 - `records/lean.json` is the record of the build of mmp-lean main at commit c20dd75 (the artifact lean-record of the build run 46664263586), 39 commits after v0.0.20. It has 3357 declarations, none with `sorry`.
 - The node of S39 (`toric-mmp`) links the proof `MinimalModel.toricMMP`, which lake comparator checks against the pinned statement `ToricMMP`, so its status is proved. Its notes name the first part `MinimalModel.Toric.toricMMP_not_exists_infinite` and the existence of toric flips `MinimalModel.Toric.Fan.IsExtremalRay.flipExists`. The toric formula for the mld at a torus-fixed point is still not stated.
 - The notes of the nodes of S10 (`Castelnuovo`) and S30 (`KltFlips`) have a re-check of 2026-12-01 against the statements of tamnd/mmp-lean#101: F2 and F3 of S10 and F3 of S30 still hold at commit c20dd75. F2 of S30 stays open, because the library has no flip of a variety yet.
