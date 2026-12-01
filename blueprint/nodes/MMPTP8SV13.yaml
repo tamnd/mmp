@@ -6,4 +6,4 @@ statement: "Abundance in dimension $n$: let $(X,\\Delta)$ be a projective lc pai
 lean: { statement: MinimalModel.Abundance }
 tier: S
 route: [R5]
-notes: "Statement S40 of spec 06.2.2, in the file MinimalModel/Statements/Abundance.lean. The class in the spec is open. The vocabulary is ready. The statement is planned for milestone S0. The Lean statement takes the dimension as an argument: Abundance (n : ℕ)."
+notes: "Statement S40 of spec 06.2.2, in the file MinimalModel/Statements/Abundance.lean. The class in the spec is open. The vocabulary is ready. The statement is planned for milestone S0. The Lean statement takes the dimension as an argument: Abundance (n : ℕ). The fidelity record has F1 to F4 (tamnd/mmp-lean#102, #108, #112). F2: the model (ℙ¹, [0] + [∞]) is a projective lc pair of dimension one, K + Δ is nef, and it is semiample, as the divisor of X₁/X₀ (projectiveLineLcModel_abundance). F3: without the hypothesis that K + Δ is nef, the statement is false on (ℙ¹, 0) (not_abundanceNoNef). F4: the attacks of docs/fidelity/F4.md in mmp-lean are blocked. pass stays false, because F5 to F7 are not done."

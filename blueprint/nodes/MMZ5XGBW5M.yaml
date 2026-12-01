@@ -6,4 +6,4 @@ statement: "Non-vanishing in dimension $n$: let $(X,\\Delta)$ be a projective lc
 lean: { statement: MinimalModel.NonVanishing }
 tier: S
 route: [R5]
-notes: "Statement S41 of spec 06.2.2, in the file MinimalModel/Statements/Abundance.lean. The class in the spec is open. The vocabulary is ready. The statement is planned for milestone S0. The Lean statement takes the dimension as an argument: NonVanishing (n : ℕ)."
+notes: "Statement S41 of spec 06.2.2, in the file MinimalModel/Statements/Abundance.lean. The class in the spec is open. The vocabulary is ready. The statement is planned for milestone S0. The Lean statement takes the dimension as an argument: NonVanishing (n : ℕ). The fidelity record has F1 to F4 (tamnd/mmp-lean#102, #108, #112). F2: for the model (ℙ¹, [0] + [∞]), K + Δ is pseudo-effective and ℝ-effective (projectiveLineLcModel_nonVanishing). F3: without the hypothesis that K + Δ is pseudo-effective, the statement is false on (ℙ¹, 0) (not_nonVanishingNoPsef). F4: the attacks of docs/fidelity/F4.md in mmp-lean are blocked. pass stays false, because F5 to F7 are not done."

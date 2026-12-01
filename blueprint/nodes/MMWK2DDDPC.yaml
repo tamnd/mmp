@@ -8,4 +8,4 @@ sources:
 lean: { statement: MinimalModel.ACCMld }
 tier: S
 route: [R4]
-notes: "Statement S49 of spec 06.2.2, in the file MinimalModel/Statements/Boundedness.lean. The class in the spec is open. The vocabulary is ready. The statement is planned for milestone S0. The Lean statement takes the dimension as an argument: ACCMld (n : ℕ)."
+notes: "Statement S49 of spec 06.2.2, in the file MinimalModel/Statements/Boundedness.lean. The class in the spec is open. The vocabulary is ready. The statement is planned for milestone S0. The Lean statement takes the dimension as an argument: ACCMld (n : ℕ). The fidelity record has F1 to F4 (tamnd/mmp-lean#102, #109, #112). F2: ACC for mld holds in dimension one (accMld_one). F3: without the condition that I is a DCC set, the statement is false in dimension one: the coefficients 1/(i+2) on 𝔸¹ give the strictly increasing mlds 1 - 1/(i+2) (not_accMldNoDCC). F4: the attacks of docs/fidelity/F4.md in mmp-lean are blocked. pass stays false, because F5 to F7 are not done."

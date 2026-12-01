@@ -1,4 +1,30 @@
 {
+  "MinimalModel.ACCMld": {
+    "class": "open",
+    "checks": {
+      "F1": true,
+      "F2": true,
+      "F3": true,
+      "F4": true,
+      "F5": false,
+      "F6": false,
+      "F7": false
+    },
+    "pass": false
+  },
+  "MinimalModel.Abundance": {
+    "class": "open",
+    "checks": {
+      "F1": true,
+      "F2": true,
+      "F3": true,
+      "F4": true,
+      "F5": false,
+      "F6": false,
+      "F7": false
+    },
+    "pass": false
+  },
   "MinimalModel.AlgIntFoliationMMP": {
     "class": "theorem",
     "checks": {
@@ -44,6 +70,17 @@
     },
     "pass": false
   },
+  "MinimalModel.FiniteGenerationCanonical": {
+    "class": "theorem",
+    "checks": {
+      "F1": true,
+      "F2": true,
+      "F3": true,
+      "F4": true,
+      "F5": false
+    },
+    "pass": false
+  },
   "MinimalModel.HanLiuEncACC": {
     "class": "open",
     "checks": {
@@ -65,6 +102,30 @@
       "F3": true,
       "F4": false,
       "F5": false
+    },
+    "pass": false
+  },
+  "MinimalModel.KltFlips": {
+    "class": "theorem",
+    "checks": {
+      "F1": true,
+      "F2": false,
+      "F3": true,
+      "F4": true,
+      "F5": false
+    },
+    "pass": false
+  },
+  "MinimalModel.LSCMld": {
+    "class": "open",
+    "checks": {
+      "F1": true,
+      "F2": true,
+      "F3": true,
+      "F4": true,
+      "F5": false,
+      "F6": false,
+      "F7": false
     },
     "pass": false
   },
@@ -92,6 +153,19 @@
     },
     "pass": false
   },
+  "MinimalModel.NonVanishing": {
+    "class": "open",
+    "checks": {
+      "F1": true,
+      "F2": true,
+      "F3": true,
+      "F4": true,
+      "F5": false,
+      "F6": false,
+      "F7": false
+    },
+    "pass": false
+  },
   "MinimalModel.NotEffectiveNonVanishing4": {
     "class": "claimed",
     "checks": {
@@ -102,6 +176,17 @@
       "F5": false,
       "F6": false,
       "F7": false
+    },
+    "pass": false
+  },
+  "MinimalModel.ShokurovReduction": {
+    "class": "reduction",
+    "checks": {
+      "F1": true,
+      "F2": true,
+      "F3": true,
+      "F4": true,
+      "F5": false
     },
     "pass": false
   },
