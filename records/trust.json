@@ -5,13 +5,13 @@
       "id": "Q0",
       "question": "Is the source the one that the site describes?",
       "state": "yes",
-      "note": "records/lean.json and the checkout of mmp-lean are both at commit c20dd75."
+      "note": "records/lean.json and the checkout of mmp-lean are both at commit e84c969."
     },
     {
       "id": "Q1",
       "question": "Does it build?",
       "state": "yes",
-      "note": "records/lean.json is the record of the build of commit c20dd75 with Lean 4.35.0 and Mathlib v4.35.0 on 2026-12-01. mmp trust reads the record and does not build."
+      "note": "records/lean.json is the record of the build of commit e84c969 with Lean 4.35.0 and Mathlib v4.35.0 on 2026-12-01. mmp trust reads the record and does not build."
     },
     {
       "id": "Q2",
@@ -23,13 +23,13 @@
       "id": "Q3",
       "question": "Do two more kernels accept it?",
       "state": "yes",
-      "note": "On 2026-12-01 leanchecker --fresh, lean4lean, nanoda accepted commit c20dd75."
+      "note": "On 2026-12-01 leanchecker --fresh, lean4lean, nanoda accepted commit e84c969."
     },
     {
       "id": "Q4",
       "question": "Do the proved theorems have the pinned statements?",
       "state": "yes",
-      "note": "On 2026-12-01 lake comparator matched each proof of commit c20dd75 to its pinned statement. The statement files match manifests/statements.sha256."
+      "note": "On 2026-12-01 lake comparator matched each proof of commit e84c969 to its pinned statement. The statement files match manifests/statements.sha256."
     },
     {
       "id": "Q5",
@@ -70,11 +70,11 @@
   ],
   "lean": {
     "repository": "https://github.com/tamnd/mmp-lean",
-    "commit": "c20dd754005af46e622882f11effb32134c70aae",
+    "commit": "e84c969a4717df607a83fef53d3c4e4344ed5160",
     "toolchain": "4.35.0",
     "mathlib": "v4.35.0",
     "built": "2026-12-01",
-    "checkout": "c20dd754005af46e622882f11effb32134c70aae"
+    "checkout": "e84c969a4717df607a83fef53d3c4e4344ed5160"
   },
   "replay": "records/replay.json",
   "theorems": [
