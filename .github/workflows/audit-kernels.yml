@@ -1,0 +1,194 @@
+name: audit kernels
+
+# Step A3 of spec 04.3 on AxiomMath/MMP at the pinned commit: the build of step A1 checked again by more than one kernel.
+#
+# The job replay replays each module of AxiomMath/MMP and AxiomMath/Stacks in leanchecker (lean4checker, part of the toolchain since Lean v4.28.0), with the build of A1 from the cache of the workflow audit-build. The modules are split into shards, and the shards run side by side.
+# The job export writes the seven theorems of A2 and every constant that they use, down to the prelude, with leanexport. The job kernel checks that export with three kernels: the Lean kernel from an empty environment (leanchecker --from-export) and lean4lean, both of the toolchain v4.35.0, and nanoda, built from a pinned commit. lean4lean is a second implementation of the design of the Lean kernel, in Lean; nanoda is a third, in Rust. They take the export in the same way as lake comparator --paranoid.
+# The logs are the artifacts audit-a3-*. A person starts the workflow by hand after the last run of audit-build, and copies the logs into audit/axiom-mmp/A3/.
+on:
+  workflow_dispatch:
+    inputs:
+      shards:
+        description: the number of shards of the replay
+        default: "24"
+      procs:
+        description: the number of replay processes in each shard
+        default: "2"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: audit-kernels
+  cancel-in-progress: false
+
+env:
+  AXIOM_COMMIT: 1f9ade367087ec711a2ce1382bad279a5a0284c3
+
+jobs:
+  shards:
+    name: the list of shards
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      list: ${{ steps.list.outputs.list }}
+    steps:
+      - id: list
+        env:
+          SHARDS: ${{ inputs.shards }}
+        run: echo "list=$(seq 1 "$SHARDS" | jq -cs .)" >> "$GITHUB_OUTPUT"
+
+  replay:
+    name: replay in leanchecker, shard ${{ matrix.shard }}
+    needs: shards
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        shard: ${{ fromJSON(needs.shards.outputs.list) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: AxiomMath/MMP
+          ref: ${{ env.AXIOM_COMMIT }}
+          path: src
+          persist-credentials: false
+      - name: free disk space and add swap
+        run: scripts/audit-build.sh room
+      - name: install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+          sh elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: get the Mathlib cache
+        working-directory: src
+        run: lake exe cache get
+      - name: restore the build of A1
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            src/.lake/build
+            src/.lake/packages/Stacks/.lake/build
+          key: axiom-mmp-${{ env.AXIOM_COMMIT }}-a3
+          restore-keys: axiom-mmp-${{ env.AXIOM_COMMIT }}-
+          fail-on-cache-miss: true
+      - name: compare the build with A1
+        run: scripts/audit-kernels.sh verify
+      - name: replay
+        env:
+          SHARD: ${{ matrix.shard }}
+          SHARDS: ${{ inputs.shards }}
+          PROCS: ${{ inputs.procs }}
+        run: scripts/audit-kernels.sh replay "$SHARD" "$SHARDS" "$PROCS" 300
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: audit-a3-replay-${{ matrix.shard }}
+          path: out/A3/
+          retention-days: 90
+
+  export:
+    name: export the closure of the theorems of A2
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: AxiomMath/MMP
+          ref: ${{ env.AXIOM_COMMIT }}
+          path: src
+          persist-credentials: false
+      - name: free disk space and add swap
+        run: scripts/audit-build.sh room
+      - name: install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+          sh elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: get the Mathlib cache
+        working-directory: src
+        run: lake exe cache get
+      - name: restore the build of A1
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            src/.lake/build
+            src/.lake/packages/Stacks/.lake/build
+          key: axiom-mmp-${{ env.AXIOM_COMMIT }}-a3
+          restore-keys: axiom-mmp-${{ env.AXIOM_COMMIT }}-
+          fail-on-cache-miss: true
+      - name: compare the build with A1
+        run: scripts/audit-kernels.sh verify
+      - name: export
+        run: scripts/audit-kernels.sh export
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: audit-a3-export-log
+          path: out/A3/
+          retention-days: 90
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: audit-a3-export
+          path: ${{ runner.temp }}/export.ndjson.zst
+          compression-level: 0
+          retention-days: 14
+
+  kernel:
+    name: check the export with ${{ matrix.kernel }}
+    needs: export
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        kernel: [leanchecker, lean4lean, nanoda]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: install elan and Lean v4.35.0
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+          sh elan-init.sh -y --default-toolchain leanprover/lean4:v4.35.0
+          ls "$HOME/.elan/toolchains/leanprover--lean4---v4.35.0/bin"
+      - name: add swap
+        run: |
+          sudo swapoff -a || true
+          sudo fallocate -l 16G /swapfile2
+          sudo chmod 600 /swapfile2
+          sudo mkswap /swapfile2 >/dev/null
+          sudo swapon /swapfile2
+          free -g
+      - name: build nanoda
+        if: matrix.kernel == 'nanoda'
+        env:
+          # The same commit as the job nanoda of the workflow trust of tamnd/mmp-lean: the head of the branch master of ammkrn/nanoda_lib on 2026-11-24. The toolchain v4.35.0 bundles the older commit 3a2407216ee84a75f9e1aead6803d0578be06ae7.
+          NANODA_REV: 0da9f98feadd3a0a2ef4b3dbcf52a298a6fef929
+        run: |
+          git clone -q https://github.com/ammkrn/nanoda_lib "$RUNNER_TEMP/nanoda_lib"
+          git -C "$RUNNER_TEMP/nanoda_lib" checkout -q "$NANODA_REV"
+          cd "$RUNNER_TEMP/nanoda_lib"
+          cargo build --release --locked
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: audit-a3-export
+          path: ${{ runner.temp }}
+      - name: check
+        env:
+          KERNEL: ${{ matrix.kernel }}
+        run: scripts/audit-kernels.sh kernel "$KERNEL" 330
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: audit-a3-${{ matrix.kernel }}
+          path: out/A3/
+          retention-days: 90
