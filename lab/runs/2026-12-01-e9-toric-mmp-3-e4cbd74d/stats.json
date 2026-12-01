@@ -1,0 +1,59 @@
+{
+  "runs": 10000,
+  "fans_drawn": 17162,
+  "steps": 32554,
+  "divisorial": 22816,
+  "flips": 9738,
+  "ties": 11,
+  "base_witness": 32543,
+  "no_ample": 9,
+  "lengths": [
+    636,
+    1519,
+    1867,
+    1913,
+    1554,
+    1067,
+    691,
+    399,
+    206,
+    91,
+    36,
+    14,
+    2,
+    3,
+    2
+  ],
+  "flips_per_run": [
+    4152,
+    3314,
+    1588,
+    650,
+    212,
+    65,
+    11,
+    5,
+    3
+  ],
+  "step_types": {
+    "divisorial (1,2)": 983,
+    "divisorial (1,3)": 21833,
+    "flip (2,2)": 9738
+  },
+  "ends": {
+    "fibre 1, base 2": 243,
+    "fibre 2, base 1": 713,
+    "fibre 3, base 0": 9044
+  },
+  "start_picard": [
+    0,
+    531,
+    1836,
+    3098,
+    2671,
+    1445,
+    374,
+    45
+  ],
+  "failed_runs": 0
+}

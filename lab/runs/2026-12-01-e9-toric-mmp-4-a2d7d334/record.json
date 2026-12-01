@@ -1,0 +1,31 @@
+{
+  "id": "2026-12-01-e9-toric-mmp-4-a2d7d334",
+  "name": "e9-toric-mmp-4",
+  "experiment": "E9",
+  "question": "For 10000 random projective simplicial toric 4-folds, does the toric MMP with scaling of an ample divisor end at a Mori fibre space, with each step a divisorial contraction or a flip whose next model is a projective simplicial fan, and how many steps, flips and ends of each kind are there?",
+  "spec": "lab/specs/e9-toric-mmp-4.yaml",
+  "spec_sha256": "a2d7d334f17152b1788d37e4bfb70372c2aea97a14d47f5f213241ed0e10b923",
+  "node": "MMAWP4SA44",
+  "nodes": [
+    "MMF21K27F6",
+    "MMQE0PF3MJ"
+  ],
+  "tool": "mmp",
+  "tool_version": "dev",
+  "commit": "58a727c0f442aa6063d587d28d649f0ca3652997",
+  "go": "go1.27.3",
+  "container": "none",
+  "network": false,
+  "seed": 1,
+  "host": "darwin/arm64",
+  "started": "2026-12-01T17:42:30Z",
+  "wall_seconds": 1.408,
+  "result": "agrees: in 10000 runs of the toric MMP with scaling in dimension 4, with 28008 divisorial contractions and 31295 flips, each step has the shape of Reid's toric Mori theory, each model is a simplicial fan, all but 3 with a checked ample divisor, and each run ends at a Mori fibre space after at most 23 steps",
+  "mismatches": 0,
+  "gaps": 0,
+  "files": {
+    "runs.json": "ed1e5ea079596394bc03a1d0b2aa3329009654fa53998613469a2fb4554f46ab",
+    "stats.json": "87a2e83ac075d679e91df9dcd74ff3b8f74ee228194627b68859367b429f630f",
+    "summary.md": "79a324a1560af64f53cf867af3d48d336cee45537fd9e60c689ef21c9490020e"
+  }
+}
