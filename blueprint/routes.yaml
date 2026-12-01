@@ -19,7 +19,7 @@
   idea: Prove the cone theorem, the flips, termination and the MMP for toric varieties on Mathlib alone, as convex geometry of fans.
   known: The toric MMP on paper (Reid 1983, Matsuki 2002, Fujino-Sato 2004) and toric ACC for minimal log discrepancies (Ambro).
   obstruction: Fans are not in Lean, and the dictionary between fans and schemes is large.
-  first: "The first nodes of spec 04.4: toric-fan, toric-wall-relation, toric-cone-theorem, toric-flip, toric-termination and toric-mld. They lead to the toric MMP, [S39](node:MMAWP4SA44). MinimalModel/Toric/Fan.lean is started in mmp-lean."
+  first: "The first nodes of spec 04.4: [toric-fan](node:MMH8EFW2JT), [toric-wall-relation](node:MMFAWNT87R), [toric-cone-theorem](node:MM6EHAYFKV), [toric-flip](node:MMF21K27F6), [toric-termination](node:MMQE0PF3MJ) and toric-mld. They lead to the toric MMP, [S39](node:MMAWP4SA44). Only toric-mld is not a node yet."
 - id: R4
   title: Termination through ACC and LSC
   weight: 0.10
