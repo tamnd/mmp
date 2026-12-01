@@ -141,7 +141,7 @@ status:
     - name: MinimalModel.StrongSarkisov
       kind: statement
       status: open
-      note: S38, the strong Sarkisov program in dimension n, He Conjecture 3.2 (tamnd/mmp-lean#141). Each birational map between terminal Mori fibre spaces that is not a square isomorphism has an untwisting, the link chosen by the Sarkisov degree, and no infinite sequence of untwistings exists. He proves it for n at most 4, and Hashizume claims it for all n.
+      note: S38, the strong Sarkisov program in dimension n, He Conjecture 3.2 (tamnd/mmp-lean#141). Each birational map between terminal Mori fibre spaces that is not a square isomorphism has an untwisting, the link chosen by the Sarkisov degree, and no infinite sequence of untwistings exists. He proves it for n at most 4. Han, Liu and Zhuang claim it for n = 5 (arXiv:2509.01501, Corollary 3.12, a preprint), from their termination of 4-fold flips with big boundary and He's Corollary 3.5, and Hashizume claims it for all n.
     - name: MinimalModel.KahlerThreefoldMMP
       kind: statement
       status: known
