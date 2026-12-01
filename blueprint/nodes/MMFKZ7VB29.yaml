@@ -8,4 +8,4 @@ sources:
 lean: { statement: MinimalModel.LSCMld }
 tier: S
 route: [R4]
-notes: "Statement S50 of spec 06.2.2, in the file MinimalModel/Statements/Boundedness.lean. The class in the spec is open. The vocabulary is ready. The statement is planned for milestone S0. The Lean statement takes the dimension as an argument: LSCMld (n : ℕ)."
+notes: "Statement S50 of spec 06.2.2, in the file MinimalModel/Statements/Boundedness.lean. The class in the spec is open. The vocabulary is ready. The statement is planned for milestone S0. The Lean statement takes the dimension as an argument: LSCMld (n : ℕ). The fidelity record has F1 to F4 (tamnd/mmp-lean#102, #109, #112). F2: the lower semicontinuity of mld holds in dimension one (lscMld_one). F3: with upper semicontinuity in place of lower, the statement is false on (𝔸¹, ½[0]) (not_lscMldUpper). F4: the attacks of docs/fidelity/F4.md in mmp-lean are blocked. pass stays false, because F5 to F7 are not done."
