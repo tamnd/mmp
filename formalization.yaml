@@ -138,6 +138,14 @@ status:
       kind: statement
       status: open
       note: S50, the lower semicontinuity conjecture for minimal log discrepancies. It is open for n at least 4.
+    - name: MinimalModel.StrongSarkisov
+      kind: statement
+      status: open
+      note: S38, the strong Sarkisov program in dimension n, He Conjecture 3.2 (tamnd/mmp-lean#141). Each birational map between terminal Mori fibre spaces that is not a square isomorphism has an untwisting, the link chosen by the Sarkisov degree, and no infinite sequence of untwistings exists. He proves it for n at most 4, and Hashizume claims it for all n.
+    - name: MinimalModel.KahlerThreefoldMMP
+      kind: statement
+      status: known
+      note: S59, the minimal model program for compact Kähler threefolds, Höring-Peternell 2016 Theorem 1.1 (tamnd/mmp-lean#142). A Q-factorial compact Kähler threefold with terminal singularities and pseudo-effective canonical class has a program that ends with a nef canonical class. The flips of the program are not required to be extremal, so the statement is weaker than the source.
     - name: MinimalModel.Toric.toricConeTheorem
       kind: theorem
       status: proved
