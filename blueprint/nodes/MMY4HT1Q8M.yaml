@@ -6,4 +6,4 @@ statement: "Let $(X,\\Delta)$ be a projective lc pair with $K_X+\\Delta$ pseudo-
 lean: { statement: MinimalModel.MinimalModelConj }
 tier: S
 route: [R5]
-notes: "Statement S33 of spec 06.2.2, in the file MinimalModel/Statements/Models.lean. The class in the spec is open. The statement is in mmp-lean. The check F2 has an instance in dimension one: the pair (P^1, [0] + [infinity]) is lc, K + B has degree 0, and the pair is a minimal model of itself (tamnd/mmp-lean#60)."
+notes: "Statement S33 of spec 06.2.2, in the file MinimalModel/Statements/Models.lean. The class in the spec is open. The statement is in mmp-lean. The check F2 has an instance in dimension one: the pair (P^1, [0] + [infinity]) is lc, K + B has degree 0, and the pair is a minimal model of itself (tamnd/mmp-lean#60). Check F4 of spec 06.3 is open: the attack B = A is not blocked in dimension at least two, because the library has no model with K + Δ pseudo-effective and not nef (tamnd/mmp-lean#102)."

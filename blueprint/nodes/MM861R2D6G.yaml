@@ -9,4 +9,4 @@ sources:
 uses: [MMRP5RX4JJ, MM8MGCYF75] # Castelnuovo, SurfaceConeTheorem
 lean: { statement: MinimalModel.SurfaceMMP }
 tier: S
-notes: "Statement S12 of spec 06.2.2, in the file MinimalModel/Statements/LowDim.lean. The class in the spec is theorem. The statement is in mmp-lean. The check F2 has an instance on the projective plane: the pair (P^2, 0) is a Mori fibre space over Spec k, so the program of length zero ends with a Mori fibre space (tamnd/mmp-lean#68)."
+notes: "Statement S12 of spec 06.2.2, in the file MinimalModel/Statements/LowDim.lean. The class in the spec is theorem. The statement is in mmp-lean. The check F2 has an instance on the projective plane: the pair (P^2, 0) is a Mori fibre space over Spec k, so the program of length zero ends with a Mori fibre space (tamnd/mmp-lean#68). Check F4 of spec 06.3 (the triviality attacks) passes, with two attacks blocked by arguments that are not formalized: the identity fails on the blow-up of P^2 at two points, which the library does not have, and the intersection data of a model are unique (tamnd/mmp-lean#102, docs/fidelity/F4.md)."
