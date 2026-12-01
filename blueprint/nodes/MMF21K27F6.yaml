@@ -1,0 +1,14 @@
+tag: "MMF21K27F6"
+slug: "toric-flip"
+kind: "theorem"
+title: "The existence of toric flips"
+statement: "Let $\\Sigma$ be a complete simplicial fan, $R$ an extremal ray of its cone of curves, $C$ a wall curve with class in $R$, and $D$ a torus-invariant $\\mathbb{R}$-divisor with $D\\cdot C<0$. Assume that the contraction of $R$ is small: $D_\\rho\\cdot C<0$ for at least two rays $\\rho$. Then the flipped fan $\\Sigma^+$ with the strict transform $D^+$ of $D$ is a toric step from $(\\Sigma,D)$ over the contraction fan $\\Sigma_0$ of $R$: $\\Sigma$ has relative Picard number one over $\\Sigma_0$ and $-D$ is ample over it, $\\Sigma^+$ is simplicial, refines $\\Sigma_0$ and has the same rays, and $D^+$ is ample over $\\Sigma_0$."
+sources:
+  - { paper: Rei83, loc: "Sections 2 and 3, Theorem 3.4" }
+  - { paper: Mat02, loc: "Proposition 14-2-5" }
+  - { paper: CLS11, loc: "Theorems 15.3.13 and 15.4.3" }
+uses: [MMH8EFW2JT, MMFAWNT87R, MM6EHAYFKV] # Fan, wall relation, ToricConeTheorem
+lean: { statement: MinimalModel.Toric.Fan.IsExtremalRay.flipExists, proof: MinimalModel.Toric.Fan.IsExtremalRay.flipExists }
+tier: T5
+route: [R3]
+notes: "A top theorem of spec 14.2 (milestone S4), and the node toric-flip of spec 04.4, step 5. The theorem is MinimalModel.Toric.Fan.IsExtremalRay.flipExists in MinimalModel/Toric/FlipExists.lean, with the route of its proof in MinimalModel/Toric/Flip.lean. It has no pinned statement, so row Q4 does not cover it: the statement is the type of the theorem. The cone of curves is the cone of the classes of the wall curves (`MinimalModel.Toric.Fan.curveCone`), and the class of a wall curve is a function on the rays (`WallData.curveClass`). The step is the predicate `MinimalModel.Toric.IsToricStep` of MinimalModel/Toric/Program.lean, which the toric MMP S39 uses. `MinimalModel.Toric.Fan.IsExtremalRay.exists_isToricStep` states the same as the existence of a step to a model with the same rays. The theorem numbers of the sources are those of the docstrings of mmp-lean, and no person has checked them against the sources."

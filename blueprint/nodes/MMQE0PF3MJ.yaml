@@ -1,0 +1,14 @@
+tag: "MMQE0PF3MJ"
+slug: "toric-termination"
+kind: "theorem"
+title: "Termination of the toric program"
+statement: "Let $\\Sigma$ be a complete fan and $D$ a torus-invariant $\\mathbb{R}$-divisor on it. Then there is no infinite sequence of toric steps that starts at $(\\Sigma,D)$. A toric step from $(\\Sigma_1,D_1)$ to $(\\Sigma_2,D_2)$ is given by a projective fan $\\Sigma_0$: $\\Sigma_1$ refines $\\Sigma_0$, has relative Picard number one over it, and $-D_1$ is ample over it; $\\Sigma_2$ is simplicial, refines $\\Sigma_0$ and has the rays of $\\Sigma_0$, $D_2$ is ample over $\\Sigma_0$, and $D_2$ has the coefficients of $D_1$ at the common rays. Flips and divisorial contractions are toric steps."
+sources:
+  - { paper: FS04, loc: "the termination of toric flips" }
+  - { paper: Mat02, loc: "14-2-7" }
+  - { paper: CLS11, loc: "Section 15.4" }
+uses: [MMH8EFW2JT] # Fan
+lean: { statement: MinimalModel.Toric.not_exists_infinite_toricStep, proof: MinimalModel.Toric.not_exists_infinite_toricStep }
+tier: T5
+route: [R3]
+notes: "A top theorem of spec 14.2 (milestone S4), and the node toric-termination of spec 04.4, step 6. The theorem is MinimalModel.Toric.not_exists_infinite_toricStep in MinimalModel/Toric/Termination.lean. It has no pinned statement, so row Q4 does not cover it: the statement is the type of the theorem. The step is the predicate `MinimalModel.Toric.IsToricStep` of MinimalModel/Toric/Program.lean, so the theorem covers each sequence of steps, not only the flips of the node toric-flip and the divisorial contractions. The proof: the rays of each fan of the sequence are rays of $\\Sigma$, the support function of the divisor strictly increases at each step, and there are finitely many sets of cones with these rays. It needs neither the simpliciality of $\\Sigma$ nor the rationality of $D$. The first part of S39 is `MinimalModel.Toric.toricMMP_not_exists_infinite`, which follows from it because a projective fan is complete. Question Q-12 of spec 16 asks for the scope of toric termination. The Lean theorem covers each sequence of toric steps of an $\\mathbb{R}$-divisor on a complete fan, which is wider than the scope (b) that Q-12 plans for the statement. The comparison with the sources that Q-12 asks for is not done. The theorem numbers of the sources are those of the docstrings of mmp-lean, and no person has checked them against the sources."

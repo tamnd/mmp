@@ -146,6 +146,14 @@ status:
       kind: theorem
       status: proved
       note: S39, route R3. The toric minimal model program on fans, the pinned statement ToricMMP. The toric formula for the mld at a torus-fixed point is not stated yet. The job comparator checks it against the pinned statement.
+    - name: MinimalModel.Toric.Fan.IsExtremalRay.flipExists
+      kind: theorem
+      status: proved
+      note: Route R3, milestone S4. The existence of toric flips, in MinimalModel/Toric/FlipExists.lean. It has no pinned statement, so the job comparator does not check it.
+    - name: MinimalModel.Toric.not_exists_infinite_toricStep
+      kind: theorem
+      status: proved
+      note: Route R3, milestone S4. The termination of the toric program, for each sequence of toric steps, in MinimalModel/Toric/Termination.lean. It has no pinned statement, so the job comparator does not check it.
     - name: MinimalModel.shokurovLemma
       kind: theorem
       status: proved

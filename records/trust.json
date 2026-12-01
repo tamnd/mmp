@@ -17,7 +17,7 @@
       "id": "Q2",
       "question": "Which axioms do the top theorems use?",
       "state": "yes",
-      "note": "The nodes name 68 declarations, and records/lean.json has 66 of them. Each of them uses only propext, Classical.choice and Quot.sound. The record has a complete proof for 4 nodes."
+      "note": "The nodes name 72 declarations, and records/lean.json has 70 of them. Each of them uses only propext, Classical.choice and Quot.sound. The record has a complete proof for 6 nodes."
     },
     {
       "id": "Q3",
@@ -35,7 +35,7 @@
       "id": "Q5",
       "question": "Do the statements mean what the docstrings say?",
       "state": "open",
-      "note": "0 of the 63 Lean statements of the map pass the fidelity checks of their class (spec 06.3). 21 have an entry in records/fidelity.json."
+      "note": "0 of the 65 Lean statements of the map pass the fidelity checks of their class (spec 06.3). 21 have an entry in records/fidelity.json."
     },
     {
       "id": "Q6",
@@ -122,7 +122,8 @@
     {
       "theorem": "MinimalModel.Toric.Fan.IsExtremalRay.flipExists",
       "milestone": "S4",
-      "status": "not in the map",
+      "node": "MMF21K27F6",
+      "status": "proved",
       "checks": [
         {
           "id": "Q2",
@@ -141,7 +142,8 @@
     {
       "theorem": "MinimalModel.Toric.not_exists_infinite_toricStep",
       "milestone": "S4",
-      "status": "not in the map",
+      "node": "MMQE0PF3MJ",
+      "status": "proved",
       "checks": [
         {
           "id": "Q2",
@@ -923,6 +925,28 @@
       ]
     },
     {
+      "name": "MinimalModel.Toric.Fan.IsExtremalRay.flipExists",
+      "node": "MMF21K27F6",
+      "role": "proof",
+      "found": true,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "MinimalModel.Toric.Fan.IsExtremalRay.flipExists",
+      "node": "MMF21K27F6",
+      "role": "statement",
+      "found": true,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
       "name": "MinimalModel.Toric.Fan.exists_unique_wall_relation",
       "node": "MMFAWNT87R",
       "role": "proof",
@@ -947,6 +971,28 @@
     {
       "name": "MinimalModel.Toric.ToricConeTheorem",
       "node": "MM6EHAYFKV",
+      "role": "statement",
+      "found": true,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "MinimalModel.Toric.not_exists_infinite_toricStep",
+      "node": "MMQE0PF3MJ",
+      "role": "proof",
+      "found": true,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "MinimalModel.Toric.not_exists_infinite_toricStep",
+      "node": "MMQE0PF3MJ",
       "role": "statement",
       "found": true,
       "axioms": [
