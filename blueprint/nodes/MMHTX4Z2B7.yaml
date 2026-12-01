@@ -7,4 +7,4 @@ sources:
   - { paper: KM98, loc: "Chapter 1" }
 lean: { statement: MinimalModel.LengthOfExtremalRays }
 tier: S
-notes: "Statement S09 of spec 06.2.2. The statement is in mmp-lean, file MinimalModel/Statements/Foundations.lean, with the vocabulary of MinimalModel/Statements/Curves.lean. The class in the spec is theorem. The vocabulary is ready. The statement is planned for milestone S2. The Lean statement cites KM98 Theorem 3.7(1)."
+notes: "Statement S09 of spec 06.2.2. The statement is in mmp-lean, file MinimalModel/Statements/Foundations.lean, with the vocabulary of MinimalModel/Statements/Curves.lean. The class in the spec is theorem. The vocabulary is ready. The statement is planned for milestone S2. The Lean statement cites KM98 Theorem 3.7(1). The check F2 has an instance on the projective plane: the pair (P^2, 0) is klt, the ray of the class of a line L is a K-negative extremal ray, each K-negative extremal ray is this ray, L is rational, and the length is -K . L = 3 <= 4 = 2 dim P^2 (tamnd/mmp-lean#97)."
