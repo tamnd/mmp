@@ -5,13 +5,13 @@
       "id": "Q0",
       "question": "Is the source the one that the site describes?",
       "state": "yes",
-      "note": "records/lean.json and the checkout of mmp-lean are both at commit e84c969."
+      "note": "records/lean.json and the checkout of mmp-lean are both at commit 2723389."
     },
     {
       "id": "Q1",
       "question": "Does it build?",
       "state": "yes",
-      "note": "records/lean.json is the record of the build of commit e84c969 with Lean 4.35.0 and Mathlib v4.35.0 on 2026-12-01. mmp trust reads the record and does not build."
+      "note": "records/lean.json is the record of the build of commit 2723389 with Lean 4.35.0 and Mathlib v4.35.0 on 2026-12-01. mmp trust reads the record and does not build."
     },
     {
       "id": "Q2",
@@ -23,13 +23,13 @@
       "id": "Q3",
       "question": "Do two more kernels accept it?",
       "state": "yes",
-      "note": "On 2026-12-01 leanchecker --fresh, lean4lean, nanoda accepted commit e84c969."
+      "note": "On 2026-12-01 leanchecker --fresh, lean4lean, nanoda accepted commit 2723389."
     },
     {
       "id": "Q4",
       "question": "Do the proved theorems have the pinned statements?",
       "state": "yes",
-      "note": "On 2026-12-01 lake comparator matched each proof of commit e84c969 to its pinned statement. The statement files match manifests/statements.sha256."
+      "note": "On 2026-12-01 lake comparator matched each proof of commit 2723389 to its pinned statement. The statement files match manifests/statements.sha256."
     },
     {
       "id": "Q5",
@@ -70,11 +70,11 @@
   ],
   "lean": {
     "repository": "https://github.com/tamnd/mmp-lean",
-    "commit": "e84c969a4717df607a83fef53d3c4e4344ed5160",
+    "commit": "272338998bf4166139e444dcf32d15ab981268ba",
     "toolchain": "4.35.0",
     "mathlib": "v4.35.0",
     "built": "2026-12-01",
-    "checkout": "e84c969a4717df607a83fef53d3c4e4344ed5160"
+    "checkout": "272338998bf4166139e444dcf32d15ab981268ba"
   },
   "replay": "records/replay.json",
   "theorems": [
@@ -120,7 +120,8 @@
       ]
     },
     {
-      "theorem": "MinimalModel.Toric.Fan.IsExtremalRay.flipExists",
+      "theorem": "MinimalModel.Toric.toricFlipExists",
+      "statement": "MinimalModel.Toric.ToricFlipExists",
       "milestone": "S4",
       "node": "MMF21K27F6",
       "status": "proved",
@@ -135,12 +136,13 @@
           "id": "Q5",
           "question": "Does the statement mean what the docstring says?",
           "state": "not run",
-          "note": "Spec 06.2 does not fix the statement yet."
+          "note": "records/fidelity.json has no entry for the statement."
         }
       ]
     },
     {
-      "theorem": "MinimalModel.Toric.not_exists_infinite_toricStep",
+      "theorem": "MinimalModel.Toric.toricTermination",
+      "statement": "MinimalModel.Toric.ToricTermination",
       "milestone": "S4",
       "node": "MMQE0PF3MJ",
       "status": "proved",
@@ -155,7 +157,7 @@
           "id": "Q5",
           "question": "Does the statement mean what the docstring says?",
           "state": "not run",
-          "note": "Spec 06.2 does not fix the statement yet."
+          "note": "records/fidelity.json has no entry for the statement."
         }
       ]
     },
@@ -925,28 +927,6 @@
       ]
     },
     {
-      "name": "MinimalModel.Toric.Fan.IsExtremalRay.flipExists",
-      "node": "MMF21K27F6",
-      "role": "proof",
-      "found": true,
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
-    },
-    {
-      "name": "MinimalModel.Toric.Fan.IsExtremalRay.flipExists",
-      "node": "MMF21K27F6",
-      "role": "statement",
-      "found": true,
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
-    },
-    {
       "name": "MinimalModel.Toric.Fan.exists_unique_wall_relation",
       "node": "MMFAWNT87R",
       "role": "proof",
@@ -980,9 +960,9 @@
       ]
     },
     {
-      "name": "MinimalModel.Toric.not_exists_infinite_toricStep",
-      "node": "MMQE0PF3MJ",
-      "role": "proof",
+      "name": "MinimalModel.Toric.ToricFlipExists",
+      "node": "MMF21K27F6",
+      "role": "statement",
       "found": true,
       "axioms": [
         "Classical.choice",
@@ -991,7 +971,7 @@
       ]
     },
     {
-      "name": "MinimalModel.Toric.not_exists_infinite_toricStep",
+      "name": "MinimalModel.Toric.ToricTermination",
       "node": "MMQE0PF3MJ",
       "role": "statement",
       "found": true,
@@ -1004,6 +984,28 @@
     {
       "name": "MinimalModel.Toric.toricConeTheorem",
       "node": "MM6EHAYFKV",
+      "role": "proof",
+      "found": true,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "MinimalModel.Toric.toricFlipExists",
+      "node": "MMF21K27F6",
+      "role": "proof",
+      "found": true,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "MinimalModel.Toric.toricTermination",
+      "node": "MMQE0PF3MJ",
       "role": "proof",
       "found": true,
       "axioms": [
