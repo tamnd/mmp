@@ -40,7 +40,7 @@ The trust report covers these theorems. More are added as the map grows. Each ha
 | Theorem | Meaning | Status expected | Credit line | Milestone |
 |---|---|---|---|---|
 | `MinimalModel.Toric.toricConeTheorem` | the toric cone theorem, in combinatorial form (the pinned statement `ToricConeTheorem`, from `Fan.coneTheorem`) | `proved` | the project | S2 |
-| `MinimalModel.Toric.Fan.IsExtremalRay.flipExists`, `MinimalModel.Toric.not_exists_infinite_toricStep` | toric flips exist and terminate (the termination is of each sequence of toric steps, flips and divisorial contractions) | `proved` | the project | S4 |
+| `MinimalModel.Toric.toricFlipExists`, `MinimalModel.Toric.toricTermination` | toric flips exist and terminate (the termination is of each sequence of toric steps, flips and divisorial contractions) | `proved` | the project | S4 |
 | `MinimalModel.toricMMP` (S39) | the toric MMP ends in a minimal model or a Mori fibre space (the pinned statement `ToricMMP`) | `proved` | the project | S4 |
 | `MinimalModel.Surface.castelnuovo`, `MinimalModel.Surface.minimalModel` | the surface program, on Mathlib alone | `proved` or `proved-mod` | the project | S5 |
 | `MinimalModel.shokurovLemma` (O-R4-1) | the abstract termination lemma over an ACC and LSC invariant | `proved` | the project | S3 |
