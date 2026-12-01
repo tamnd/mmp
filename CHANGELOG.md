@@ -7,6 +7,7 @@ Each release has a section. The newest release is first.
 ### Changed
 
 - The fidelity record has F2 for S22 (`TerminationLc4Rational`), with the instance on the projective space P⁴ (tamnd/mmp-lean#95): `(P⁴, 0)` is a projective lc pair of dimension 4 with rational boundary, and no step of a program starts at it, so it has no infinite program. The notes of the node of S22 give the instance. `pass` stays false, because F4 to F7 are not done, and the status stays claimed.
+- The audit build builds `StacksFrontier.AlgebraicGeometry.ProjectiveBundle.Completion.VectorBundle` of AxiomMath/MMP alone, before the full build (`audit/axiom-mmp/heavy.txt`). The OOM killer stopped it in segment 39, when it used 6.4 GB next to other modules. The chain stopped at its limit of 40 runs, at job 29649 of 29721.
 
 ## v0.0.20 - 2026-11-30
 
