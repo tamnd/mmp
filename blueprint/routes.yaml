@@ -26,7 +26,7 @@
   idea: Prove the reductions of Shokurov and of Han-Liu in Lean, then work on their inputs where they are within reach.
   known: Termination in dimension 3, ACC for minimal log discrepancies of smooth and of fixed 3-folds, and the reduction of Shokurov on paper.
   obstruction: ACC for minimal log discrepancies is open for 3-folds.
-  first: "The first nodes of spec 04.5: shokurov-abstract; red-shokurov, which is [S28](node:MMFPRYMSNJ); red-han-liu, which is [S29](node:MM0NXABJ9S); acc-mld-statement, which is [S49](node:MMWK2DDDPC); and lsc-mld-statement, which is [S50](node:MMFKZ7VB29)."
+  first: "The first nodes of spec 04.5: shokurov-abstract, which is [O-R4-1](node:MM43H6ZSWY); red-shokurov, which is [S28](node:MMFPRYMSNJ); red-han-liu, which is [S29](node:MM0NXABJ9S); acc-mld-statement, which is [S49](node:MMWK2DDDPC); and lsc-mld-statement, which is [S50](node:MMFKZ7VB29)."
 - id: R5
   title: Abundance and non-vanishing
   weight: 0.10

@@ -9,7 +9,7 @@ sources:
   - { paper: Mat02, loc: "Chapter 14" }
   - { paper: CLS11, loc: "Chapter 15" }
 uses: [MM6EHAYFKV]
-lean: { statement: MinimalModel.ToricMMP }
+lean: { statement: MinimalModel.ToricMMP, proof: MinimalModel.toricMMP }
 tier: S
 route: [R3]
-notes: "Statement S39 of spec 06.2.2. The statement is in mmp-lean, file MinimalModel/Statements/ToricMMP.lean, with the vocabulary of MinimalModel/Toric/Program.lean. The class in the spec is theorem. The vocabulary is ready (fans, R3). The statement is planned for milestone S2. The Lean statement gives the steps on fans: each sequence of toric D-steps is finite, and it ends with a nef divisor or a toric Mori fibre space. Relative ampleness is the strict convexity of the support function. The mld formula at the torus-fixed points is not stated yet."
+notes: "Statement S39 of spec 06.2.2. The statement is in mmp-lean, file MinimalModel/Statements/ToricMMP.lean, with the vocabulary of MinimalModel/Toric/Program.lean. The class in the spec is theorem. The vocabulary is ready (fans, R3). The proof is MinimalModel.toricMMP in MinimalModel/Toric/MMP.lean, and lake comparator checks it against the pinned statement (row Q4). The first part, that no infinite sequence of toric steps exists, is MinimalModel.Toric.toricMMP_not_exists_infinite in MinimalModel/Toric/Termination.lean. The existence of toric flips is MinimalModel.Toric.Fan.IsExtremalRay.flipExists in MinimalModel/Toric/FlipExists.lean. The Lean statement gives the steps on fans: each sequence of toric D-steps is finite, and it ends with a nef divisor or a toric Mori fibre space. Relative ampleness is the strict convexity of the support function. The mld formula at the torus-fixed points is not stated yet."
