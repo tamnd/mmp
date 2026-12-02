@@ -204,6 +204,26 @@ The questions above stay open: on S07, whether KM98 Theorem 3.5 bounds the denom
 | S44 `LiuXuReduction` | [S44-LiuXuReduction.md](S44-LiuXuReduction.md) | 2026-12-02 at 907aee7 | faithful with caveats: the source was not known to the round trip; hypotheses in lower dimension | no |
 | S48 `ACCLct` | [S48-ACCLct.md](S48-ACCLct.md) | 2026-12-02 at 907aee7 | faithful with caveats: equivalent to HMX Theorem 1.1 up to conventions | no |
 
+## The statements S51, S52, S56 and S57 of milestone S1
+
+The round trips of S51, S52, S56 and S57 were made on 2026-12-02 at mmp-lean commit d876fa7 (`d876fa75e81f32eb48bb8fe8fe8c068bde424bc9`), one fresh model instance for each statement. The instance for S51 read only a copy of `Boundedness.lean` and `Basic.lean` of `MinimalModel/Statements`, the instance for S52 read only a copy of `Boundedness.lean`, `Enc.lean` and `Basic.lean`, and the instances for S56 and S57 read only a copy of `Effective.lean` and `Basic.lean`, with every docstring and every comment removed. The instance for S52 also read the paper of Han and Liu on arXiv to check the numbers of the definition and the conjecture. The conventions of `Basic.lean` above apply to all four. For these four, step 1 of "How to sign" reads the statement at commit d876fa7.
+
+All four read back as matching, with minor differences. None found a defect that needs a change of the statement. The points for a person:
+
+1. S51 (`MldBound`): the round trip named Shokurov (Katata, 1988) and Ambro (Math. Res. Lett. 6 (1999)). The statement is for closed points only and states only the direction "equality gives smooth and `x ∉ Supp Δ`"; a person must check that this is the conjecture that spec 03 means.
+2. S52 (`HanLiuEncACC`): the round trip named Han and Liu, Conjecture 1.9(2') and Theorem 1.2, as the docstring does. It could not settle whether the mld of the conjecture runs over the exceptional divisors only, as `globalMld` does, or over all the divisors over `X`; a person must check this in the paper.
+3. S56 (`FujitaFreeness`): the round trip named Fujita (Adv. Stud. Pure Math. 10 (1987)) and found the statement equal to the conjecture, over an algebraically closed field of characteristic zero in place of `ℂ`.
+4. S57 (`NotEffectiveNonVanishing4`): the round trip named Kawamata's effective non-vanishing conjecture (Asian J. Math. 4 (2000), Conjecture 2.1) and read the statement as its negation in dimension 4. It did not know the source of the docstring, Ajit (arXiv:2610.09270 v2), and a person must check its counterexample.
+
+The questions above stay open: on S07, whether KM98 Theorem 3.5 bounds the denominator of `r` or of `r / a`; on S21, whether the source needs `ℚ`-factoriality; on S24, whether Corollary 3.2 of Han, Liu and Zhuang covers the case (c) of dimension 4 with `Δ` big and no hypothesis that `K + Δ` is pseudo-effective.
+
+| Statement | File | Round trip | Finding of the round trip | F5 |
+| --- | --- | --- | --- | --- |
+| S51 `MldBound` | [S51-MldBound.md](S51-MldBound.md) | 2026-12-02 at d876fa7 | matches with minor differences: closed points; one direction at equality | no |
+| S52 `HanLiuEncACC` | [S52-HanLiuEncACC.md](S52-HanLiuEncACC.md) | 2026-12-02 at d876fa7 | matches with minor differences: the global mld over the exceptional divisors only | no |
+| S56 `FujitaFreeness` | [S56-FujitaFreeness.md](S56-FujitaFreeness.md) | 2026-12-02 at d876fa7 | matches: Fujita's freeness conjecture | no |
+| S57 `NotEffectiveNonVanishing4` | [S57-NotEffectiveNonVanishing4.md](S57-NotEffectiveNonVanishing4.md) | 2026-12-02 at d876fa7 | matches with minor differences: the source was not known to the round trip | no |
+
 ## How to sign
 
 1. Read the file of the statement: the round trip, the docstring and the Lean statement at commit c20dd75. Read KM98 or the source paper where the checklist names it.
