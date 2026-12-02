@@ -40,7 +40,7 @@
     "class": "claimed",
     "checks": {
       "F1": true,
-      "F2": false,
+      "F2": true,
       "F3": false,
       "F4": true,
       "F5": false,
