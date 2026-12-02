@@ -298,6 +298,17 @@ The questions above stay open: on S07, whether KM98 Theorem 3.5 bounds the denom
 | S54 `IndexConj` | [S54-IndexConj.md](S54-IndexConj.md) | 2026-12-02 at f110bc9 | matches with minor differences: the klt form with finite rational coefficients; `∼_ℝ` in place of `≡` | no |
 | S55 `ConeConj` | [S55-ConeConj.md](S55-ConeConj.md) | 2026-12-02 at f110bc9 | matches with minor differences: `ℚ`-factoriality added; finiteness clauses left out; the absolute case | no |
 
+## The check F2 of S18, S21 and S44, and the open check F2 of S19 and S52
+
+This batch adds no round trip: the round trips of S18, S19, S21, S44 and S52 are the ones above, and F5 stays no. It completes the check F2 of S18, S21 and S44 with the lemmas of `MinimalModel/Fidelity/LowDimInstances.lean` of mmp-lean: the toric pair `(ℙ³, H₀ + … + H₃)` for S18, which is a minimal model with no step; the toric pair `(ℙ⁴, H₀ + … + H₄)` for S21, which has `K + Δ ∼_ℝ 0` and no flip; and dimension `0` for S44, on the point. The instance of S44 tests the statement only in dimension `0`. The file `MinimalModel/Surface/Sections.lean` of tamnd/mmp-lean#198 proves that `h⁰` does not change under linear equivalence; once it is in `main`, an instance of S44 on a curve, such as `(ℙ¹, [0] + [∞])`, may be short.
+
+Check F2 stays no for two statements:
+
+1. S52 (`HanLiuEncACC`): an instance needs an exceptionally non-canonical pair of dimension 4, such as the germ `1/5 (1, 1, 1, 1)`, with its log discrepancies. This is more than 1500 lines of Lean.
+2. S19 (`SpecialTermination`): a positive instance is impossible by the shape of the statement. Its hypothesis is an infinite sequence of steps from a `ℚ`-factorial dlt pair, and the termination of flips says that no such sequence exists; an instance of all the hypotheses would refute termination in that dimension. S19 is a step of a proof by contradiction. A person must decide whether check F2 should read "not applicable" for statements of this kind, in place of no.
+
+The questions above stay open: on S07, whether KM98 Theorem 3.5 bounds the denominator of `r` or of `r / a`; on S21, whether the source needs `ℚ`-factoriality; on S24, whether Corollary 3.2 of Han, Liu and Zhuang covers the case (c) of dimension 4 with `Δ` big and no hypothesis that `K + Δ` is pseudo-effective; on S34, which fix of the very general condition to make; on S31, whether the models are those of BCHM Definition 3.6.6, as the docstring cites, or 3.6.7, as the round trip cites; on S37, whether the corollary is BCHM Corollary 1.3.1, as the docstring cites, or 1.3.2, as the round trip cites; on S53 and S55, the numbers of their references. S19 adds the question of point 2: whether check F2 is not applicable to it.
+
 ## How to sign
 
 1. Read the file of the statement: the round trip, the docstring and the Lean statement at commit c20dd75. Read KM98 or the source paper where the checklist names it.

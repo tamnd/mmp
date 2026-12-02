@@ -388,7 +388,7 @@
     "class": "theorem",
     "checks": {
       "F1": true,
-      "F2": false,
+      "F2": true,
       "F3": true,
       "F4": true,
       "F5": false
@@ -594,7 +594,7 @@
     "class": "theorem",
     "checks": {
       "F1": true,
-      "F2": false,
+      "F2": true,
       "F3": true,
       "F4": true,
       "F5": false
@@ -638,7 +638,7 @@
     "class": "theorem",
     "checks": {
       "F1": true,
-      "F2": false,
+      "F2": true,
       "F3": true,
       "F4": true,
       "F5": false
