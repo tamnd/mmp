@@ -71,9 +71,11 @@ build)
   set +e
   # Some modules need more memory than the runner has when lake builds them next to others: segments 6 and 9 lost the same ones to the OOM killer, and so their dependents never built.
   # Each module of audit/axiom-mmp/heavy.txt is built first, alone in the scope, so that it has all the memory. A module already built costs only the check of its trace.
+  # The modules that the OOM killer stopped in an earlier segment are in .lake/build/audit-killed.txt, which the cache saves with the build, and they are built alone too.
   : > "../$OUT/build.log"
+  touch .lake/build/audit-killed.txt 2>/dev/null || { mkdir -p .lake/build && touch .lake/build/audit-killed.txt; }
   if [ -f ../audit/axiom-mmp/heavy.txt ]; then
-    grep -v '^#' ../audit/axiom-mmp/heavy.txt | while read -r m; do
+    { grep -v '^#' ../audit/axiom-mmp/heavy.txt; cat .lake/build/audit-killed.txt; } | awk 'NF && !seen[$0]++' | while read -r m; do
       [ -n "$m" ] || continue
       left=$(( minutes * 60 - ($(date +%s) - start) - 600 ))
       [ "$left" -gt 0 ] || break
@@ -90,11 +92,14 @@ build)
   wait "$sampler" 2>/dev/null
   set -e
   end=$(date +%s)
+  # A module whose lean process exited with code 137 was killed, most likely by the OOM killer: the next segments build it alone.
+  awk '/^✖ \[[0-9]+\/[0-9]+\] Building / { m = $4; n = NR } /code 137/ && NR - n <= 3 && m != "" { print m; m = "" }' "../$OUT/build.log" > "../$OUT/killed.txt"
+  cat "../$OUT/killed.txt" >> .lake/build/audit-killed.txt
   cd ..
   peak_one='' peak_sum=''
   if [ -f "$OUT/mem.txt" ]; then read -r peak_one peak_sum < "$OUT/mem.txt" || true; fi
   sudo -n dmesg 2>/dev/null | grep -iE "out of memory|oom-kill|killed process" | tail -n 20 > "$OUT/oom.txt" || true
-  built=$(grep -c "^✔ \[" "$OUT/build.log" || true)
+  built=$(grep -cE "^(✔|⚠) \[[0-9]+/[0-9]+\] Built " "$OUT/build.log" || true)
   rss=$(grep "Maximum resident set size" "$OUT/time.txt" 2>/dev/null | awk '{print $NF}' || true)
   {
     echo "segment=${SEGMENT:-1}"
@@ -105,6 +110,7 @@ build)
     echo "peak_lean_sum_kb=${peak_sum:-unknown}"
     echo "lines_built=$built"
     echo "oom_kills=$(grep -ciE "killed process" "$OUT/oom.txt" || true)"
+    echo "killed=$(tr '\n' ' ' < "$OUT/killed.txt")"
   } > "$OUT/segment.txt"
   cat "$OUT/segment.txt"
   tail -n 30 "$OUT/build.log"
