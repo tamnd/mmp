@@ -4,7 +4,7 @@ kind: "claim"
 title: "Termination for big boundary in dimension at most 5"
 statement: "Let $(X,\\Delta)$ be a klt pair of dimension $n\\le5$ with $\\Delta$ big or $K_X+\\Delta$ big. Then each $(K_X+\\Delta)$-MMP terminates (Han-Liu-Zhuang)."
 sources:
-  - { paper: HLZ25, loc: "the main theorem" }
+  - { paper: HLZ25, loc: "Theorem 1.1" }
 lean: { statement: MinimalModel.TerminationBigLe5 }
 tier: S
 route: [R1]
