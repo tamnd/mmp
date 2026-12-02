@@ -140,7 +140,7 @@ All three read back as faithful with caveats. The points for a person:
 
 1. S16 (`ThreefoldTermination`): the models are projective over `k`, and the statement is the lc form with an `ℝ`-boundary and without `ℚ`-factoriality, stronger than Kawamata (1992) or KM98 Theorem 6.17; a person must name the source of this form.
 2. S18 (`ThreefoldLcMMP`): the statement combines several theorems (Fujino's lc program without `ℚ`-factoriality, 3-fold lc flips, termination), and asks for the termination of each program, not only a program with scaling.
-3. S19 (`SpecialTermination`): the round trip found a possible gap. The hypothesis `T(m)` is about extremal flips of projective lc varieties over `k`, while the known proof applies termination to the maps that the steps induce on the strata of `⌊Δ⌋`, which are over a base and need not be extremal. So the statement may be formally stronger than the published theorem. A person must check this, with the form `T(m)` for each `m < n` that the docstring leaves to the `reader` role, before F5.
+3. S19 (`SpecialTermination`): the round trip found a possible gap. The hypothesis `T(m)` is about extremal flips of projective lc varieties over `k`, while the known proof applies termination to the maps that the steps induce on the strata of `⌊Δ⌋`, which are over a base and need not be extremal. So the statement may be formally stronger than the published theorem. A person must check this, with the form `T(m)` for each `m < n` that the docstring leaves to the `reader` role, before F5. Outcome: this was checked against Lazić, Moraga and Tsakanikas (arXiv:2007.06458), Theorems 1.1 and 5.1 and Lemma 2.14, and the gap is not real. The proof applies the termination hypothesis to a program of a dlt blowup of a stratum, with extremal steps, projective over the same base, and Lemma 2.14 turns the dlt or klt hypothesis in each dimension below `n` into the lc one. S19 is the case `Z = Spec k` of the relative statement. The statement and the docstring stay as they are. Fujino's book chapter (Theorem 4.2.1) is still for a person to read.
 
 The question on S07 above stays open: a person must check whether KM98 Theorem 3.5 bounds the denominator of `r` or of `r / a`, and whether the form of the statement follows from the proof.
 
@@ -149,6 +149,24 @@ The question on S07 above stays open: a person must check whether KM98 Theorem 3
 | S16 `ThreefoldTermination` | [S16-ThreefoldTermination.md](S16-ThreefoldTermination.md) | 2026-12-02 at 9dff84e | faithful with caveats: projective models; lc without `ℚ`-factoriality | no |
 | S18 `ThreefoldLcMMP` | [S18-ThreefoldLcMMP.md](S18-ThreefoldLcMMP.md) | 2026-12-02 at 9dff84e | faithful with caveats: several theorems; each program terminates | no |
 | S19 `SpecialTermination` | [S19-SpecialTermination.md](S19-SpecialTermination.md) | 2026-12-02 at 9dff84e | faithful with caveats: the hypothesis `T(m)` on extremal absolute flips may not be the one the proof uses | no |
+
+## The statements S21, S23 and S24 of milestone S1
+
+The round trips of S21, S23 and S24 were made on 2026-12-02 at mmp-lean commit 74dfc68 (`74dfc68191c70d10fe6126aa9ebf46dff64681e1`), one fresh model instance for each statement. Each instance read only a copy of `Termination.lean` and `Basic.lean` of `MinimalModel/Statements`, with every docstring and every comment removed. The conventions of `Basic.lean` above apply to all three. For these three, step 1 of "How to sign" reads the statement at commit 74dfc68.
+
+All three read back as faithful with caveats. None found a defect that needs a change of the statement. The points for a person:
+
+1. S21 (`TerminationPseffLc4`): the round trip named Moraga (arXiv:1802.10202) and read the statement as the absolute case with extremal flips. A person must check the exact hypotheses of the source, in particular whether it needs `ℚ`-factoriality.
+2. S23 (`TerminationScalingBig`): the round trip named BCHM Corollary 1.4.2, as the docstring does. The statement is the termination half only: it does not say that the flips exist.
+3. S24 (`TerminationBigLe5`): the round trip did not find one source. The case of dimension 4 with `Δ` big has no hypothesis that `K + Δ` is pseudo-effective, and a person must check that Corollary 3.2 of Han, Liu and Zhuang covers it. The statement is not restricted to `ℚ`-factorial varieties.
+
+The question on S07 above stays open: a person must check whether KM98 Theorem 3.5 bounds the denominator of `r` or of `r / a`, and whether the form of the statement follows from the proof.
+
+| Statement | File | Round trip | Finding of the round trip | F5 |
+| --- | --- | --- | --- | --- |
+| S21 `TerminationPseffLc4` | [S21-TerminationPseffLc4.md](S21-TerminationPseffLc4.md) | 2026-12-02 at 74dfc68 | faithful with caveats: absolute case; extremal flips | no |
+| S23 `TerminationScalingBig` | [S23-TerminationScalingBig.md](S23-TerminationScalingBig.md) | 2026-12-02 at 74dfc68 | faithful with caveats: absolute case; termination only, not the existence of flips | no |
+| S24 `TerminationBigLe5` | [S24-TerminationBigLe5.md](S24-TerminationBigLe5.md) | 2026-12-02 at 74dfc68 | faithful with caveats: the source of the case of dimension 4 with `Δ` big; no `ℚ`-factoriality | no |
 
 ## How to sign
 

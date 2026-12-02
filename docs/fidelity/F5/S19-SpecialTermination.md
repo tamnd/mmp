@@ -33,12 +33,21 @@ def SpecialTermination [IsAlgClosed k] [CharZero k] (n : ℕ) : Prop :=
         ∃ s : MMPStepData (model i) (model (i + 1)), s.IsIsoNear (model i).P.reducedSupp
 ```
 
+## Check of caveat (iii) against the source
+
+Caveat (iii) was checked on 2026-12-02 against Lazić, Moraga and Tsakanikas, Special termination for log canonical pairs (arXiv:2007.06458 v2): Theorems 1.1 and 5.1 and Lemma 2.14. The gap is not real, and the statement and its docstring stay as they are.
+
+- The proof of Theorem 5.1 (pp. 16 to 18) does not apply the termination hypothesis to the maps that the steps induce on the strata of `⌊Δ⌋`. It uses those maps only for the set-up. It applies the hypothesis to a genuine program of a dlt blowup of a stratum (Lemma 3.2), which is projective over the same base as the program and whose steps contract extremal rays, so each contracted curve has a class proportional to the others. This is the extremal flip of `Termination`, and an infinite sequence of such flips is what `HasInfiniteFlips` rules out.
+- The source assumes the termination for `ℚ`-factorial dlt pairs (Theorem 5.1, after Fujino) or klt pairs (Theorem 1.1) in each dimension at most `n - 1`. By Lemma 2.14 this gives the termination for lc pairs in the same dimensions, so the hypothesis "`T(m)` for each `m < n`" with lc pairs is the hypothesis of the source. This also settles the form `T(m)` for each `m < n` that the docstring leaves to the `reader` role.
+- The source is relative over a quasi-projective base `Z`. S19 is its case `Z = Spec k`: absolute hypothesis and absolute conclusion.
+- Fujino, Special termination and reduction to pl flips, Chapter 4 of Flips for 3-folds and 4-folds (Oxford, 2007), Theorem 4.2.1, which Lazić, Moraga and Tsakanikas follow, is not on arXiv and was not read. It is still for a person to read.
+
 ## Checklist for the person who compares
 
 Compare the round trip with the docstring above and with the sources. Each item is a place where they could differ. Check each item, and write the answer next to it.
 
 - [ ] Confirm with Fujino (2007), Theorem 4.2.1, or Shokurov (2003) the form of special termination, and name the theorem.
-- [ ] Caveat (iii), the main point: `Termination m` is about extremal flips of projective lc varieties over `k`. Check whether the proof of special termination needs the termination of flips over a base, or of maps that are not extremal on the strata of `⌊Δ⌋`, and so whether the hypothesis of the statement is the one that the proof uses. If not, record the gap or ask for a change of the hypothesis to the relative form.
+- [ ] Caveat (iii), the main point: `Termination m` is about extremal flips of projective lc varieties over `k`. Check whether the proof of special termination needs the termination of flips over a base, or of maps that are not extremal on the strata of `⌊Δ⌋`, and so whether the hypothesis of the statement is the one that the proof uses. If not, record the gap or ask for a change of the hypothesis to the relative form. Checked against Lazić, Moraga and Tsakanikas, see "Check of caveat (iii) against the source": the gap is not real. Confirm with Fujino (2007), Theorem 4.2.1.
 - [ ] The docstring says that the spec writes the hypothesis as `T(n - 1)` and that the statement asks for `T(m)` for each `m < n`. Confirm this form against the source.
 - [ ] Caveat (ii): the hypothesis is the termination for lc pairs, where the source assumes it for dlt pairs. Confirm that this is the class that the docstring means (Fujino for dlt pairs; Lazić, Moraga and Tsakanikas for lc pairs).
 - [ ] `MMPStepData.IsIsoNear` (`Basic.lean`) asks that `f` and `g` be isomorphisms over an open set of `Z` that contains `f(⌊Δᵢ⌋)`. Confirm that this is "the program is an isomorphism near `⌊Δ⌋`" of the source.

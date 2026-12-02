@@ -329,6 +329,19 @@
     },
     "pass": false
   },
+  "MinimalModel.TerminationBigLe5": {
+    "class": "claimed",
+    "checks": {
+      "F1": true,
+      "F2": true,
+      "F3": true,
+      "F4": true,
+      "F5": false,
+      "F6": false,
+      "F7": false
+    },
+    "pass": false
+  },
   "MinimalModel.TerminationLc4Rational": {
     "class": "claimed",
     "checks": {
@@ -339,6 +352,28 @@
       "F5": false,
       "F6": false,
       "F7": false
+    },
+    "pass": false
+  },
+  "MinimalModel.TerminationPseffLc4": {
+    "class": "theorem",
+    "checks": {
+      "F1": true,
+      "F2": false,
+      "F3": true,
+      "F4": true,
+      "F5": false
+    },
+    "pass": false
+  },
+  "MinimalModel.TerminationScalingBig": {
+    "class": "theorem",
+    "checks": {
+      "F1": true,
+      "F2": true,
+      "F3": true,
+      "F4": true,
+      "F5": false
     },
     "pass": false
   },
