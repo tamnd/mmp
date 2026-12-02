@@ -69,6 +69,17 @@
     },
     "pass": false
   },
+  "MinimalModel.BAB": {
+    "class": "theorem",
+    "checks": {
+      "F1": true,
+      "F2": true,
+      "F3": true,
+      "F4": true,
+      "F5": false
+    },
+    "pass": false
+  },
   "MinimalModel.BCHM": {
     "class": "theorem",
     "checks": {
@@ -124,6 +135,19 @@
       "F3": true,
       "F4": true,
       "F5": false
+    },
+    "pass": false
+  },
+  "MinimalModel.ConeConj": {
+    "class": "open",
+    "checks": {
+      "F1": true,
+      "F2": true,
+      "F3": false,
+      "F4": true,
+      "F5": false,
+      "F6": false,
+      "F7": false
     },
     "pass": false
   },
@@ -250,6 +274,19 @@
       "F1": true,
       "F2": true,
       "F3": false,
+      "F4": true,
+      "F5": false,
+      "F6": false,
+      "F7": false
+    },
+    "pass": false
+  },
+  "MinimalModel.IndexConj": {
+    "class": "open",
+    "checks": {
+      "F1": true,
+      "F2": true,
+      "F3": true,
       "F4": true,
       "F5": false,
       "F6": false,
