@@ -6,6 +6,7 @@ Each release has a section. The newest release is first.
 
 ### Changed
 
+- `records/replay.json` and `records/trust.json` are now at mmp-lean v0.0.21 (commit 81f24d9), the commit of `records/lean.json`. Before, they were at commit b1ea6fe. `records/replay.json` is the artifact replay-record of the trust run 46911797215 at the tag v0.0.21. leanchecker --fresh, lean4lean, nanoda and `lake comparator --paranoid` accepted the commit. `mmp trust` gives yes for Q0 to Q4.
 - The release script writes a short release note with a link to CHANGELOG.md when the section of the version is longer than 120000 characters. GitHub refuses a release body of more than 125000 characters. The script also pulls main in each repository just before it changes files there, so that a PR that merges while the script waits for a build does not make the release PR conflict and does not drop the change to `EDITION`.
 
 ## v0.0.21 - 2026-12-02
