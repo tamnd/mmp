@@ -186,6 +186,24 @@ The questions above stay open: on S07, whether KM98 Theorem 3.5 bounds the denom
 | S26 `LcFlips` | [S26-LcFlips.md](S26-LcFlips.md) | 2026-12-02 at d278229 | faithful with caveats: `X`, `Z` projective; `ℝ`-boundary | no |
 | S35 `MoriFibreSpaceOutput` | [S35-MoriFibreSpaceOutput.md](S35-MoriFibreSpaceOutput.md) | 2026-12-02 at d278229 | faithful with caveats: some program, not with scaling; the number of the corollary | no |
 
+## The statements S42, S44 and S48 of milestone S1
+
+The round trips of S42, S44 and S48 were made on 2026-12-02 at mmp-lean commit 907aee7 (`907aee7d42a3e838a4587fa1e058fc9d8f263528`), one fresh model instance for each statement. The instances for S42 and S44 read only a copy of `Abundance.lean` and `Basic.lean` of `MinimalModel/Statements`, and the instance for S48 read only a copy of `Boundedness.lean` and `Basic.lean`, with every docstring and every comment removed. The conventions of `Basic.lean` above apply to all three. For these three, step 1 of "How to sign" reads the statement at commit 907aee7.
+
+All three read back as faithful with caveats. None found a defect that needs a change of the statement. The points for a person:
+
+1. S42 (`AbundanceBig`): the round trip named KM98 Theorem 3.3 and BCHM, as the docstring does, and read the statement as the absolute case with `ℝ`-boundary of the big case of abundance. It was not sure of the number of the base point free theorem for `ℝ`-divisors in BCHM; a person must check it.
+2. S44 (`LiuXuReduction`): the round trip did not know Liu and Xu (arXiv:2505.05250), the source of the docstring. A person must check the theorem and whether it needs hypotheses in dimension below `d`, which the statement does not have.
+3. S48 (`ACCLct`): the round trip named Hacon, McKernan and Xu, Ann. of Math. 180 (2014), Theorem 1.1, and found the statement equivalent to it: the differences are the coefficient conditions at zero coefficients, `0 ∈ J` and the junk value `lct(X, Δ; 0) = 0`.
+
+The questions above stay open: on S07, whether KM98 Theorem 3.5 bounds the denominator of `r` or of `r / a`; on S21, whether the source needs `ℚ`-factoriality; on S24, whether Corollary 3.2 of Han, Liu and Zhuang covers the case (c) of dimension 4 with `Δ` big and no hypothesis that `K + Δ` is pseudo-effective.
+
+| Statement | File | Round trip | Finding of the round trip | F5 |
+| --- | --- | --- | --- | --- |
+| S42 `AbundanceBig` | [S42-AbundanceBig.md](S42-AbundanceBig.md) | 2026-12-02 at 907aee7 | faithful with caveats: absolute case; `ℝ`-boundary; the number of the theorem of BCHM | no |
+| S44 `LiuXuReduction` | [S44-LiuXuReduction.md](S44-LiuXuReduction.md) | 2026-12-02 at 907aee7 | faithful with caveats: the source was not known to the round trip; hypotheses in lower dimension | no |
+| S48 `ACCLct` | [S48-ACCLct.md](S48-ACCLct.md) | 2026-12-02 at 907aee7 | faithful with caveats: equivalent to HMX Theorem 1.1 up to conventions | no |
+
 ## How to sign
 
 1. Read the file of the statement: the round trip, the docstring and the Lean statement at commit c20dd75. Read KM98 or the source paper where the checklist names it.

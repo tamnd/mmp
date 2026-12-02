@@ -1,4 +1,15 @@
 {
+  "MinimalModel.ACCLct": {
+    "class": "theorem",
+    "checks": {
+      "F1": true,
+      "F2": true,
+      "F3": true,
+      "F4": true,
+      "F5": false
+    },
+    "pass": false
+  },
   "MinimalModel.ACCMld": {
     "class": "open",
     "checks": {
@@ -22,6 +33,17 @@
       "F5": false,
       "F6": false,
       "F7": false
+    },
+    "pass": false
+  },
+  "MinimalModel.AbundanceBig": {
+    "class": "theorem",
+    "checks": {
+      "F1": true,
+      "F2": true,
+      "F3": true,
+      "F4": true,
+      "F5": false
     },
     "pass": false
   },
@@ -215,6 +237,17 @@
       "F2": true,
       "F3": true,
       "F4": false,
+      "F5": false
+    },
+    "pass": false
+  },
+  "MinimalModel.LiuXuReduction": {
+    "class": "theorem",
+    "checks": {
+      "F1": true,
+      "F2": false,
+      "F3": true,
+      "F4": true,
       "F5": false
     },
     "pass": false
