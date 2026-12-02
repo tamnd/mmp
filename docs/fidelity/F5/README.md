@@ -168,6 +168,24 @@ The question on S07 above stays open: a person must check whether KM98 Theorem 3
 | S23 `TerminationScalingBig` | [S23-TerminationScalingBig.md](S23-TerminationScalingBig.md) | 2026-12-02 at 74dfc68 | faithful with caveats: absolute case; termination only, not the existence of flips | no |
 | S24 `TerminationBigLe5` | [S24-TerminationBigLe5.md](S24-TerminationBigLe5.md) | 2026-12-02 at 74dfc68 | faithful with caveats: the source of the case of dimension 4 with `Δ` big; no `ℚ`-factoriality | no |
 
+## The statements S25, S26 and S35 of milestone S1
+
+The round trips of S25, S26 and S35 were made on 2026-12-02 at mmp-lean commit d278229 (`d278229c7cc0e4635f46d0b6ac3a53fd33e52470`), one fresh model instance for each statement. The instances for S25 and S26 read only a copy of `Termination.lean` and `Basic.lean` of `MinimalModel/Statements`, and the instance for S35 read only a copy of `Models.lean` and `Basic.lean`, with every docstring and every comment removed. The conventions of `Basic.lean` above apply to all three. For these three, step 1 of "How to sign" reads the statement at commit d278229.
+
+All three read back as faithful with caveats. None found a defect that needs a change of the statement. The points for a person:
+
+1. S25 (`TerminationBig`): the round trip did not know Hashizume (arXiv:2609.33679), the source of the docstring, and read the statement as the termination conjecture for klt pairs with `Δ` or `K + Δ` big, open for general `n`. A person must check that Theorem 1.1 of the source covers each sequence of steps, not only a program with scaling, and varieties that are not `ℚ`-factorial.
+2. S26 (`LcFlips`): the round trip named Birkar (2012) and Hacon and Xu (2013), as the docstring does. The statement is the case with `X` and `Z` projective, with `ℝ`-boundaries.
+3. S35 (`MoriFibreSpaceOutput`): the round trip named BCHM Corollary 1.3.3, where the docstring cites Corollary 1.3.2; a person must check the number. The statement asks for some finite program, not the program with scaling, and the end model need not be `ℚ`-factorial or klt.
+
+The questions above stay open: on S07, whether KM98 Theorem 3.5 bounds the denominator of `r` or of `r / a`; on S21, whether the source needs `ℚ`-factoriality; on S24, whether Corollary 3.2 of Han, Liu and Zhuang covers the case (c) of dimension 4 with `Δ` big and no hypothesis that `K + Δ` is pseudo-effective.
+
+| Statement | File | Round trip | Finding of the round trip | F5 |
+| --- | --- | --- | --- | --- |
+| S25 `TerminationBig` | [S25-TerminationBig.md](S25-TerminationBig.md) | 2026-12-02 at d278229 | faithful with caveats: any program, not only with scaling; no `ℚ`-factoriality; the source was not known to the round trip | no |
+| S26 `LcFlips` | [S26-LcFlips.md](S26-LcFlips.md) | 2026-12-02 at d278229 | faithful with caveats: `X`, `Z` projective; `ℝ`-boundary | no |
+| S35 `MoriFibreSpaceOutput` | [S35-MoriFibreSpaceOutput.md](S35-MoriFibreSpaceOutput.md) | 2026-12-02 at d278229 | faithful with caveats: some program, not with scaling; the number of the corollary | no |
+
 ## How to sign
 
 1. Read the file of the statement: the round trip, the docstring and the Lean statement at commit c20dd75. Read KM98 or the source paper where the checklist names it.
