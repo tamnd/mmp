@@ -49,6 +49,17 @@
     },
     "pass": false
   },
+  "MinimalModel.BasepointFree": {
+    "class": "theorem",
+    "checks": {
+      "F1": true,
+      "F2": true,
+      "F3": true,
+      "F4": true,
+      "F5": false
+    },
+    "pass": false
+  },
   "MinimalModel.Castelnuovo": {
     "class": "theorem",
     "checks": {
@@ -172,6 +183,17 @@
       "F5": false,
       "F6": false,
       "F7": false
+    },
+    "pass": false
+  },
+  "MinimalModel.LcSurfaceMMP": {
+    "class": "theorem",
+    "checks": {
+      "F1": true,
+      "F2": true,
+      "F3": true,
+      "F4": true,
+      "F5": false
     },
     "pass": false
   },
@@ -306,6 +328,17 @@
       "F5": false,
       "F6": false,
       "F7": false
+    },
+    "pass": false
+  },
+  "MinimalModel.ThreefoldFlips": {
+    "class": "theorem",
+    "checks": {
+      "F1": true,
+      "F2": true,
+      "F3": true,
+      "F4": true,
+      "F5": false
     },
     "pass": false
   },
