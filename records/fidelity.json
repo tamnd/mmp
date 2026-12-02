@@ -245,7 +245,43 @@
       "F1": true,
       "F2": true,
       "F3": true,
-      "F4": false,
+      "F4": true,
+      "F5": false,
+      "F6": false
+    },
+    "pass": false
+  },
+  "MinimalModel.Toric.ToricFlipExists": {
+    "class": "theorem",
+    "checks": {
+      "F1": true,
+      "F2": false,
+      "F3": false,
+      "F4": true,
+      "F5": false,
+      "F6": false
+    },
+    "pass": false
+  },
+  "MinimalModel.Toric.ToricTermination": {
+    "class": "theorem",
+    "checks": {
+      "F1": true,
+      "F2": true,
+      "F3": true,
+      "F4": true,
+      "F5": false,
+      "F6": false
+    },
+    "pass": false
+  },
+  "MinimalModel.ToricMMP": {
+    "class": "theorem",
+    "checks": {
+      "F1": true,
+      "F2": true,
+      "F3": true,
+      "F4": true,
       "F5": false,
       "F6": false
     },
