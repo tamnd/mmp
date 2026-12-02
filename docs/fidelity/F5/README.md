@@ -280,6 +280,24 @@ The questions above stay open: on S07, whether KM98 Theorem 3.5 bounds the denom
 | S34 `FinitenessOfModels` | [S34-FinitenessOfModels.md](S34-FinitenessOfModels.md) | 2026-12-02 at 29d8c84 | does not match: `IsVeryGeneral` on `RRSpace D` is vacuous in countably infinite dimension | no |
 | S37 `FanoTypeMDS` | [S37-FanoTypeMDS.md](S37-FanoTypeMDS.md) | 2026-12-02 at 29d8c84 | matches with minor differences: dlt in place of klt; the absolute case | no |
 
+## The statements S53, S54 and S55 of milestone S1
+
+The round trips of S53, S54 and S55 were made on 2026-12-02 at mmp-lean commit f110bc9 (`f110bc925f0ada14e8652622db8935ff79bda9a0`), one fresh model instance for each statement. Each instance read only a copy of `Boundedness.lean`, `Enc.lean`, `Cones.lean` and `Basic.lean` of `MinimalModel/Statements`, with every docstring and every comment removed. The conventions of `Basic.lean` above apply to all three. For these three, step 1 of "How to sign" reads the statement at commit f110bc9.
+
+All three read back as matching with minor differences. The points for a person:
+
+1. S53 (`BAB`): the round trip read the statement as Birkar, Ann. of Math. 193 (2021), Theorem 1.1, with normal integral `Vᵢ` and `Tᵢ`, which the docstring argues is no loss. It cites Section 2 of Birkar, Ann. of Math. 190 (2019) for bounded families, from memory, where the docstring cites Birkar 2.8; a person must check the reference.
+2. S54 (`IndexConj`): the round trip read the statement as the klt form of the index conjecture with a finite set of rational coefficients, Y. Xu, arXiv:1905.00297, Conjectures 1.4 and 1.5, with `∼_ℝ 0` in place of `≡ 0`, which are the same for klt pairs.
+3. S55 (`ConeConj`): the round trip read the statement as Totaro, Duke Math. J. 154 (2010), Conjecture 2.1, where the docstring cites Conjecture 1.1 of arXiv:0901.3361; a person must check the number. The statement adds `ℚ`-factoriality and leaves out the finiteness clauses, as the docstring says.
+
+The questions above stay open: on S07, whether KM98 Theorem 3.5 bounds the denominator of `r` or of `r / a`; on S21, whether the source needs `ℚ`-factoriality; on S24, whether Corollary 3.2 of Han, Liu and Zhuang covers the case (c) of dimension 4 with `Δ` big and no hypothesis that `K + Δ` is pseudo-effective; on S34, which fix of the very general condition to make; on S31, whether the models are those of BCHM Definition 3.6.6, as the docstring cites, or 3.6.7, as the round trip cites; on S37, whether the corollary is BCHM Corollary 1.3.1, as the docstring cites, or 1.3.2, as the round trip cites. S53 and S55 add the numbers of their references, points 1 and 3 above.
+
+| Statement | File | Round trip | Finding of the round trip | F5 |
+| --- | --- | --- | --- | --- |
+| S53 `BAB` | [S53-BAB.md](S53-BAB.md) | 2026-12-02 at f110bc9 | matches with minor differences: normal integral `Vᵢ` and `Tᵢ`; EGA-style projective morphisms | no |
+| S54 `IndexConj` | [S54-IndexConj.md](S54-IndexConj.md) | 2026-12-02 at f110bc9 | matches with minor differences: the klt form with finite rational coefficients; `∼_ℝ` in place of `≡` | no |
+| S55 `ConeConj` | [S55-ConeConj.md](S55-ConeConj.md) | 2026-12-02 at f110bc9 | matches with minor differences: `ℚ`-factoriality added; finiteness clauses left out; the absolute case | no |
+
 ## How to sign
 
 1. Read the file of the statement: the round trip, the docstring and the Lean statement at commit c20dd75. Read KM98 or the source paper where the checklist names it.
