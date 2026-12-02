@@ -224,6 +224,26 @@ The questions above stay open: on S07, whether KM98 Theorem 3.5 bounds the denom
 | S56 `FujitaFreeness` | [S56-FujitaFreeness.md](S56-FujitaFreeness.md) | 2026-12-02 at d876fa7 | matches: Fujita's freeness conjecture | no |
 | S57 `NotEffectiveNonVanishing4` | [S57-NotEffectiveNonVanishing4.md](S57-NotEffectiveNonVanishing4.md) | 2026-12-02 at d876fa7 | matches with minor differences: the source was not known to the round trip | no |
 
+## The statements S14, S17, S43 and S45 of milestone S1
+
+The round trips of S14, S17, S43 and S45 were made on 2026-12-02 at mmp-lean commit fbe2dda (`fbe2ddaf5f32069c403a78fae861e28ed81ca5b9`), one fresh model instance for each statement. The instances for S14 and S17 read only a copy of `LowDim.lean` and `Basic.lean` of `MinimalModel/Statements`, and the instances for S43 and S45 read only a copy of `Abundance.lean`, `BasicRelative.lean` and `Basic.lean`, with every docstring and every comment removed. The instance for S45 also read the paper of Lazić and Peternell on arXiv to quote the conjecture. The conventions of `Basic.lean` above apply to all four. For these four, step 1 of "How to sign" reads the statement at commit fbe2dda.
+
+All four read back as matching, with minor differences. None found a defect that needs a change of the statement. The points for a person:
+
+1. S14 (`SurfaceAbundance`): the round trip named Fujino (Publ. RIMS 48 (2012)) and found the statement to be its absolute case with the lc branch only. It named Theorem 1.1, where the docstring cites Theorem 8.1; a person must check the number.
+2. S17 (`ThreefoldAbundance`): the round trip named Keel, Matsuki and McKernan (Duke Math. J. 75 (1994)), as the docstring does, and checked that the `ℝ`-semiampleness of the conclusion is the semiampleness of the source for a rational boundary. It flagged the order on the points of the scheme, which the conventions above settle.
+3. S43 (`AbundanceNuZero`): the round trip read `numericalDim` as Nakayama's `κ_σ`, as the docstring does, and found the statement equivalent to the theorem that a numerically trivial lc divisor is `∼_ℝ 0`. It named Gongyo, J. Algebraic Geom. 22 (2013), Theorem 1.2, for real coefficients, where the docstring cites Gongyo, Math. Res. Lett. 18 (2011), Lemma 6.2; a person must check which paper covers real coefficients.
+4. S45 (`GeneralizedAbundance`): the round trip quoted the Generalised Abundance Conjecture of Lazić and Peternell from arXiv:1808.00438 and found the statement equal to it in dimension `n`.
+
+The questions above stay open: on S07, whether KM98 Theorem 3.5 bounds the denominator of `r` or of `r / a`; on S21, whether the source needs `ℚ`-factoriality; on S24, whether Corollary 3.2 of Han, Liu and Zhuang covers the case (c) of dimension 4 with `Δ` big and no hypothesis that `K + Δ` is pseudo-effective.
+
+| Statement | File | Round trip | Finding of the round trip | F5 |
+| --- | --- | --- | --- | --- |
+| S14 `SurfaceAbundance` | [S14-SurfaceAbundance.md](S14-SurfaceAbundance.md) | 2026-12-02 at fbe2dda | matches with minor differences: absolute case; lc branch only; the number of the theorem of Fujino | no |
+| S17 `ThreefoldAbundance` | [S17-ThreefoldAbundance.md](S17-ThreefoldAbundance.md) | 2026-12-02 at fbe2dda | matches with minor differences: `ℝ`-semiample for a rational boundary | no |
+| S43 `AbundanceNuZero` | [S43-AbundanceNuZero.md](S43-AbundanceNuZero.md) | 2026-12-02 at fbe2dda | matches with minor differences: `κ_σ` for `ν`; semiample for `∼_ℝ 0` | no |
+| S45 `GeneralizedAbundance` | [S45-GeneralizedAbundance.md](S45-GeneralizedAbundance.md) | 2026-12-02 at fbe2dda | matches with minor differences: the conjecture of Lazić and Peternell in dimension `n` | no |
+
 ## How to sign
 
 1. Read the file of the statement: the round trip, the docstring and the Lean statement at commit c20dd75. Read KM98 or the source paper where the checklist names it.
