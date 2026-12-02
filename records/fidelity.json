@@ -94,6 +94,17 @@
     },
     "pass": false
   },
+  "MinimalModel.ContractionTheorem": {
+    "class": "theorem",
+    "checks": {
+      "F1": true,
+      "F2": true,
+      "F3": true,
+      "F4": true,
+      "F5": false
+    },
+    "pass": false
+  },
   "MinimalModel.FiniteGenerationCanonical": {
     "class": "theorem",
     "checks": {
@@ -115,6 +126,17 @@
       "F5": false,
       "F6": false,
       "F7": false
+    },
+    "pass": false
+  },
+  "MinimalModel.KawamataViehweg": {
+    "class": "theorem",
+    "checks": {
+      "F1": true,
+      "F2": true,
+      "F3": false,
+      "F4": true,
+      "F5": false
     },
     "pass": false
   },
@@ -200,6 +222,17 @@
       "F5": false,
       "F6": false,
       "F7": false
+    },
+    "pass": false
+  },
+  "MinimalModel.RationalityTheorem": {
+    "class": "theorem",
+    "checks": {
+      "F1": true,
+      "F2": true,
+      "F3": true,
+      "F4": true,
+      "F5": false
     },
     "pass": false
   },
