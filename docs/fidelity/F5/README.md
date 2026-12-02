@@ -98,6 +98,22 @@ All three read back as faithful with caveats. None found a defect that needs a c
 | S47 `BSemiampleness` | [S47-BSemiampleness.md](S47-BSemiampleness.md) | 2026-12-02 at 26f7b2e | faithful with caveats: the base need not be projective | no |
 | S58 `CharP3foldLcMMP` | [S58-CharP3foldLcMMP.md](S58-CharP3foldLcMMP.md) | 2026-12-02 at 26f7b2e | faithful with caveats: some program ends; `p = 5` | no |
 
+## The statements S02, S06 and S07 of milestone S1
+
+The round trips of S02, S06 and S07 were made on 2026-12-02 at mmp-lean commit 7673b88 (`7673b88dd74875f27c4829d1da63d24d4f20ec96`), one fresh model instance for each statement. Each instance read only a copy of `Foundations.lean`, `Basic.lean`, `Curves.lean` and `Cohomology.lean` of `MinimalModel/Statements`, with every docstring and every comment removed. The conventions of `Basic.lean` above apply to all three. For these three, step 1 of "How to sign" reads the statement at commit 7673b88.
+
+All three read back as faithful with caveats. None found a defect that needs a change of the statement. The points for a person:
+
+1. S02 (`KawamataViehweg`): `π` is projective and not only proper, and `π`-big is an `ℝ`-linear equivalence on `X`, not over the base, which is stronger for a base that is not affine; the statement is local on the base.
+2. S06 (`ContractionTheorem`): `Δ` has real coefficients, the face `{0}` is allowed, and the uniqueness asks for an isomorphism `e` with `f ≫ e = f'`, not for a unique one.
+3. S07 (`RationalityTheorem`): `H` is ample, as the docstring says, and the bound is on the denominator of `r / a`. All three round trips recalled KM98 3.5 as a bound on the denominator of `r`, which the form of the statement implies. A person must check which form KM98 3.5 has, and whether the form of the statement follows from the proof.
+
+| Statement | File | Round trip | Finding of the round trip | F5 |
+| --- | --- | --- | --- | --- |
+| S02 `KawamataViehweg` | [S02-KawamataViehweg.md](S02-KawamataViehweg.md) | 2026-12-02 at 7673b88 | faithful with caveats: `π` projective; `π`-big on `X` | no |
+| S06 `ContractionTheorem` | [S06-ContractionTheorem.md](S06-ContractionTheorem.md) | 2026-12-02 at 7673b88 | faithful with caveats: `ℝ`-boundaries; the face `{0}` | no |
+| S07 `RationalityTheorem` | [S07-RationalityTheorem.md](S07-RationalityTheorem.md) | 2026-12-02 at 7673b88 | faithful with caveats: `H` ample; the bound on `r / a` | no |
+
 ## How to sign
 
 1. Read the file of the statement: the round trip, the docstring and the Lean statement at commit c20dd75. Read KM98 or the source paper where the checklist names it.
