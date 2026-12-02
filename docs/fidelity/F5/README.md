@@ -244,6 +244,24 @@ The questions above stay open: on S07, whether KM98 Theorem 3.5 bounds the denom
 | S43 `AbundanceNuZero` | [S43-AbundanceNuZero.md](S43-AbundanceNuZero.md) | 2026-12-02 at fbe2dda | matches with minor differences: `κ_σ` for `ν`; semiample for `∼_ℝ 0` | no |
 | S45 `GeneralizedAbundance` | [S45-GeneralizedAbundance.md](S45-GeneralizedAbundance.md) | 2026-12-02 at fbe2dda | matches with minor differences: the conjecture of Lazić and Peternell in dimension `n` | no |
 
+## The statements S03, S29 and S46 of milestone S1
+
+The round trips of S03, S29 and S46 were made on 2026-12-02 at mmp-lean commit ef4c03f (`ef4c03fd573ab2b6bad97255e49b7b7dbb406e91`), one fresh model instance for each statement. The instance for S03 read only a copy of `Foundations.lean`, `Cohomology.lean`, `Curves.lean` and `Basic.lean` of `MinimalModel/Statements`, the instance for S29 a copy of `Termination.lean`, `Boundedness.lean`, `Enc.lean`, `Cones.lean`, `BasicRelative.lean`, `Curves.lean` and `Basic.lean`, and the instance for S46 a copy of `Abundance.lean`, `BasicRelative.lean`, `Curves.lean` and `Basic.lean`, with every docstring and every comment removed. The conventions of `Basic.lean` above apply to all three. For these three, step 1 of "How to sign" reads the statement at commit ef4c03f.
+
+All three read back as matching, S03 and S29 with minor differences. None found a defect that needs a change of the statement. The points for a person:
+
+1. S03 (`KollarTorsionFree`): the round trip read both parts as the theorems of Kollár (Ann. of Math. 123 (1986), Theorems 2.2 and 2.1(i)). For the form of the torsion-freeness with a boundary it named Fujino, Publ. RIMS 47 (2011), Theorem 6.3(i), and Kollár, Shafarevich maps, Theorem 10.19, where the docstring cites Fujino 3.4(i) and Kollár 10.15; a person must check the numbers. Part B asks `Y` normal, which the source does not.
+2. S29 (`HanLiuReduction`): the round trip read the statement as Han and Liu, arXiv:2209.13122, Theorem 1.1, restricted to projective varieties and extremal flips, and argued that the proof of the source gives this form. It could not confirm by reading alone that `LogDiscrepancyIs` gives one value for each valuation.
+3. S46 (`IitakaConj`): the round trip read the statement as Iitaka's conjecture `C_{n,m}` and found that a fibre that is not a normal variety only makes its clause empty, which the choice of `V` absorbs. It did not pin the section of Ueno, LNM 439.
+
+The questions above stay open: on S07, whether KM98 Theorem 3.5 bounds the denominator of `r` or of `r / a`; on S21, whether the source needs `ℚ`-factoriality; on S24, whether Corollary 3.2 of Han, Liu and Zhuang covers the case (c) of dimension 4 with `Δ` big and no hypothesis that `K + Δ` is pseudo-effective.
+
+| Statement | File | Round trip | Finding of the round trip | F5 |
+| --- | --- | --- | --- | --- |
+| S03 `KollarTorsionFree` | [S03-KollarTorsionFree.md](S03-KollarTorsionFree.md) | 2026-12-02 at ef4c03f | matches with minor differences: `Y` normal in part B; the numbers of the form with a boundary | no |
+| S29 `HanLiuReduction` | [S29-HanLiuReduction.md](S29-HanLiuReduction.md) | 2026-12-02 at ef4c03f | matches with minor differences: projective varieties and extremal flips | no |
+| S46 `IitakaConj` | [S46-IitakaConj.md](S46-IitakaConj.md) | 2026-12-02 at ef4c03f | matches | no |
+
 ## How to sign
 
 1. Read the file of the statement: the round trip, the docstring and the Lean statement at commit c20dd75. Read KM98 or the source paper where the checklist names it.
