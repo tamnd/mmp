@@ -47,6 +47,17 @@
     },
     "pass": false
   },
+  "MinimalModel.AbundanceNuZero": {
+    "class": "theorem",
+    "checks": {
+      "F1": true,
+      "F2": true,
+      "F3": true,
+      "F4": true,
+      "F5": false
+    },
+    "pass": false
+  },
   "MinimalModel.AlgIntFoliationMMP": {
     "class": "theorem",
     "checks": {
@@ -150,6 +161,19 @@
     "pass": false
   },
   "MinimalModel.FujitaFreeness": {
+    "class": "open",
+    "checks": {
+      "F1": true,
+      "F2": true,
+      "F3": true,
+      "F4": true,
+      "F5": false,
+      "F6": false,
+      "F7": false
+    },
+    "pass": false
+  },
+  "MinimalModel.GeneralizedAbundance": {
     "class": "open",
     "checks": {
       "F1": true,
@@ -374,6 +398,17 @@
     },
     "pass": false
   },
+  "MinimalModel.SurfaceAbundance": {
+    "class": "theorem",
+    "checks": {
+      "F1": true,
+      "F2": true,
+      "F3": true,
+      "F4": true,
+      "F5": false
+    },
+    "pass": false
+  },
   "MinimalModel.SurfaceConeTheorem": {
     "class": "theorem",
     "checks": {
@@ -461,6 +496,17 @@
     "pass": false
   },
   "MinimalModel.TerminationScalingBig": {
+    "class": "theorem",
+    "checks": {
+      "F1": true,
+      "F2": true,
+      "F3": true,
+      "F4": true,
+      "F5": false
+    },
+    "pass": false
+  },
+  "MinimalModel.ThreefoldAbundance": {
     "class": "theorem",
     "checks": {
       "F1": true,
