@@ -132,6 +132,24 @@ The question on S07 above stays open: a person must check whether KM98 Theorem 3
 | S13 `LcSurfaceMMP` | [S13-LcSurfaceMMP.md](S13-LcSurfaceMMP.md) | 2026-12-02 at 02061a1 | faithful with caveats: absolute case; proportional curves | no |
 | S15 `ThreefoldFlips` | [S15-ThreefoldFlips.md](S15-ThreefoldFlips.md) | 2026-12-02 at 02061a1 | faithful with caveats: `X`, `Z` projective; properties of the flip | no |
 
+## The statements S16, S18 and S19 of milestone S1
+
+The round trips of S16, S18 and S19 were made on 2026-12-02 at mmp-lean commit 9dff84e (`9dff84eb105b8f0d330c57e9cde72f4d7bebd74d`), one fresh model instance for each statement. The instances for S16 and S18 read only a copy of `LowDim.lean` and `Basic.lean` of `MinimalModel/Statements`, and the instance for S19 read only a copy of `Termination.lean` and `Basic.lean`, with every docstring and every comment removed. The conventions of `Basic.lean` above apply to all three. For these three, step 1 of "How to sign" reads the statement at commit 9dff84e.
+
+All three read back as faithful with caveats. The points for a person:
+
+1. S16 (`ThreefoldTermination`): the models are projective over `k`, and the statement is the lc form with an `ℝ`-boundary and without `ℚ`-factoriality, stronger than Kawamata (1992) or KM98 Theorem 6.17; a person must name the source of this form.
+2. S18 (`ThreefoldLcMMP`): the statement combines several theorems (Fujino's lc program without `ℚ`-factoriality, 3-fold lc flips, termination), and asks for the termination of each program, not only a program with scaling.
+3. S19 (`SpecialTermination`): the round trip found a possible gap. The hypothesis `T(m)` is about extremal flips of projective lc varieties over `k`, while the known proof applies termination to the maps that the steps induce on the strata of `⌊Δ⌋`, which are over a base and need not be extremal. So the statement may be formally stronger than the published theorem. A person must check this, with the form `T(m)` for each `m < n` that the docstring leaves to the `reader` role, before F5.
+
+The question on S07 above stays open: a person must check whether KM98 Theorem 3.5 bounds the denominator of `r` or of `r / a`, and whether the form of the statement follows from the proof.
+
+| Statement | File | Round trip | Finding of the round trip | F5 |
+| --- | --- | --- | --- | --- |
+| S16 `ThreefoldTermination` | [S16-ThreefoldTermination.md](S16-ThreefoldTermination.md) | 2026-12-02 at 9dff84e | faithful with caveats: projective models; lc without `ℚ`-factoriality | no |
+| S18 `ThreefoldLcMMP` | [S18-ThreefoldLcMMP.md](S18-ThreefoldLcMMP.md) | 2026-12-02 at 9dff84e | faithful with caveats: several theorems; each program terminates | no |
+| S19 `SpecialTermination` | [S19-SpecialTermination.md](S19-SpecialTermination.md) | 2026-12-02 at 9dff84e | faithful with caveats: the hypothesis `T(m)` on extremal absolute flips may not be the one the proof uses | no |
+
 ## How to sign
 
 1. Read the file of the statement: the round trip, the docstring and the Lean statement at commit c20dd75. Read KM98 or the source paper where the checklist names it.
