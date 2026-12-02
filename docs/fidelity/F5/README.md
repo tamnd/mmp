@@ -71,14 +71,14 @@ Checklist for the conventions, once per person:
 
 ## The toric statements of milestones S2 and S4
 
-The round trips of the four toric statements were made on 2026-12-02 at mmp-lean commit c37fa4d (`c37fa4dd19c559f73ed5cc3268566093fd2e4cdc`) by a fresh model instance. It read only a copy of `MinimalModel/Statements/Toric.lean`, `ToricFlip.lean` and `ToricMMP.lean` and of the files `Fan.lean`, `Wall.lean`, `Cone.lean`, `Divisor.lean` and `Program.lean` of `MinimalModel/Toric`, which hold all the definitions that the statements use, with every docstring and every comment removed. The conventions of `Basic.lean` above do not apply to these statements: they speak of fans, not of schemes. For these four, step 1 of "How to sign" reads the statement at commit c37fa4d.
+The round trips of the four toric statements were made on 2026-12-02 at mmp-lean commit c37fa4d (`c37fa4dd19c559f73ed5cc3268566093fd2e4cdc`) by a fresh model instance. It read only a copy of `MinimalModel/Statements/Toric.lean`, `ToricFlip.lean` and `ToricMMP.lean` and of the files `Fan.lean`, `Wall.lean`, `Cone.lean`, `Divisor.lean` and `Program.lean` of `MinimalModel/Toric`, which hold all the definitions that the statements use, with every docstring and every comment removed. The conventions of `Basic.lean` above do not apply to these statements: they speak of fans, not of schemes. For these four, step 1 of "How to sign" reads the statement at commit c37fa4d, and for `ToricFlipExists` at commit 68c34a8.
 
-The round trip found one point for a person: the conclusion of `ToricFlipExists` asks for a toric step that keeps the rays, but it does not say that the step contracts the extremal ray `R` of the hypotheses, while the docstring says "the flip of `R`". So the statement is weaker than its docstring. The proof builds the flip of `R` itself. The file of the statement asks the person who compares to decide whether the weaker form is acceptable.
+The round trip found one point: the conclusion of `ToricFlipExists` at c37fa4d asked for a toric step that keeps the rays, but it did not say that the step contracts the extremal ray `R` of the hypotheses, while the docstring says "the flip of `R`". tamnd/mmp-lean#168 changed the statement: the base `G` of the step is named, and a cone of `G` contains the two maximal cones of a wall exactly when the class of the wall curve is in `R`. The round trip of `ToricFlipExists` was made again for the new statement, at commit 68c34a8, and found it faithful with caveats.
 
 | Statement | File | Round trip | Finding of the round trip | F5 |
 | --- | --- | --- | --- | --- |
 | `ToricConeTheorem` | [Toric-ConeTheorem.md](Toric-ConeTheorem.md) | 2026-12-02 at c37fa4d | faithful with caveats: the nef criterion form, simplicial | no |
-| `ToricFlipExists` | [Toric-FlipExists.md](Toric-FlipExists.md) | 2026-12-02 at c37fa4d | weaker than the docstring: the step is not tied to `R` | no |
+| `ToricFlipExists` | [Toric-FlipExists.md](Toric-FlipExists.md) | redone 2026-12-02 at 68c34a8 | the step was not tied to `R`; fixed in tamnd/mmp-lean#168 | no |
 | `ToricTermination` | [Toric-Termination.md](Toric-Termination.md) | 2026-12-02 at c37fa4d | faithful with caveats: real coefficients, see Q-12 | no |
 | S39 `ToricMMP` | [S39-ToricMMP.md](S39-ToricMMP.md) | 2026-12-02 at c37fa4d | faithful with caveats: any rational `D`, not only `K` | no |
 
