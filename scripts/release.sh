@@ -1,13 +1,16 @@
 #!/bin/sh
 # Release one version of the four repositories of the project, in sync.
 #
-# Usage: scripts/release.sh v0.0.2
+# Usage: scripts/release.sh v0.0.2 [N]
+#
+# N is the number of the milestone issue in tamnd/mmp that the release belongs to. The default is 1 (S0).
 #
 # The four clones mmp, mmp-agent, mmp-lean and mmp-handbook must be side by side, on main, with no local change.
 # The script does these steps:
 #   1. mmp-lean: a release PR that moves the Unreleased section of CHANGELOG.md, then the tag and the release.
 #   2. mmp-agent: the same. The workflow of the tag attaches the binaries.
 #   3. mmp: the same, and the PR also copies records/lean.json from the build of the mmp-lean release.
+#      The script uses the mmp binary that the mmp-agent release attaches. It does not build the binary.
 #   4. mmp-handbook: the same, and the PR also pins EDITION to the release commits of mmp and mmp-lean.
 #      The workflow of the tag builds the PDF and EPUB books and attaches them.
 # Each PR has the labels release and type/chore, and the script merges it at once.
@@ -15,11 +18,15 @@ set -eu
 
 V=${1:?usage: scripts/release.sh vX.Y.Z}
 case $V in v[0-9]*.[0-9]*.[0-9]*) ;; *) echo "the version $V is not of the form vX.Y.Z" >&2; exit 2 ;; esac
+MS=${2:-1}
 DATE=$(date +%Y-%m-%d)
 ROOT=$(cd "$(dirname "$0")/../.." && pwd)
 OWNER=tamnd
 TMP=$(mktemp -d)
 trap 'rm -rf "$TMP"' EXIT
+MSTITLE=$(gh issue view "$MS" -R "$OWNER/mmp" --json milestone --jq '.milestone.title // empty')
+MSNAME=${MSTITLE%%.*}
+if [ -z "$MSTITLE" ]; then echo "the issue $OWNER/mmp#$MS has no milestone" >&2; exit 2; fi
 
 for r in mmp mmp-agent mmp-lean mmp-handbook; do
   cd "$ROOT/$r"
@@ -65,7 +72,7 @@ This PR releases $V of $repo. It moves the Unreleased section of CHANGELOG.md un
 
 ## Milestone
 
-Refers to $OWNER/mmp#1 (S0). The four repositories have their releases in sync.
+Refers to $OWNER/mmp#$MS ($MSNAME). The four repositories have their releases in sync.
 
 ## Checks
 
@@ -101,8 +108,20 @@ while [ -z "$run" ]; do
 done
 gh run watch "$run" -R "$OWNER/mmp-lean" --exit-status --interval 30 >/dev/null
 gh run download "$run" -R "$OWNER/mmp-lean" -n lean-record -D "$TMP/lean"
-cd "$ROOT/mmp-agent"
-go build -o "$TMP/mmp" ./cmd/mmp
+case "$(uname -s)-$(uname -m)" in
+  Darwin-arm64) PLAT=darwin_arm64 ;; Darwin-x86_64) PLAT=darwin_amd64 ;;
+  Linux-aarch64) PLAT=linux_arm64 ;; Linux-x86_64) PLAT=linux_amd64 ;;
+  *) echo "no mmp binary for $(uname -s) $(uname -m)" >&2; exit 1 ;;
+esac
+ASSET="mmp_${V}_$PLAT.tar.gz"
+echo "waiting for the mmp-agent release to attach $ASSET"
+until gh release view "$V" -R "$OWNER/mmp-agent" --json assets --jq '.assets[].name' 2>/dev/null | grep -qx "$ASSET"; do sleep 15; done
+gh release download "$V" -R "$OWNER/mmp-agent" -p "$ASSET" -p checksums.txt -D "$TMP/bin"
+want=$(grep "/$ASSET\$" "$TMP/bin/checksums.txt" | cut -d' ' -f1)
+got=$(shasum -a 256 "$TMP/bin/$ASSET" | cut -d' ' -f1)
+if [ -z "$want" ] || [ "$want" != "$got" ]; then echo "the checksum of $ASSET does not match" >&2; exit 1; fi
+tar -xzf "$TMP/bin/$ASSET" -C "$TMP/bin"
+mv "$TMP/bin/mmp_${V}_$PLAT/mmp" "$TMP/mmp"
 cd "$ROOT/mmp"
 "$TMP/mmp" index -content . -lean "$TMP/lean/lean.json"
 "$TMP/mmp" check -content . >/dev/null
@@ -122,7 +141,7 @@ else:
 open("CHANGELOG.md", "w").write(s)
 EOF
 fi
-release_repo mmp --milestone "S0. Repositories, first statements, site and audit start"
+release_repo mmp --milestone "$MSTITLE"
 MMP=$(git rev-parse HEAD)
 
 # 4. mmp-handbook, pinned to the release commits.
@@ -138,5 +157,4 @@ open("EDITION", "w").write(s)
 EOF
 release_repo mmp-handbook
 
-if command -v go >/dev/null; then go clean -cache; fi
 echo "the release $V is done in the four repositories"
