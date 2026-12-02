@@ -309,6 +309,23 @@ Check F2 stays no for two statements:
 
 The questions above stay open: on S07, whether KM98 Theorem 3.5 bounds the denominator of `r` or of `r / a`; on S21, whether the source needs `ℚ`-factoriality; on S24, whether Corollary 3.2 of Han, Liu and Zhuang covers the case (c) of dimension 4 with `Δ` big and no hypothesis that `K + Δ` is pseudo-effective; on S34, which fix of the very general condition to make; on S31, whether the models are those of BCHM Definition 3.6.6, as the docstring cites, or 3.6.7, as the round trip cites; on S37, whether the corollary is BCHM Corollary 1.3.1, as the docstring cites, or 1.3.2, as the round trip cites; on S53 and S55, the numbers of their references. S19 adds the question of point 2: whether check F2 is not applicable to it.
 
+## The check F4 of S01, S05 and S09, and the check F3 of S46 and S02
+
+This batch adds no round trip. The round trips of S01, S02, S05, S09 and S46 are the ones above, and F5 stays no.
+
+The check F4 of S01 (`KleimanCriterion`), S05 (`ConeTheoremLc`) and S09 (`LengthOfExtremalRays`) is in the section "The statements S01, S05 and S09 of milestone S1" of `docs/fidelity/F4.md` of mmp-lean (tamnd/mmp-lean#218). The model is `(ℙ², 0)`. For S01, both sides of the equivalence are false for the divisor `0` of `ℙ²` (`projectivePlane_kleiman_zero`), and both sides are true for the line `L` (`projectivePlane_kleiman_line`). So the statement has content on each side. For S05, the pair `(𝔸¹, [0])` is lc and not klt, so S05 says more than S04. For S09, the ray of a line of `ℙ²` is a `K`-negative extremal ray, and its generator is not zero.
+
+The check F3 of S46 and S02 uses a false variant on the point:
+
+1. S46 (`IitakaConj`): the variant with `<` in place of `≤` is false for `n = m = 0` on the identity of the point (`not_iitakaConjStrict`, in `MinimalModel/Fidelity/IitakaStrict.lean` of mmp-lean, tamnd/mmp-lean#219).
+2. S02 (`KawamataViehweg`): the variant that asks the vanishing of `H^i` for each `i ≥ 0`, and not only for `i > 0`, is false on the point (`not_kawamataViehwegAllDegrees`, in `MinimalModel/Fidelity/KawamataViehwegDegreeZero.lean` of mmp-lean, tamnd/mmp-lean#224). The function `1` gives a nonzero element of `H⁰` (`nontrivial_H_zero_divisorialSheaf`).
+
+Check F3 stays no for three statements. A variant that follows from the instance of check F2, for example a swap of two quantifiers, does not show that the statement has content. So such a variant does not count for check F3.
+
+1. S03 (`KollarTorsionFree`): the variant that asks a surjective map is false on `ℙ¹`. Its proof needs `H⁰` of the sheafification on `ℙ¹`. The estimate is 500 to 800 lines of Lean, and this batch does not do it.
+2. S37 (`FanoTypeMDS`): a false variant needs a projective variety that is not a Mori dream space, or that is not `ℚ`-factorial. No such variety is in Lean.
+3. S55 (`ConeConj`): a false variant needs a klt Calabi-Yau pair with an infinite group of automorphisms or with a nef cone that is not polyhedral, for example a K3 surface or `ℙ²` blown up at nine points. No such pair is in Lean.
+
 ## How to sign
 
 1. Read the file of the statement: the round trip, the docstring and the Lean statement at commit c20dd75. Read KM98 or the source paper where the checklist names it.
