@@ -5,13 +5,13 @@
       "id": "Q0",
       "question": "Is the source the one that the site describes?",
       "state": "yes",
-      "note": "records/lean.json and the checkout of mmp-lean are both at commit b1ea6fe."
+      "note": "records/lean.json and the checkout of mmp-lean are both at commit 81f24d9."
     },
     {
       "id": "Q1",
       "question": "Does it build?",
       "state": "yes",
-      "note": "records/lean.json is the record of the build of commit b1ea6fe with Lean 4.35.0 and Mathlib v4.35.0 on 2026-12-01. mmp trust reads the record and does not build."
+      "note": "records/lean.json is the record of the build of commit 81f24d9 with Lean 4.35.0 and Mathlib v4.35.0 on 2026-12-02. mmp trust reads the record and does not build."
     },
     {
       "id": "Q2",
@@ -23,19 +23,19 @@
       "id": "Q3",
       "question": "Do two more kernels accept it?",
       "state": "yes",
-      "note": "On 2026-12-02 leanchecker --fresh, lean4lean, nanoda accepted commit b1ea6fe."
+      "note": "On 2026-12-02 leanchecker --fresh, lean4lean, nanoda accepted commit 81f24d9."
     },
     {
       "id": "Q4",
       "question": "Do the proved theorems have the pinned statements?",
       "state": "yes",
-      "note": "On 2026-12-02 lake comparator matched each proof of commit b1ea6fe to its pinned statement. The statement files match manifests/statements.sha256."
+      "note": "On 2026-12-02 lake comparator matched each proof of commit 81f24d9 to its pinned statement. The statement files match manifests/statements.sha256."
     },
     {
       "id": "Q5",
       "question": "Do the statements mean what the docstrings say?",
       "state": "open",
-      "note": "0 of the 65 Lean statements of the map pass the fidelity checks of their class (spec 06.3). 21 have an entry in records/fidelity.json."
+      "note": "0 of the 65 Lean statements of the map pass the fidelity checks of their class (spec 06.3). 60 have an entry in records/fidelity.json."
     },
     {
       "id": "Q6",
@@ -70,11 +70,11 @@
   ],
   "lean": {
     "repository": "https://github.com/tamnd/mmp-lean",
-    "commit": "b1ea6fea21010aae1d1e4cc8af1503f8f84cefec",
+    "commit": "81f24d94fb0700676949ee36d73ce9064e741c25",
     "toolchain": "4.35.0",
     "mathlib": "v4.35.0",
-    "built": "2026-12-01",
-    "checkout": "b1ea6fea21010aae1d1e4cc8af1503f8f84cefec"
+    "built": "2026-12-02",
+    "checkout": "81f24d94fb0700676949ee36d73ce9064e741c25"
   },
   "replay": "records/replay.json",
   "theorems": [
@@ -95,7 +95,7 @@
           "id": "Q5",
           "question": "Does the statement mean what the docstring says?",
           "state": "open",
-          "note": "The statement does not pass yet: F4 is not passed; F5 is not passed; F6 is not passed."
+          "note": "The statement does not pass yet: F5 is not passed; F6 is not passed."
         }
       ]
     },
@@ -135,8 +135,8 @@
         {
           "id": "Q5",
           "question": "Does the statement mean what the docstring says?",
-          "state": "not run",
-          "note": "records/fidelity.json has no entry for the statement."
+          "state": "open",
+          "note": "The statement does not pass yet: F2 is not passed; F3 is not passed; F5 is not passed; F6 is not passed."
         }
       ]
     },
@@ -156,8 +156,8 @@
         {
           "id": "Q5",
           "question": "Does the statement mean what the docstring says?",
-          "state": "not run",
-          "note": "records/fidelity.json has no entry for the statement."
+          "state": "open",
+          "note": "The statement does not pass yet: F5 is not passed; F6 is not passed."
         }
       ]
     },
@@ -177,8 +177,8 @@
         {
           "id": "Q5",
           "question": "Does the statement mean what the docstring says?",
-          "state": "not run",
-          "note": "records/fidelity.json has no entry for the statement."
+          "state": "open",
+          "note": "The statement does not pass yet: F5 is not passed; F6 is not passed."
         }
       ]
     },
@@ -240,8 +240,8 @@
         {
           "id": "Q5",
           "question": "Does the statement mean what the docstring says?",
-          "state": "not run",
-          "note": "records/fidelity.json has no entry for the statement."
+          "state": "open",
+          "note": "The statement does not pass yet: F5 is not passed; F6 is not passed."
         }
       ]
     },
