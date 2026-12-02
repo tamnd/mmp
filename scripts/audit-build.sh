@@ -16,23 +16,34 @@ mkdir -p "$OUT"
 
 case "${1:-}" in
 room)
-  df -h / | tail -1
-  sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost /usr/share/swift
+  df -h
+  # Segment 14 (run 46863045871) lost its runner with no space left on the disk while it restored the partial build: the build of segment 13 filled the disk of 145 GB to 142 GB.
+  # So this step removes more of the preinstalled tools, and the swap file is smaller: the scope of the build may use at most 4 GB of swap, so a swap file of 16 GB was mostly unused.
+  # The swap file goes on the second disk /mnt when there is one with room for it.
+  sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache /usr/local/share/boost /usr/share/swift \
+    /usr/lib/jvm /usr/local/lib/node_modules /opt/microsoft /opt/google /opt/az /opt/pipx /usr/share/miniconda /usr/local/julia* \
+    /usr/local/share/powershell /usr/local/share/chromium /usr/local/aws-cli /usr/local/aws-sam-cli /usr/lib/google-cloud-sdk /usr/share/kotlinc
   sudo docker image prune --all --force >/dev/null 2>&1 || true
   sudo swapoff -a || true
-  sudo fallocate -l 16G /swapfile2
-  sudo chmod 600 /swapfile2
-  sudo mkswap /swapfile2 >/dev/null
-  sudo swapon /swapfile2
-  df -h / | tail -1
+  sudo rm -f /mnt/swapfile /swapfile
+  swap=/swapfile2
+  if [ "$(stat -c %d /mnt 2>/dev/null)" != "$(stat -c %d /)" ] && [ "$(df -BG --output=avail /mnt 2>/dev/null | tail -1 | tr -dc 0-9)" -gt 12 ] 2>/dev/null; then
+    swap=/mnt/swapfile2
+  fi
+  sudo fallocate -l 8G "$swap"
+  sudo chmod 600 "$swap"
+  sudo mkswap "$swap" >/dev/null
+  sudo swapon "$swap"
+  df -h
   free -g
   ;;
 unroom)
   # Before the save of the partial build: the archive of the cache needs several GB on the same disk.
   # The swap file of the step room and the downloads of the Mathlib cache are not needed any more.
   df -h / | tail -1
-  sudo swapoff /swapfile2 || true
-  sudo rm -f /swapfile2
+  for f in /swapfile2 /mnt/swapfile2; do
+    if [ -f "$f" ]; then sudo swapoff "$f" || true; sudo rm -f "$f"; fi
+  done
   rm -rf "$HOME/.cache/mathlib"
   df -h / | tail -1
   ;;
@@ -40,6 +51,8 @@ build)
   minutes=${2:?minutes}
   command -v /usr/bin/time >/dev/null || sudo apt-get install -y time >/dev/null
   cd src
+  df -h / | tail -1
+  du -sh .lake/build .lake/packages/*/.lake/build 2>/dev/null || true
   start=$(date +%s)
   # A lean process that runs out of memory should be killed before the runner agent is, so that the partial build is still saved.
   # Run 45961027917 lost the runner after 53 minutes even with oom_score_adj, because the machine thrashed in swap before the kernel killed anything.
@@ -71,9 +84,11 @@ build)
   set +e
   # Some modules need more memory than the runner has when lake builds them next to others: segments 6 and 9 lost the same ones to the OOM killer, and so their dependents never built.
   # Each module of audit/axiom-mmp/heavy.txt is built first, alone in the scope, so that it has all the memory. A module already built costs only the check of its trace.
+  # The modules that the OOM killer stopped in an earlier segment are in .lake/build/audit-killed.txt, which the cache saves with the build, and they are built alone too.
   : > "../$OUT/build.log"
+  touch .lake/build/audit-killed.txt 2>/dev/null || { mkdir -p .lake/build && touch .lake/build/audit-killed.txt; }
   if [ -f ../audit/axiom-mmp/heavy.txt ]; then
-    grep -v '^#' ../audit/axiom-mmp/heavy.txt | while read -r m; do
+    { grep -v '^#' ../audit/axiom-mmp/heavy.txt; cat .lake/build/audit-killed.txt; } | awk 'NF && !seen[$0]++' | while read -r m; do
       [ -n "$m" ] || continue
       left=$(( minutes * 60 - ($(date +%s) - start) - 600 ))
       [ "$left" -gt 0 ] || break
@@ -90,11 +105,16 @@ build)
   wait "$sampler" 2>/dev/null
   set -e
   end=$(date +%s)
+  # A module whose lean process exited with code 137 was killed, most likely by the OOM killer: the next segments build it alone.
+  awk '/^✖ \[[0-9]+\/[0-9]+\] Building / { m = $4; n = NR } /code 137/ && NR - n <= 3 && m != "" { print m; m = "" }' "../$OUT/build.log" > "../$OUT/killed.txt"
+  cat "../$OUT/killed.txt" >> .lake/build/audit-killed.txt
+  df -h / | tail -1
+  du -sh .lake/build .lake/packages/*/.lake/build 2>/dev/null || true
   cd ..
   peak_one='' peak_sum=''
   if [ -f "$OUT/mem.txt" ]; then read -r peak_one peak_sum < "$OUT/mem.txt" || true; fi
   sudo -n dmesg 2>/dev/null | grep -iE "out of memory|oom-kill|killed process" | tail -n 20 > "$OUT/oom.txt" || true
-  built=$(grep -c "^✔ \[" "$OUT/build.log" || true)
+  built=$(grep -cE "^(✔|⚠) \[[0-9]+/[0-9]+\] Built " "$OUT/build.log" || true)
   rss=$(grep "Maximum resident set size" "$OUT/time.txt" 2>/dev/null | awk '{print $NF}' || true)
   {
     echo "segment=${SEGMENT:-1}"
@@ -105,6 +125,7 @@ build)
     echo "peak_lean_sum_kb=${peak_sum:-unknown}"
     echo "lines_built=$built"
     echo "oom_kills=$(grep -ciE "killed process" "$OUT/oom.txt" || true)"
+    echo "killed=$(tr '\n' ' ' < "$OUT/killed.txt")"
   } > "$OUT/segment.txt"
   cat "$OUT/segment.txt"
   tail -n 30 "$OUT/build.log"

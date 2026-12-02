@@ -1,5 +1,5 @@
-# Modules of AxiomMath/MMP that the OOM killer stopped in a parallel build (segments 6, 9 and 39 of the first chain of the audit build, and segments 3, 4, 10 and 11 of the second).
-# scripts/audit-build.sh builds each one alone before the full build.
+# Modules of AxiomMath/MMP that the OOM killer stopped in a parallel build (segments 6, 9 and 39 of the first chain of the audit build, and segments 3, 4 and 10 to 13 of the second).
+# scripts/audit-build.sh builds each one alone before the full build, and after them each module that the OOM killer stopped in an earlier segment (the list .lake/build/audit-killed.txt in the cache).
 StacksFrontier.AlgebraicGeometry.NestedCocycleTail.Basic
 StacksFrontier.AlgebraicGeometry.ProjInclusionDegreeSection.Basic
 StacksFrontier.AlgebraicGeometry.ChartTransNonNested.DegreeSection
@@ -10,3 +10,8 @@ StacksFrontier.CategoryTheory.Sites.Cohomology.Monoidal.ComplexesOfModules
 StacksFrontier.AlgebraicGeometry.RelativeProjLeftGradedTensorGlueChart
 StacksFrontier.AlgebraicGeometry.DeRham.KatzOdaCechProjection
 StacksFrontier.AlgebraicGeometry.DeRham.KatzOdaCechMulData
+StacksFrontier.Topology.Sheaves.Modules.ModuleGlueing.RelativeProjModuleBaseChangeGlue
+StacksFrontier.Topology.Sheaves.Modules.ModuleGlueing.RelativeProjModuleChartRefine
+StacksFrontier.AlgebraicGeometry.Chow.ProjectiveCompletionChern.ChartBase
+StacksFrontier.CategoryTheory.Sites.Cohomology.Monoidal.MonoidalLocalizationFunctors
+StacksFrontier.AlgebraicGeometry.ProjectiveBundleConormal.ChartTransport

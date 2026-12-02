@@ -50,7 +50,11 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: get the Mathlib cache
         working-directory: src
-        run: lake exe cache get
+        # The downloads are unpacked into .lake/packages, so they are removed to leave room for the partial build.
+        run: |
+          lake exe cache get
+          rm -rf "$HOME/.cache/mathlib"
+          df -h / | tail -1
       - name: restore the partial build
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
