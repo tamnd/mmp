@@ -1,35 +1,35 @@
 {
-  "updated": "2026-12-01",
+  "updated": "2026-12-02",
   "checks": [
     {
       "id": "Q0",
       "question": "Is the source the one that the site describes?",
       "state": "yes",
-      "note": "records/lean.json and the checkout of mmp-lean are both at commit 2723389."
+      "note": "records/lean.json and the checkout of mmp-lean are both at commit b1ea6fe."
     },
     {
       "id": "Q1",
       "question": "Does it build?",
       "state": "yes",
-      "note": "records/lean.json is the record of the build of commit 2723389 with Lean 4.35.0 and Mathlib v4.35.0 on 2026-12-01. mmp trust reads the record and does not build."
+      "note": "records/lean.json is the record of the build of commit b1ea6fe with Lean 4.35.0 and Mathlib v4.35.0 on 2026-12-01. mmp trust reads the record and does not build."
     },
     {
       "id": "Q2",
       "question": "Which axioms do the top theorems use?",
       "state": "yes",
-      "note": "The nodes name 72 declarations, and records/lean.json has 70 of them. Each of them uses only propext, Classical.choice and Quot.sound. The record has a complete proof for 6 nodes."
+      "note": "The nodes name 72 declarations, and records/lean.json has 72 of them. Each of them uses only propext, Classical.choice and Quot.sound. The record has a complete proof for 6 nodes."
     },
     {
       "id": "Q3",
       "question": "Do two more kernels accept it?",
       "state": "yes",
-      "note": "On 2026-12-01 leanchecker --fresh, lean4lean, nanoda accepted commit 2723389."
+      "note": "On 2026-12-02 leanchecker --fresh, lean4lean, nanoda accepted commit b1ea6fe."
     },
     {
       "id": "Q4",
       "question": "Do the proved theorems have the pinned statements?",
       "state": "yes",
-      "note": "On 2026-12-01 lake comparator matched each proof of commit 2723389 to its pinned statement. The statement files match manifests/statements.sha256."
+      "note": "On 2026-12-02 lake comparator matched each proof of commit b1ea6fe to its pinned statement. The statement files match manifests/statements.sha256."
     },
     {
       "id": "Q5",
@@ -70,11 +70,11 @@
   ],
   "lean": {
     "repository": "https://github.com/tamnd/mmp-lean",
-    "commit": "272338998bf4166139e444dcf32d15ab981268ba",
+    "commit": "b1ea6fea21010aae1d1e4cc8af1503f8f84cefec",
     "toolchain": "4.35.0",
     "mathlib": "v4.35.0",
     "built": "2026-12-01",
-    "checkout": "272338998bf4166139e444dcf32d15ab981268ba"
+    "checkout": "b1ea6fea21010aae1d1e4cc8af1503f8f84cefec"
   },
   "replay": "records/replay.json",
   "theorems": [
@@ -556,7 +556,12 @@
       "name": "MinimalModel.KahlerThreefoldMMP",
       "node": "MMK4VRWSWA",
       "role": "statement",
-      "found": false
+      "found": true,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     {
       "name": "MinimalModel.KawamataViehweg",
@@ -770,7 +775,12 @@
       "name": "MinimalModel.StrongSarkisov",
       "node": "MMQHRKKEZY",
       "role": "statement",
-      "found": false
+      "found": true,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     {
       "name": "MinimalModel.SurfaceAbundance",
