@@ -36,6 +36,19 @@
     },
     "pass": false
   },
+  "MinimalModel.BSemiampleness": {
+    "class": "claimed",
+    "checks": {
+      "F1": true,
+      "F2": true,
+      "F3": false,
+      "F4": true,
+      "F5": false,
+      "F6": false,
+      "F7": false
+    },
+    "pass": false
+  },
   "MinimalModel.Castelnuovo": {
     "class": "theorem",
     "checks": {
@@ -45,6 +58,17 @@
       "F4": true,
       "F5": false,
       "F6": false
+    },
+    "pass": false
+  },
+  "MinimalModel.CharP3foldLcMMP": {
+    "class": "theorem",
+    "checks": {
+      "F1": true,
+      "F2": false,
+      "F3": true,
+      "F4": true,
+      "F5": false
     },
     "pass": false
   },
@@ -187,6 +211,19 @@
       "F3": true,
       "F4": true,
       "F5": false
+    },
+    "pass": false
+  },
+  "MinimalModel.StrongSarkisov": {
+    "class": "open",
+    "checks": {
+      "F1": true,
+      "F2": false,
+      "F3": true,
+      "F4": true,
+      "F5": false,
+      "F6": false,
+      "F7": false
     },
     "pass": false
   },
