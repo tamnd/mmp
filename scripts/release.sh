@@ -52,8 +52,16 @@ EOF
 }
 
 # Print the section of the version in CHANGELOG.md.
+# GitHub refuses a release body of more than 125000 characters. For a longer section, print a short note with a link to CHANGELOG.md.
 notes() {
-  awk -v h="## $V - $DATE" '$0 == h {on = 1; next} on && /^## / {exit} on {print}' CHANGELOG.md
+  awk -v h="## $V - $DATE" '$0 == h {on = 1; next} on && /^## / {exit} on {print}' CHANGELOG.md > "$TMP/full.md"
+  if [ "$(wc -c < "$TMP/full.md")" -le 120000 ]; then
+    cat "$TMP/full.md"
+    return
+  fi
+  count=$(grep -c '^- ' "$TMP/full.md")
+  anchor=$(printf '%s' "$V - $DATE" | tr -d '.' | tr ' ' '-')
+  echo "This release has $count changes. The full list is in [CHANGELOG.md](https://github.com/$OWNER/$repo/blob/$V/CHANGELOG.md#$anchor). The list is too long for the release page."
 }
 
 # Open the release PR of the current repository, merge it, then tag the merge commit and make the release.
@@ -92,11 +100,13 @@ EOF
 
 # 1. mmp-lean.
 cd "$ROOT/mmp-lean"
+git pull -q --ff-only
 release_repo mmp-lean
 LEAN=$(git rev-parse HEAD)
 
 # 2. mmp-agent.
 cd "$ROOT/mmp-agent"
+git pull -q --ff-only
 release_repo mmp-agent
 
 # 3. mmp, with the record of the build of the mmp-lean release.
@@ -123,6 +133,7 @@ if [ -z "$want" ] || [ "$want" != "$got" ]; then echo "the checksum of $ASSET do
 tar -xzf "$TMP/bin/$ASSET" -C "$TMP/bin"
 mv "$TMP/bin/mmp_${V}_$PLAT/mmp" "$TMP/mmp"
 cd "$ROOT/mmp"
+git pull -q --ff-only
 "$TMP/mmp" index -content . -lean "$TMP/lean/lean.json"
 "$TMP/mmp" check -content . >/dev/null
 if [ -n "$(git status --porcelain records/lean.json)" ]; then
@@ -146,6 +157,7 @@ MMP=$(git rev-parse HEAD)
 
 # 4. mmp-handbook, pinned to the release commits.
 cd "$ROOT/mmp-handbook"
+git pull -q --ff-only
 python3 - "$V" "$MMP" "$LEAN" <<'EOF'
 import re, sys
 v, mmp, lean = sys.argv[1], sys.argv[2], sys.argv[3]
