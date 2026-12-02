@@ -114,6 +114,24 @@ All three read back as faithful with caveats. None found a defect that needs a c
 | S06 `ContractionTheorem` | [S06-ContractionTheorem.md](S06-ContractionTheorem.md) | 2026-12-02 at 7673b88 | faithful with caveats: `ℝ`-boundaries; the face `{0}` | no |
 | S07 `RationalityTheorem` | [S07-RationalityTheorem.md](S07-RationalityTheorem.md) | 2026-12-02 at 7673b88 | faithful with caveats: `H` ample; the bound on `r / a` | no |
 
+## The statements S08, S13 and S15 of milestone S1
+
+The round trips of S08, S13 and S15 were made on 2026-12-02 at mmp-lean commit 02061a1 (`02061a1a9f686b63eab2eeac518f63734ec0588f`), one fresh model instance for each statement. The instance for S08 read only a copy of `Foundations.lean`, `Basic.lean`, `Curves.lean` and `Cohomology.lean` of `MinimalModel/Statements`, and the instances for S13 and S15 read only a copy of `LowDim.lean` and `Basic.lean`, with every docstring and every comment removed. The conventions of `Basic.lean` above apply to all three. For these three, step 1 of "How to sign" reads the statement at commit 02061a1.
+
+All three read back as faithful with caveats. None found a defect that needs a change of the statement. The points for a person:
+
+1. S08 (`BasepointFree`): `Δ` has real coefficients and `a` is real, where KM98 Theorem 3.3 takes a `ℚ`-divisor; the docstring and the round trip both derive this case by a perturbation of `Δ`.
+2. S13 (`LcSurfaceMMP`): the statement is the absolute case, and a step contracts curves with proportional classes, not necessarily an extremal ray of the closed cone, which makes termination slightly stronger.
+3. S15 (`ThreefoldFlips`): `X` and `Z` are projective, and the conclusion does not ask that the flip be `ℚ`-factorial or klt, which follows from the uniqueness of the flip.
+
+The question on S07 above stays open: a person must check whether KM98 Theorem 3.5 bounds the denominator of `r` or of `r / a`, and whether the form of the statement follows from the proof.
+
+| Statement | File | Round trip | Finding of the round trip | F5 |
+| --- | --- | --- | --- | --- |
+| S08 `BasepointFree` | [S08-BasepointFree.md](S08-BasepointFree.md) | 2026-12-02 at 02061a1 | faithful with caveats: `ℝ`-boundary and real `a` | no |
+| S13 `LcSurfaceMMP` | [S13-LcSurfaceMMP.md](S13-LcSurfaceMMP.md) | 2026-12-02 at 02061a1 | faithful with caveats: absolute case; proportional curves | no |
+| S15 `ThreefoldFlips` | [S15-ThreefoldFlips.md](S15-ThreefoldFlips.md) | 2026-12-02 at 02061a1 | faithful with caveats: `X`, `Z` projective; properties of the flip | no |
+
 ## How to sign
 
 1. Read the file of the statement: the round trip, the docstring and the Lean statement at commit c20dd75. Read KM98 or the source paper where the checklist names it.
