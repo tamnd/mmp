@@ -190,8 +190,8 @@ The 60 statements are in eight families, one file each. Each statement has an id
 | S21 | `TerminationPseffLc4` | T(4) for lc pairs with $K+\Delta$ pseudo-effective (Moraga) | theorem | ready | S1 |
 | S22 | `TerminationLc4Rational` | every MMP for a projective lc 4-fold with rational boundary terminates (OpenAI 056, AxiomMath/MMP) | claimed | ready | S0 |
 | S23 | `TerminationScalingBig` | BCHM 1.4.2 | theorem | ready | S1 |
-| S24 | `TerminationBigLe5` | every MMP terminates for klt pairs with big boundary or big $K+\Delta$, $n\le5$ (HLZ) | claimed | ready | S1 |
-| S25 | `TerminationBig n` | the same in all dimensions (Hashizume) | claimed | ready | S1 |
+| S24 | `TerminationBigLe5` | every MMP terminates for klt pairs of dimension $n\le5$ with $K+\Delta$ big, or $K+\Delta$ pseudo-effective and $\Delta$ big, or $n=4$ and $\Delta$ big (HLZ, Cor. 3.2 and Thm. 1.1) | claimed | ready | S1 |
+| S25 | `TerminationBig n` | every MMP terminates for klt pairs with $\Delta$ or $K+\Delta$ big, all $n$ (Hashizume, Thm. 1.1) | claimed | ready | S1 |
 | S26 | `LcFlips` | lc flips exist (Birkar, Hacon-Xu) | theorem | ready | S1 |
 | S27 | `GeneralizedLcFlips` | flips exist for all lc generalized pairs (Hu-Liu) | claimed | missing (generalized pairs) | S3 |
 | S28 | `ShokurovReduction` | ACC and LSC for mld in dim $n$ give T(n) | reduction | ready | S0 |
