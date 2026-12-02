@@ -16,23 +16,34 @@ mkdir -p "$OUT"
 
 case "${1:-}" in
 room)
-  df -h / | tail -1
-  sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost /usr/share/swift
+  df -h
+  # Segment 14 (run 46863045871) lost its runner with no space left on the disk while it restored the partial build: the build of segment 13 filled the disk of 145 GB to 142 GB.
+  # So this step removes more of the preinstalled tools, and the swap file is smaller: the scope of the build may use at most 4 GB of swap, so a swap file of 16 GB was mostly unused.
+  # The swap file goes on the second disk /mnt when there is one with room for it.
+  sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache /usr/local/share/boost /usr/share/swift \
+    /usr/lib/jvm /usr/local/lib/node_modules /opt/microsoft /opt/google /opt/az /opt/pipx /usr/share/miniconda /usr/local/julia* \
+    /usr/local/share/powershell /usr/local/share/chromium /usr/local/aws-cli /usr/local/aws-sam-cli /usr/lib/google-cloud-sdk /usr/share/kotlinc
   sudo docker image prune --all --force >/dev/null 2>&1 || true
   sudo swapoff -a || true
-  sudo fallocate -l 16G /swapfile2
-  sudo chmod 600 /swapfile2
-  sudo mkswap /swapfile2 >/dev/null
-  sudo swapon /swapfile2
-  df -h / | tail -1
+  sudo rm -f /mnt/swapfile /swapfile
+  swap=/swapfile2
+  if [ "$(stat -c %d /mnt 2>/dev/null)" != "$(stat -c %d /)" ] && [ "$(df -BG --output=avail /mnt 2>/dev/null | tail -1 | tr -dc 0-9)" -gt 12 ] 2>/dev/null; then
+    swap=/mnt/swapfile2
+  fi
+  sudo fallocate -l 8G "$swap"
+  sudo chmod 600 "$swap"
+  sudo mkswap "$swap" >/dev/null
+  sudo swapon "$swap"
+  df -h
   free -g
   ;;
 unroom)
   # Before the save of the partial build: the archive of the cache needs several GB on the same disk.
   # The swap file of the step room and the downloads of the Mathlib cache are not needed any more.
   df -h / | tail -1
-  sudo swapoff /swapfile2 || true
-  sudo rm -f /swapfile2
+  for f in /swapfile2 /mnt/swapfile2; do
+    if [ -f "$f" ]; then sudo swapoff "$f" || true; sudo rm -f "$f"; fi
+  done
   rm -rf "$HOME/.cache/mathlib"
   df -h / | tail -1
   ;;
@@ -40,6 +51,8 @@ build)
   minutes=${2:?minutes}
   command -v /usr/bin/time >/dev/null || sudo apt-get install -y time >/dev/null
   cd src
+  df -h / | tail -1
+  du -sh .lake/build .lake/packages/*/.lake/build 2>/dev/null || true
   start=$(date +%s)
   # A lean process that runs out of memory should be killed before the runner agent is, so that the partial build is still saved.
   # Run 45961027917 lost the runner after 53 minutes even with oom_score_adj, because the machine thrashed in swap before the kernel killed anything.
@@ -95,6 +108,8 @@ build)
   # A module whose lean process exited with code 137 was killed, most likely by the OOM killer: the next segments build it alone.
   awk '/^✖ \[[0-9]+\/[0-9]+\] Building / { m = $4; n = NR } /code 137/ && NR - n <= 3 && m != "" { print m; m = "" }' "../$OUT/build.log" > "../$OUT/killed.txt"
   cat "../$OUT/killed.txt" >> .lake/build/audit-killed.txt
+  df -h / | tail -1
+  du -sh .lake/build .lake/packages/*/.lake/build 2>/dev/null || true
   cd ..
   peak_one='' peak_sum=''
   if [ -f "$OUT/mem.txt" ]; then read -r peak_one peak_sum < "$OUT/mem.txt" || true; fi
