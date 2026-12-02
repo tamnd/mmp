@@ -127,7 +127,7 @@ Known (01.2):
 - $n\le3$: all lc pairs (Shokurov, Kawamata, KMM; Han-Liu 2209.13122 give a proof by ACC for 3-fold mlds) [P][U].
 - $n=4$: terminal (KMM), canonical (Fujino), $\kappa\ge2$ (Birkar), pseudo-effective lc (Moraga, Chen-Tsakanikas) [P][S]. The full case is claimed by OpenAI 056 and formalized in AxiomMath/MMP (C1).
 - With scaling and big boundary: BCHM 1.4.2 in all dimensions [P].
-- Every MMP with big boundary or big $K+\Delta$: $n\le5$ (HLZ 2509.01501), all $n$ claimed (Hashizume 2609.33679) [P].
+- Every MMP with big boundary or big $K+\Delta$: $n\le4$, and $n=5$ with $K+\Delta$ pseudo-effective (HLZ 2509.01501), all $n$ claimed (Hashizume 2609.33679) [P].
 
 **Special termination.** Every MMP for a dlt pair is an isomorphism near $\lfloor\Delta\rfloor$ after finitely many steps. This follows from T(n-1) (Fujino for dlt, Lazić-Moraga-Tsakanikas 2007.06458 for lc) [P][U]. So T(n-1) reduces T(n) to flips that avoid the reduced boundary.
 
