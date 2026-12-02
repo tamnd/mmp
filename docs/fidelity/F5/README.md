@@ -82,6 +82,22 @@ The round trip found one point: the conclusion of `ToricFlipExists` at c37fa4d a
 | `ToricTermination` | [Toric-Termination.md](Toric-Termination.md) | 2026-12-02 at c37fa4d | faithful with caveats: real coefficients, see Q-12 | no |
 | S39 `ToricMMP` | [S39-ToricMMP.md](S39-ToricMMP.md) | 2026-12-02 at c37fa4d | faithful with caveats: any rational `D`, not only `K` | no |
 
+## The statements S38, S47 and S58 of milestone S4
+
+The round trips of S38, S47 and S58 were made on 2026-12-02 at mmp-lean commit 26f7b2e (`26f7b2e1fcb12004128ea91594fde91eb06a6225`), one fresh model instance for each statement. Each instance read only a copy of the files of `MinimalModel/Statements` that its statement uses, with every docstring and every comment removed. The conventions of `Basic.lean` above apply to all three, except that S58 is over a perfect field of characteristic `p` and not over an algebraically closed field of characteristic zero. For these three, step 1 of "How to sign" reads the statement at commit 26f7b2e.
+
+All three read back as faithful with caveats. None found a defect that needs a change of the statement. The points for a person:
+
+1. S38 (`StrongSarkisov`): the round trip named Corti's program of untwistings, not He's Conjecture 3.2. Part (a) asks for an untwisting of each map that is not a square isomorphism, so it contains the Noether-Fano inequality: when `c ≥ 1/μ` and `K + μ⁻¹H` is nef, the map must be a square isomorphism.
+2. S47 (`BSemiampleness`): the base `X` need not be projective, and the statement uses Shokurov's moduli divisor `N`, where BFMT Theorem 1.5 is for the Hodge-theoretic moduli part (their Remark 6.30).
+3. S58 (`CharP3foldLcMMP`): the statement asks only that some program ends, and for `p = 5` the lc case may follow only from Hacon and Witaszek with HNT.
+
+| Statement | File | Round trip | Finding of the round trip | F5 |
+| --- | --- | --- | --- | --- |
+| S38 `StrongSarkisov` | [S38-StrongSarkisov.md](S38-StrongSarkisov.md) | 2026-12-02 at 26f7b2e | faithful with caveats: no degree, the Noether-Fano step in (a) | no |
+| S47 `BSemiampleness` | [S47-BSemiampleness.md](S47-BSemiampleness.md) | 2026-12-02 at 26f7b2e | faithful with caveats: the base need not be projective | no |
+| S58 `CharP3foldLcMMP` | [S58-CharP3foldLcMMP.md](S58-CharP3foldLcMMP.md) | 2026-12-02 at 26f7b2e | faithful with caveats: some program ends; `p = 5` | no |
+
 ## How to sign
 
 1. Read the file of the statement: the round trip, the docstring and the Lean statement at commit c20dd75. Read KM98 or the source paper where the checklist names it.
