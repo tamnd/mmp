@@ -1,4 +1,4 @@
-# Modules of AxiomMath/MMP that the OOM killer stopped in a parallel build (segments 6, 9 and 39 of the first chain of the audit build, and segments 3 and 4 of the second).
+# Modules of AxiomMath/MMP that the OOM killer stopped in a parallel build (segments 6, 9 and 39 of the first chain of the audit build, and segments 3, 4, 10 and 11 of the second).
 # scripts/audit-build.sh builds each one alone before the full build.
 StacksFrontier.AlgebraicGeometry.NestedCocycleTail.Basic
 StacksFrontier.AlgebraicGeometry.ProjInclusionDegreeSection.Basic
@@ -7,3 +7,6 @@ StacksFrontier.RingTheory.MilnorPatching.Relative
 StacksFrontier.AlgebraicGeometry.ProjectiveBundle.Completion.VectorBundle
 StacksFrontier.AlgebraicGeometry.ChartCocycleRigidity.DegreeSection
 StacksFrontier.CategoryTheory.Sites.Cohomology.Monoidal.ComplexesOfModules
+StacksFrontier.AlgebraicGeometry.RelativeProjLeftGradedTensorGlueChart
+StacksFrontier.AlgebraicGeometry.DeRham.KatzOdaCechProjection
+StacksFrontier.AlgebraicGeometry.DeRham.KatzOdaCechMulData
