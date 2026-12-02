@@ -262,6 +262,24 @@ The questions above stay open: on S07, whether KM98 Theorem 3.5 bounds the denom
 | S29 `HanLiuReduction` | [S29-HanLiuReduction.md](S29-HanLiuReduction.md) | 2026-12-02 at ef4c03f | matches with minor differences: projective varieties and extremal flips | no |
 | S46 `IitakaConj` | [S46-IitakaConj.md](S46-IitakaConj.md) | 2026-12-02 at ef4c03f | matches | no |
 
+## The statements S31, S34 and S37 of milestone S1
+
+The round trips of S31, S34 and S37 were made on 2026-12-02 at mmp-lean commit 29d8c84 (`29d8c841ff74b9fb8c6284a0666a6bc00a96b197`), one fresh model instance for each statement. The instance for S31 read only a copy of `Models.lean`, `BasicRelative.lean`, `Curves.lean` and `Basic.lean` of `MinimalModel/Statements`, the instance for S34 a copy of the same files and `LinearSystems.lean`, and the instance for S37 a copy of `Models.lean`, `Cones.lean`, `Curves.lean` and `Basic.lean`, with every docstring and every comment removed. The conventions of `Basic.lean` above apply to all three. For these three, step 1 of "How to sign" reads the statement at commit 29d8c84.
+
+S31 and S37 read back as matching with minor differences. S34 does not match: the round trip found a defect that needs a change of the statement. The points for a person:
+
+1. S31 (`BCHM`): the round trip read the statement as BCHM, J. Amer. Math. Soc. 23 (2010), Theorem 1.2, and checked that the comparison of the discrepancies in the models is not vacuous. It cites Definition 3.6.7 for the models, where the docstring cites 3.6.6; a person must check the number.
+2. S34 (`FinitenessOfModels`): the general ample divisor `A` is read with `IsVeryGeneral` on `RRSpace D`, the global sections of `𝒪_X(D)` on `X`. When this space has countably infinite dimension, as it has when `U` is affine of positive dimension and `π(X)` is not a point, each set of sections is very general, the empty set too, so the statement says nothing there. The Lean lemmas `isVeryGeneral_empty_of_basis` and `isVeryGeneral_of_basis` of `MinimalModel/Fidelity/BCHMModels.lean` prove this. The checks F2, F3 and F4 of S34 are recorded as no for this reason. A person must decide the fix, which this change does not make: restrict S34 to a projective `U`, or replace `IsVeryGeneral` on `RRSpace D` by a condition with content when the dimension is countably infinite, for example very general in a finite dimensional subspace that generates `𝒪_X(D)` over `U`.
+3. S37 (`FanoTypeMDS`): the round trip read the statement as BCHM Corollary 1.3.2, the absolute case, with the Mori dream spaces of Hu and Keel, Michigan Math. J. 48 (2000), Definition 1.10. It argued that dlt in place of klt is the same on a `ℚ`-factorial `X`. The docstring cites Corollary 1.3.1 of arXiv:math/0610203v2; a person must check the number.
+
+The questions above stay open: on S07, whether KM98 Theorem 3.5 bounds the denominator of `r` or of `r / a`; on S21, whether the source needs `ℚ`-factoriality; on S24, whether Corollary 3.2 of Han, Liu and Zhuang covers the case (c) of dimension 4 with `Δ` big and no hypothesis that `K + Δ` is pseudo-effective. S34 adds the question of point 2: which fix of the very general condition to make.
+
+| Statement | File | Round trip | Finding of the round trip | F5 |
+| --- | --- | --- | --- | --- |
+| S31 `BCHM` | [S31-BCHM.md](S31-BCHM.md) | 2026-12-02 at 29d8c84 | matches with minor differences: the global `∼_ℝ`; the number of the definition of the models | no |
+| S34 `FinitenessOfModels` | [S34-FinitenessOfModels.md](S34-FinitenessOfModels.md) | 2026-12-02 at 29d8c84 | does not match: `IsVeryGeneral` on `RRSpace D` is vacuous in countably infinite dimension | no |
+| S37 `FanoTypeMDS` | [S37-FanoTypeMDS.md](S37-FanoTypeMDS.md) | 2026-12-02 at 29d8c84 | matches with minor differences: dlt in place of klt; the absolute case | no |
+
 ## How to sign
 
 1. Read the file of the statement: the round trip, the docstring and the Lean statement at commit c20dd75. Read KM98 or the source paper where the checklist names it.

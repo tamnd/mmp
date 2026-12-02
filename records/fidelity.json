@@ -69,6 +69,17 @@
     },
     "pass": false
   },
+  "MinimalModel.BCHM": {
+    "class": "theorem",
+    "checks": {
+      "F1": true,
+      "F2": true,
+      "F3": true,
+      "F4": true,
+      "F5": false
+    },
+    "pass": false
+  },
   "MinimalModel.BSemiampleness": {
     "class": "claimed",
     "checks": {
@@ -149,6 +160,17 @@
     },
     "pass": false
   },
+  "MinimalModel.FanoTypeMDS": {
+    "class": "theorem",
+    "checks": {
+      "F1": true,
+      "F2": true,
+      "F3": false,
+      "F4": true,
+      "F5": false
+    },
+    "pass": false
+  },
   "MinimalModel.FiniteGenerationCanonical": {
     "class": "theorem",
     "checks": {
@@ -156,6 +178,17 @@
       "F2": true,
       "F3": true,
       "F4": true,
+      "F5": false
+    },
+    "pass": false
+  },
+  "MinimalModel.FinitenessOfModels": {
+    "class": "theorem",
+    "checks": {
+      "F1": true,
+      "F2": false,
+      "F3": false,
+      "F4": false,
       "F5": false
     },
     "pass": false
