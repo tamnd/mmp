@@ -4,6 +4,10 @@ Each release has a section. The newest release is first.
 
 ## Unreleased
 
+### Changed
+
+- The release script writes a short release note with a link to CHANGELOG.md when the section of the version is longer than 120000 characters. GitHub refuses a release body of more than 125000 characters. The script also pulls main just before it opens each release PR, so that a PR that merges while the script waits for a build does not make the release PR conflict.
+
 ## v0.0.21 - 2026-12-02
 
 ### Changed

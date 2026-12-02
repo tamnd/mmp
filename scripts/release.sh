@@ -52,14 +52,23 @@ EOF
 }
 
 # Print the section of the version in CHANGELOG.md.
+# GitHub refuses a release body of more than 125000 characters. For a longer section, print a short note with a link to CHANGELOG.md.
 notes() {
-  awk -v h="## $V - $DATE" '$0 == h {on = 1; next} on && /^## / {exit} on {print}' CHANGELOG.md
+  awk -v h="## $V - $DATE" '$0 == h {on = 1; next} on && /^## / {exit} on {print}' CHANGELOG.md > "$TMP/full.md"
+  if [ "$(wc -c < "$TMP/full.md")" -le 120000 ]; then
+    cat "$TMP/full.md"
+    return
+  fi
+  count=$(grep -c '^- ' "$TMP/full.md")
+  anchor=$(printf '%s' "$V - $DATE" | tr -d '.' | tr ' ' '-')
+  echo "This release has $count changes. The full list is in [CHANGELOG.md](https://github.com/$OWNER/$repo/blob/$V/CHANGELOG.md#$anchor). The list is too long for the release page."
 }
 
-# Open the release PR of the current repository, merge it, then tag the merge commit and make the release.
+# Open the release PR of the current repository, merge it, then tag the merge commit and make the release. Pull main first, because PRs can merge while the script waits for a build.
 release_repo() {
   repo=$1
   shift
+  git pull -q --ff-only
   git switch -q -c "release-$V"
   bump_changelog
   git add -A
