@@ -1,0 +1,13 @@
+name: e3-ajit-effective-nonvanishing
+experiment: E3
+question: Do the intersection numbers, the h^0 values, the fixed points and the singularities that Ajit states for the counterexamples to effective non-vanishing (arXiv:2610.09270 v2) agree with an independent computation?
+tool: python3
+node: MMRG60YPYS # NotEffectiveNonVanishing4, S57
+paper: arXiv:2610.09270v2
+code: lab/code/e3_ajit.py
+inputs:
+  max_m: 8
+  cubic_primes: [7, 13, 19]
+  quintic_primes: [11, 31]
+outputs: [checks.json, certificate.json, summary.md]
+notes: E3 runs in python3 with the standard library only, with no container and no network. Run it from the root of the repository with python3 -I lab/code/e3_ajit.py lab/specs/e3-ajit-effective-nonvanishing.yaml. The paper values are copied by hand into the code. The code does not read the paper source. mmp lab runs only E2, so mmp lab list shows this spec as one that it cannot run. The run checks numbers. It does not check the claim, and the claim parts stay proposed until a Lean check passes (spec 13.5).

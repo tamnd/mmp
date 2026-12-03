@@ -1,0 +1,428 @@
+{
+  "claim": "arXiv:2610.09270v2, Theorem 1",
+  "node": "MMRG60YPYS",
+  "statement": "MinimalModel.NotEffectiveNonVanishing4",
+  "hypotheses": [
+    "the holomorphic Lefschetz formula (3.4) for an automorphism of finite order of an abelian 4-fold with isolated fixed points",
+    "Riemann-Roch and the vanishing (3.2), and the isogeny formula (3.3), on an abelian 4-fold",
+    "Lemma 3.1, the descent of a linearized line bundle (Kempf)",
+    "the Reid-Tai criterion (3.5) and the index formula (3.6)",
+    "the geometry of Section 4.1: E^ρ = E[ϖ] has 3 points, A^ρ = F_3^4, dρ = ζ I_4 at each fixed point, and the fiber characters of Θ"
+  ],
+  "ring": "Z[ζ] is Z[x]/(x^2 + x + 1); an element a + bζ is the pair [a, b]",
+  "finite_data": {
+    "F": "F_3^4, 81 vectors",
+    "q": "t1^2 + t2^2 + t3^2 + t4^2 mod 3",
+    "W": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        1,
+        2
+      ],
+      [
+        0,
+        2,
+        2,
+        1
+      ],
+      [
+        1,
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        2,
+        0
+      ],
+      [
+        1,
+        2,
+        0,
+        2
+      ],
+      [
+        2,
+        0,
+        2,
+        2
+      ],
+      [
+        2,
+        1,
+        0,
+        1
+      ],
+      [
+        2,
+        2,
+        1,
+        0
+      ]
+    ],
+    "zero_coordinate_of_each_nonzero_vector_of_W": {
+      "0112": 1,
+      "0221": 1,
+      "1011": 2,
+      "1120": 4,
+      "1202": 3,
+      "2022": 2,
+      "2101": 3,
+      "2210": 4
+    },
+    "M": [
+      [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "1",
+          "0"
+        ],
+        [
+          "1",
+          "-1"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "-1",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "-1"
+        ]
+      ]
+    ],
+    "M_mod_varpi": [
+      [
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        2,
+        0,
+        0
+      ]
+    ],
+    "row_operations": [
+      [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      [
+        [
+          "-1",
+          "0"
+        ],
+        [
+          "-1",
+          "0"
+        ],
+        [
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      [
+        [
+          "-1",
+          "0"
+        ],
+        [
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "0"
+        ]
+      ]
+    ],
+    "row_operations_times_M": [
+      [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "-1"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "-1"
+        ]
+      ]
+    ],
+    "det_M": [
+      "0",
+      "-3"
+    ],
+    "norm_det_M": "9"
+  },
+  "identities": [
+    {
+      "lhs": "(1 - ζ)^2",
+      "rhs": "-3ζ",
+      "value": [
+        "0",
+        "-3"
+      ]
+    },
+    {
+      "lhs": "(1 - ζ)^4",
+      "rhs": "9ζ^2",
+      "value": [
+        "-9",
+        "-9"
+      ]
+    },
+    {
+      "lhs": "81 (1 - ζ)^-4",
+      "rhs": "9ζ",
+      "value": [
+        "0",
+        "9"
+      ]
+    },
+    {
+      "lhs": "81 (1 - ζ^2)^-4",
+      "rhs": "9ζ^2",
+      "value": [
+        "-9",
+        "-9"
+      ]
+    },
+    {
+      "lhs": "9ζ + 9ζ^2",
+      "rhs": "-9",
+      "value": [
+        "-9",
+        "0"
+      ]
+    }
+  ],
+  "hilbert_function": {
+    "m": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "h0_A_Lm": [
+      9,
+      144,
+      729,
+      2304,
+      5625,
+      11664,
+      21609,
+      36864
+    ],
+    "h0_X_mD": [
+      0,
+      45,
+      240,
+      765,
+      1872,
+      3885,
+      7200,
+      12285
+    ],
+    "formula": "3(m^4 - 1)"
+  },
+  "intersection_numbers": {
+    "L^4": 216,
+    "deg_pi": 3,
+    "D^4": 72
+  },
+  "singularity": {
+    "type": "1/3(1,1,1,1)",
+    "points": 81,
+    "ages": [
+      "4/3",
+      "8/3"
+    ],
+    "pseudo_reflections": [],
+    "terminal": true,
+    "index": 3
+  },
+  "lean": "decide for the data over F_3 (W, q, the image of M mod ϖ, the zero coordinates, the ages); ring_nf or decide in Z[x]/(x^2 + x + 1) for the identities and the row operations; norm_num for the Hilbert function and D^4. The hypotheses are named Props (spec 13.5). The statement of AJ3 combines them."
+}
