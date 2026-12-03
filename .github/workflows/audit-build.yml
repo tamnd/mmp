@@ -41,7 +41,7 @@ jobs:
           ref: ${{ env.AXIOM_COMMIT }}
           path: src
           persist-credentials: false
-      - name: free disk space and add swap
+      - name: free disk space
         run: scripts/audit-build.sh room
       - name: install elan
         run: |
@@ -63,6 +63,8 @@ jobs:
             src/.lake/packages/Stacks/.lake/build
           key: axiom-mmp-${{ env.AXIOM_COMMIT }}-${{ github.run_id }}
           restore-keys: axiom-mmp-${{ env.AXIOM_COMMIT }}-
+      - name: add swap
+        run: scripts/audit-build.sh swap
       - name: build
         id: build
         env:
@@ -70,11 +72,12 @@ jobs:
         run: scripts/audit-build.sh build 120
       # Segment 40 (run 46511496241) lost its cache: tar ran out of disk while it wrote the archive of about 6.5 GB, the action only warned, and the next step deleted the cache of segment 39.
       # So the build frees the swap file and the Mathlib downloads before the save, and the next step deletes the older caches only when the new one exists.
+      # The run that finishes the build saves no cache, so that a full disk cannot stop the records of A1, A2 and A4.
       - name: free disk space for the save
-        if: always() && steps.build.outcome == 'success'
+        if: always() && steps.build.outcome == 'success' && steps.build.outputs.done != 'true'
         run: scripts/audit-build.sh unroom
       - name: save the partial build
-        if: always() && steps.build.outcome == 'success'
+        if: always() && steps.build.outcome == 'success' && steps.build.outputs.done != 'true'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
@@ -82,7 +85,7 @@ jobs:
             src/.lake/packages/Stacks/.lake/build
           key: axiom-mmp-${{ env.AXIOM_COMMIT }}-${{ github.run_id }}
       - name: delete the older caches of the build
-        if: always() && steps.build.outcome == 'success'
+        if: always() && steps.build.outcome == 'success' && steps.build.outputs.done != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           KEEP: axiom-mmp-${{ env.AXIOM_COMMIT }}-${{ github.run_id }}

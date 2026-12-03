@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # The steps of the workflow audit-build: steps A1, A2 and A4 of spec 04.3 on AxiomMath/MMP.
 #
-#   audit-build.sh room            free disk space on the runner and add swap
+#   audit-build.sh room            free disk space on the runner
+#   audit-build.sh swap            add a swap file of 5 GB, after the restore of the partial build
 #   audit-build.sh build MINUTES   run lake build in src/ for at most MINUTES minutes
 #   audit-build.sh unroom          free the swap file and the Mathlib downloads before the save of the cache
 #   audit-build.sh record          after a full build: the hashes, the manifest, A2 and A4
@@ -19,22 +20,27 @@ room)
   df -h
   # Segment 14 (run 46863045871) lost its runner with no space left on the disk while it restored the partial build: the build of segment 13 filled the disk of 145 GB to 142 GB.
   # So this step removes more of the preinstalled tools, and the swap file is smaller: the scope of the build may use at most 4 GB of swap, so a swap file of 16 GB was mostly unused.
-  # The swap file goes on the second disk /mnt when there is one with room for it.
-  sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache /usr/local/share/boost /usr/share/swift \
-    /usr/lib/jvm /usr/local/lib/node_modules /opt/microsoft /opt/google /opt/az /opt/pipx /usr/share/miniconda /usr/local/julia* \
-    /usr/local/share/powershell /usr/local/share/chromium /usr/local/aws-cli /usr/local/aws-sam-cli /usr/lib/google-cloud-sdk /usr/share/kotlinc
-  sudo docker image prune --all --force >/dev/null 2>&1 || true
+  # Segment 18 (runs 46962456751 and 47028064778) lost its runner with no space left on the disk while it restored the partial build. The restore needs the archive of about 9.5 GB and the build of about 105 GB on the disk at the same time.
+  # So this step adds no swap file, and removes more tools. The step swap adds the swap file after the restore.
+  sudo rm -rf /usr/lib/firefox /usr/lib/llvm-* /usr/local/share/vcpkg /usr/share/gradle* /usr/share/apache-maven* /usr/local/n /opt/mssql-tools /usr/share/az_* \
+    /usr/local/lib/heroku /home/runner/.rustup /home/runner/.cargo /usr/local/share/edge_driver /usr/local/share/gecko_driver /usr/local/share/chromedriver*
+  sudo apt-get clean || true
   sudo swapoff -a || true
   sudo rm -f /mnt/swapfile /swapfile
+  df -h
+  free -g
+  ;;
+swap)
+  # The scope of the build may use at most 4 GB of swap, so a swap file of 5 GB is enough.
   swap=/swapfile2
-  if [ "$(stat -c %d /mnt 2>/dev/null)" != "$(stat -c %d /)" ] && [ "$(df -BG --output=avail /mnt 2>/dev/null | tail -1 | tr -dc 0-9)" -gt 12 ] 2>/dev/null; then
+  if [ "$(stat -c %d /mnt 2>/dev/null)" != "$(stat -c %d /)" ] && [ "$(df -BG --output=avail /mnt 2>/dev/null | tail -1 | tr -dc 0-9)" -gt 8 ] 2>/dev/null; then
     swap=/mnt/swapfile2
   fi
-  sudo fallocate -l 8G "$swap"
+  sudo fallocate -l 5G "$swap"
   sudo chmod 600 "$swap"
   sudo mkswap "$swap" >/dev/null
   sudo swapon "$swap"
-  df -h
+  df -h / | tail -1
   free -g
   ;;
 unroom)
