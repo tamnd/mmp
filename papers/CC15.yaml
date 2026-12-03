@@ -1,0 +1,20 @@
+id: T6-06
+key: CC15
+title: "Explicit birational geometry of 3-folds and 4-folds of general type, III"
+authors: [Jungkai A. Chen, Meng Chen]
+where: "Compositio Mathematica 151 (2015), no. 6, 1041-1082"
+year: 2015
+doi: "10.1112/S0010437X14007817"
+arxiv: "1302.0374"
+also: []
+read: { version: null, by: null, date: null, tag: P }
+tier: T6
+why: "vol >= 1/1680 for smooth projective 3-folds of general type (Corollary 5.2), the classification of the baskets with delta >= 13 (Theorem 5.1, Tables F and H); Part A of experiment E1"
+expert_status: accepted
+uses: []
+results: []
+lean_elsewhere: []
+lean_status: none
+code_licence: null
+handbook: { volume: 6, chapter: null }
+notes: "Row T6-06 of spec 07 also has Zhu, arXiv:0710.4409 (the case chi = 1). That paper has no record yet. Spec 07 gives the year 2014. The journal issue is of June 2015 and the article was online on 2014-12-30, so this record gives 2015. The title, the authors, the journal data and the DOI were checked against Crossref, and the arXiv data against the arXiv page: v1 of 2013-02-02, v2 withdrawn, v3 of 2013-09-30, v4 of 2014-09-02. Experiment E1 (the run lab/runs/2026-11-29-e1-baskets-d1e24aff) checks Theorem 5.1, Corollary 5.2 and Tables F and H of the v4 source. Its summary lists the rows of Tables F-1 and F-2 that it cannot match as printed: the types 14 and 50 of Table F-2 have a typo in the basket. Nobody has read the paper for the project as the reader role. The read tag is the tag of the row in spec 07."

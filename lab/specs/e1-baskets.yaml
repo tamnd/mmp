@@ -1,0 +1,14 @@
+name: e1-baskets
+experiment: E1
+question: Does an independent basket search with exact arithmetic give the baskets of Chen and Chen with delta >= 13 and vol >= 1/1680 (arXiv:1302.0374 v4), and the counts of Section 3 of Bie, Du and Yu for 1/1680 <= vol < 1/420 (arXiv:2611.12786 v1)?
+tool: python3
+node: null # the map has no node for the volume bounds yet; the claim arXiv-2611-12786 has node null
+paper: arXiv:2611.12786v1
+code: lab/code/e1_baskets.py
+inputs:
+  chi_a_full: [0, 9]
+  chi_a_level12: [8, 60]
+  chi_b: [2, 3]
+  bdy_bundle_sha256: 71f970392c25b69c4434b2d13d099b57e293429a3a325e563e07311793ea6c27
+outputs: [checks.json, certificate.json, summary.md]
+notes: E1 runs in python3 with the standard library only, with no container and no network. Run it from the root of the repository with python3 -I lab/code/e1_baskets.py -bdy arithmetic_bundle.json lab/specs/e1-baskets.yaml, where arithmetic_bundle.json is the ancillary file of arXiv:2611.12786 v1. The run reads that file as JSON data only and runs no code from it. Without -bdy the run makes the same lists and does not compare them with the bundle. Part A also checks arXiv:1302.0374 v4 (CC15). The values of Tables F and H of CC15 are copied from the source into the code. chi_a_full and chi_a_level12 are ranges of chi (first and last). mmp lab runs only E2, so mmp lab list shows this spec as one that it cannot run. The run checks numbers. It does not check the claim, and the claim parts stay proposed until a Lean check passes (spec 13.5).
