@@ -4,8 +4,11 @@ Each release has a section. The newest release is first.
 
 ## Unreleased
 
+## v0.0.22 - 2026-12-03
+
 ### Changed
 
+- `records/lean.json` is the record of the build of mmp-lean v0.0.22 at commit a0c6224.
 - The workflow audit-build adds the swap file after the restore of the partial build, and the file is 5 GB, not 8 GB. The step room removes more preinstalled tools. Segment 18 (runs 46962456751 and 47028064778) lost its runner with no space left on the disk during the restore, because the archive of about 9.5 GB, the build of about 105 GB and the swap file were on the disk at the same time. The run that finishes the build saves no cache, so that a full disk cannot stop the records of A1, A2 and A4.
 - `claims/arXiv-2609-33679.yaml` (Hashizume) has the first R1 report. The part HASH1 is done, with the Lean name `MinimalModel.exists_len_le_of_finite_branching` of `MinimalModel/Routes/R1Claims/HashizumeBound.lean` (tamnd/mmp-lean#231). The field result says what is checked and what is not: termination and the finite branching are hypotheses, so the check does not prove Theorem 1.1 or S25. The notes give the rows Q0 to Q10 of spec 14.1 for the check. Q1 and Q2 are yes. Q0 and Q3 are not run, because `records/lean.json` and `records/replay.json` are of a commit before the file. Q5 and Q6 are open. Q10 is not run, because no letter is sent. No person accepted the part.
 - `claims/arXiv-2610-09270.yaml` (Ajit) marks the parts AJ1 and AJ2 done. `MinimalModel/Fidelity/Ajit.lean` of mmp-lean (tamnd/mmp-lean#119) checks their arithmetic. The field result of each part says what is checked and what is not. No person accepted the parts. AJ3 stays open, with an estimate of 600 to 1200 lines. Before, the record said that nothing was checked.
