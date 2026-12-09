@@ -60,7 +60,7 @@ ROWS = {
     "T1-15": [(M + "IsContraction", D), (M + "IsFlip", D), (M + "HasLogResolution", D)],
     "T1-16": [(M + "HasLogResolution", D)],
     "T3-01": [(M + "Surface.inter", D), (M + "SurfaceRiemannRoch", S), (M + "SurfaceIntersectionForm", S)],
-    "T3-02": [],
+    "T3-02": [(M + "HodgeIndexTheorem", S)],
     "T3-03": [(M + "Castelnuovo", S)],
     "T3-04": [(M + "SurfaceConeTheorem", S)],
     "T3-05": [(M + "SurfaceMMP", S)],
@@ -75,7 +75,6 @@ ROWS = {
 # The objects of the column "What it gives" that have no Lean name yet.
 MISSING = {
     "T1-11": "the volume vol has no Lean definition",
-    "T3-02": "the Hodge index theorem has no Lean statement",
     "T3-06": "Zariski decomposition has no Lean statement",
     "T3-07": "Artin's contractibility criterion has no Lean statement",
     "T3-10": "S12 and S13 are stated in characteristic 0 only",
