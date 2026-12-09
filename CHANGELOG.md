@@ -7,6 +7,7 @@ Each release has a section. The newest release is first.
 ### Changed
 
 - The workflow audit-build clones the packages, restores the partial build and only then unpacks the Mathlib cache, so that the archive of the restore and the Mathlib build are not on the disk at the same time. The step room removes more preinstalled tools and the Docker images, and prints the largest directories that are left. The step swap adds no swap file when less than 20 GB are free. A new input `minutes` sets the length of the build of one run. Segment 18 (runs 46962456751, 47028064778 and 47036577264) lost its runner three times with no space left on the disk during the restore of the build of about 106 GB.
+- `claims/arXiv-2610-09270.yaml` (Ajit) has the R1 report of the parts AJ1 and AJ2, the Ajit check for S57 (experiment E3). The notes give the credit line of spec 14.2 and the rows Q0 to Q10 of spec 14.1 for the Lean check of tamnd/mmp-lean#119. Q0 to Q3 are yes: `records/lean.json` is of commit a0c6224, which has the file, the build runs 46672070135 and 47033597761 passed, the two theorems use only the standard axioms, and the trust run 46911797215 at commit 81f24d9 checked the file with leanchecker, lean4lean and nanoda. Q4, Q6 and Q9 are n/a. Q5 is open. Q7, Q8 and Q10 are not run, because no person has read the proof and no letter is sent. No person accepted the parts.
 
 ## v0.0.22 - 2026-12-03
 
