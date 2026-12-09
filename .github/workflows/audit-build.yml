@@ -12,6 +12,9 @@ on:
       max_segments:
         description: the chain stops after this run number
         default: "20"
+      minutes:
+        description: the minutes of lake build in this run; the next runs of the chain use 120
+        default: "120"
 
 permissions:
   contents: read
@@ -48,12 +51,14 @@ jobs:
           curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
           sh elan-init.sh -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: get the Mathlib cache
+      # Segment 18 (runs 46962456751, 47028064778 and 47036577264) lost its runner with no space left on the disk during the restore.
+      # The restore needs the archive of about 9.5 GB and the build of about 106 GB on the disk at the same time, and the Mathlib build of 6.7 GB was already there.
+      # So the packages are cloned first, the partial build is restored, and only then the Mathlib cache is unpacked. The archive is gone by then.
+      - name: get the packages
         working-directory: src
-        # The downloads are unpacked into .lake/packages, so they are removed to leave room for the partial build.
         run: |
-          lake exe cache get
-          rm -rf "$HOME/.cache/mathlib"
+          lake env true
+          ls .lake/packages
           df -h / | tail -1
       - name: restore the partial build
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -63,13 +68,22 @@ jobs:
             src/.lake/packages/Stacks/.lake/build
           key: axiom-mmp-${{ env.AXIOM_COMMIT }}-${{ github.run_id }}
           restore-keys: axiom-mmp-${{ env.AXIOM_COMMIT }}-
+      - name: get the Mathlib cache
+        working-directory: src
+        # The downloads are unpacked into .lake/packages, so they are removed to leave room for the build.
+        run: |
+          df -h / | tail -1
+          lake exe cache get
+          rm -rf "$HOME/.cache/mathlib"
+          df -h / | tail -1
       - name: add swap
         run: scripts/audit-build.sh swap
       - name: build
         id: build
         env:
           SEGMENT: ${{ inputs.segment }}
-        run: scripts/audit-build.sh build 120
+          MINUTES: ${{ inputs.minutes }}
+        run: scripts/audit-build.sh build "$MINUTES"
       # Segment 40 (run 46511496241) lost its cache: tar ran out of disk while it wrote the archive of about 6.5 GB, the action only warned, and the next step deleted the cache of segment 39.
       # So the build frees the swap file and the Mathlib downloads before the save, and the next step deletes the older caches only when the new one exists.
       # The run that finishes the build saves no cache, so that a full disk cannot stop the records of A1, A2 and A4.

@@ -4,6 +4,10 @@ Each release has a section. The newest release is first.
 
 ## Unreleased
 
+### Changed
+
+- The workflow audit-build clones the packages, restores the partial build and only then unpacks the Mathlib cache, so that the archive of the restore and the Mathlib build are not on the disk at the same time. The step room removes more preinstalled tools and the Docker images, and prints the largest directories that are left. The step swap adds no swap file when less than 20 GB are free. A new input `minutes` sets the length of the build of one run. Segment 18 (runs 46962456751, 47028064778 and 47036577264) lost its runner three times with no space left on the disk during the restore of the build of about 106 GB.
+
 ## v0.0.22 - 2026-12-03
 
 ### Changed
