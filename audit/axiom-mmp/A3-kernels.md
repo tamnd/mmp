@@ -19,7 +19,9 @@ The `lean4lean` of the toolchain cannot read the `.olean` files of v4.35.0 direc
 
 ## The workflow
 
-The workflow `audit-kernels` of this repository (`.github/workflows/audit-kernels.yml` and `scripts/audit-kernels.sh`) runs on the standard runners of GitHub, with 4 cores, 16 GB of memory and 16 GB of swap. A person starts it by hand after the last run of `audit-build`. Every job first restores the build of A1 from the cache of `audit-build`, gets the Mathlib cache, compares every file with the hashes of A1 in `A1-olean.sha256` when that file is in the checkout, and stops when `lake build --no-build MMP` says that a module still needs a build.
+The workflow `audit-kernels` of this repository (`.github/workflows/audit-kernels.yml` and `scripts/audit-kernels.sh`) runs on the standard runners of GitHub, with 4 cores, 16 GB of memory and 16 GB of swap. A person starts it by hand after the last run of `audit-build`. The jobs `replay` and `export` first restore the build of A1 from the newest cache of `audit-build`, then get the Mathlib cache (in this order, as in `audit-build`, because the archive of the restore and the Mathlib build do not fit on the disk at the same time), compare every file with the hashes of A1 in `A1-olean.sha256` when that file is in the checkout, and stop when `lake build --no-build MMP` says that a module still needs a build.
+
+The run of `audit-build` that finishes the build does two things for this step after it uploads the records of A1, A2 and A4. It runs the job `export` below on its own build and uploads the export as the artifact `audit-a3-export`, with the log in `audit-records`. Then it tries to save the full build in the cache. With the input `export_run` set to the number of that run, the job `kernel` checks its export, and the job `export` does not run, so the kernels do not need the cache. With the input `replay` set to `no`, the job `replay` does not run.
 
 1. **The replay** (job `replay`). Each module of AxiomMath/MMP and AxiomMath/Stacks in the build is replayed with `replayFromImports` of `leanchecker`: the module's `.olean`, `.olean.server` and `.olean.private` are read, its imports are loaded, and each of its constants is added again with the kernel. `A3/replay.lean` calls that function once for each module of a list, because `leanchecker M` checks every module whose name starts with `M`, and a module such as `StacksFrontier` would then check all of StacksFrontier again. The modules are split into 24 shards, and each shard into 2 processes. Each module gives a line `ok`, `FAIL` or `left` (not reached in 300 minutes) in `replay-SHARD-PROCESS.log`.
 2. **The export** (job `export`). `leanexport MMP --` with the seven theorems of A2 writes the theorems and every constant that they use, down to the prelude, Mathlib and AxiomMath/Stacks included. The log has the size and the sha256 of the export.
@@ -32,8 +34,16 @@ The workflow `audit-kernels` of this repository (`.github/workflows/audit-kernel
 - `lean4lean` follows the design of the C++ kernel, so it can share a bug of that design. nanoda is the independent check.
 - The cache of `audit-build` holds the build for 7 days after its last use, so the workflow must run within 7 days of the last run of the chain, or the build of A1 must be made again.
 
+## The state on 2026-12-09
+
+- Segments 1 to 17 of `audit-build` (runs 46581363601 to 46935223303, 2026-12-01 and 2026-12-02) built 26,173 modules of AxiomMath/MMP and AxiomMath/Stacks: the union of the lines `Built` of their logs, the artifacts `audit-segment-N`. The import graph of the sources at the pinned commits has 27,731 modules under `import MMP` (2,269 of MMP, 25,016 of StacksFrontier and 446 of StacksCore), so 1,558 were left: 1,227 of MMP and 331 of StacksFrontier. This count reads the `import` lines of the sources and is an estimate; the log of `lake build` is the record.
+- At the end of segment 17 the build was 8.8 GB of MMP and 97 GB of AxiomMath/Stacks, besides 6.7 GB of Mathlib, and the disk of 145 GB had 5.5 GB free (log of run 46935223303). The cache of that build is about 9 GB.
+- Segment 18 lost its runner three times (runs 46962456751, 47028064778 and 47036577264) with `No space left on device` during the restore of the build, before the change of #117. Run 48292404211 of 2026-12-09, with the order of #117 and 270 minutes of build, restored the build and is building.
+- The run that finishes the build saved no cache before this change, and the jobs of `audit-kernels` take the newest cache of `audit-build`. So they would have restored the build of the last segment that saved one, and stopped at `lake build --no-build MMP`.
+- The restore of the full build in each job of the replay needs the archive and the build on the disk at the same time, about 10 GB more than the restore of segment 18. It is not known yet whether that fits on the standard runner. If it does not, the replay needs a machine with more disk, such as the large runner of spec 09.4, which is not set up; that is a decision for the owner. The kernels do not need it: they check the export.
+
 ## What is left
 
-1. The last run of the chain of `audit-build`.
-2. A run of `audit-kernels`, and the logs in `A3/`.
+1. The last run of the chain of `audit-build`, with the export and, if the disk allows, the cache of the full build. If run 48292404211 finishes the build, it does so with the workflow of before this change, so one more run from the cache of segment 17 gives the export and the cache.
+2. A run of `audit-kernels` with `export_run` set to that run, and the logs in `A3/`. If the full build is in the cache, the same run does the replay; if not, `replay` set to `no`, and the replay waits for a machine with more disk.
 3. If a job of the replay stops at its limit of time, a second run with more shards. If a kernel stops at its limit of time or of memory, this file records the time, the memory and the point where it stopped.
