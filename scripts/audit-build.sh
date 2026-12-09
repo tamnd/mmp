@@ -24,14 +24,29 @@ room)
   # So this step adds no swap file, and removes more tools. The step swap adds the swap file after the restore.
   sudo rm -rf /usr/lib/firefox /usr/lib/llvm-* /usr/local/share/vcpkg /usr/share/gradle* /usr/share/apache-maven* /usr/local/n /opt/mssql-tools /usr/share/az_* \
     /usr/local/lib/heroku /home/runner/.rustup /home/runner/.cargo /usr/local/share/edge_driver /usr/local/share/gecko_driver /usr/local/share/chromedriver*
+  # Segment 18 lost its runner three times during the restore, with 23 GB in use after the lines above. So the step also removes the other large tools of the runner image that the workflow does not use, and the Docker images.
+  sudo rm -rf /usr/local/lib/android /opt/hostedtoolcache /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/share/swift /usr/local/share/powershell \
+    /usr/local/julia* /opt/az /opt/microsoft /opt/google /usr/local/aws-cli /usr/local/aws-sam-cli /usr/local/share/chromium /usr/lib/jvm \
+    /usr/lib/google-cloud-sdk /usr/share/miniconda /opt/pipx /usr/local/lib/node_modules /usr/lib/mono /usr/share/kotlinc /usr/local/bin/minikube
+  if command -v docker >/dev/null; then sudo docker system prune -af >/dev/null 2>&1 || true; fi
   sudo apt-get clean || true
   sudo swapoff -a || true
   sudo rm -f /mnt/swapfile /swapfile
   df -h
   free -g
+  # The largest directories that are left, for the next change of this step.
+  sudo du -xh --max-depth=3 / 2>/dev/null | sort -h | tail -n 25 || true
   ;;
 swap)
   # The scope of the build may use at most 4 GB of swap, so a swap file of 5 GB is enough.
+  # The build of the last segments is about 106 GB. A swap file on a disk with less than 20 GB free leaves no room for the build, so then the step adds none.
+  avail=$(df -BG --output=avail / | tail -1 | tr -dc 0-9)
+  if [ "$avail" -lt 20 ]; then
+    echo "only ${avail} GB free, so no swap file"
+    df -h / | tail -1
+    free -g
+    exit 0
+  fi
   swap=/swapfile2
   if [ "$(stat -c %d /mnt 2>/dev/null)" != "$(stat -c %d /)" ] && [ "$(df -BG --output=avail /mnt 2>/dev/null | tail -1 | tr -dc 0-9)" -gt 8 ] 2>/dev/null; then
     swap=/mnt/swapfile2
