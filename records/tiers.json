@@ -1,0 +1,463 @@
+{
+  "spec": "docs/spec/07-corpus.md, sections 7.2 and 7.4",
+  "formalization": {
+    "repository": "https://github.com/tamnd/mmp-lean",
+    "commit": "6231285d1926eaebdc9ce35f1036dc8fe4ba337a",
+    "file": "formalization.yaml"
+  },
+  "lean": {
+    "file": "records/lean.json",
+    "commit": "a0c62247b74799d2d1964b4daa9aae5c3cc3a135"
+  },
+  "tiers": {
+    "T1": {
+      "rows": 16,
+      "counts": {
+        "proved": 0,
+        "proved-ext": 0,
+        "proved-mod": 0,
+        "defined": 13,
+        "stated": 1,
+        "open": 1,
+        "claimed": 0,
+        "unstated": 1
+      },
+      "list": [
+        {
+          "id": "T1-01",
+          "work": "schemes, morphisms of finite type, separated and proper morphisms",
+          "status": "defined",
+          "names": [
+            {
+              "name": "MinimalModel.IsVariety",
+              "role": "definition",
+              "status": "defined",
+              "from": "records/lean.json"
+            }
+          ]
+        },
+        {
+          "id": "T1-02",
+          "work": "normal schemes, Serre's criterion $R_1 + S_2$, discrete valuations at codimension one points",
+          "status": "defined",
+          "names": [
+            {
+              "name": "MinimalModel.NormalVariety",
+              "role": "definition",
+              "status": "defined",
+              "from": "records/lean.json"
+            },
+            {
+              "name": "MinimalModel.PrimeDivisor",
+              "role": "definition",
+              "status": "defined",
+              "from": "records/lean.json"
+            },
+            {
+              "name": "MinimalModel.ordAt",
+              "role": "definition",
+              "status": "defined",
+              "from": "records/lean.json"
+            }
+          ]
+        },
+        {
+          "id": "T1-03",
+          "work": "Weil divisors, principal divisors, linear equivalence; $\\mathbb{Q}$- and $\\mathbb{R}$-divisors",
+          "status": "defined",
+          "names": [
+            {
+              "name": "MinimalModel.Divisor",
+              "role": "definition",
+              "status": "defined",
+              "from": "records/lean.json"
+            },
+            {
+              "name": "MinimalModel.RLinEquiv",
+              "role": "definition",
+              "status": "defined",
+              "from": "records/lean.json"
+            }
+          ]
+        },
+        {
+          "id": "T1-04",
+          "work": "Cartier divisors, $\\mathbb{Q}$-Cartier and $\\mathbb{R}$-Cartier divisors, $\\mathbb{Q}$-factoriality",
+          "status": "defined",
+          "names": [
+            {
+              "name": "MinimalModel.IsQCartier",
+              "role": "definition",
+              "status": "defined",
+              "from": "records/lean.json"
+            },
+            {
+              "name": "MinimalModel.IsRCartier",
+              "role": "definition",
+              "status": "defined",
+              "from": "records/lean.json"
+            },
+            {
+              "name": "MinimalModel.IsQFactorial",
+              "role": "definition",
+              "status": "defined",
+              "from": "records/lean.json"
+            }
+          ]
+        },
+        {
+          "id": "T1-05",
+          "work": "the canonical divisor of a normal variety; reflexive sheaves $\\mathcal{O}_X(D)$",
+          "status": "defined",
+          "names": [
+            {
+              "name": "MinimalModel.CanonicalDivisor",
+              "role": "definition",
+              "status": "defined",
+              "from": "records/lean.json"
+            }
+          ]
+        },
+        {
+          "id": "T1-06",
+          "work": "line bundles, the Picard group, pullback of Cartier divisors",
+          "status": "defined",
+          "names": [
+            {
+              "name": "MinimalModel.Surface.IsCurveContraction.pullback",
+              "role": "definition",
+              "status": "defined",
+              "from": "formalization.yaml"
+            }
+          ]
+        },
+        {
+          "id": "T1-07",
+          "work": "intersection numbers by Euler characteristics (Snapper; Kleiman 1966)",
+          "status": "defined",
+          "names": [
+            {
+              "name": "MinimalModel.planeIntersectionData",
+              "role": "definition",
+              "status": "defined",
+              "from": "records/lean.json"
+            }
+          ]
+        },
+        {
+          "id": "T1-08",
+          "work": "$N^1(X)$, $N_1(X)$, the theorem of the base",
+          "status": "defined",
+          "names": [
+            {
+              "name": "MinimalModel.IntersectionData.N₁",
+              "role": "definition",
+              "status": "defined",
+              "from": "records/lean.json"
+            },
+            {
+              "name": "MinimalModel.IntersectionData.finiteDim",
+              "role": "definition",
+              "status": "defined",
+              "from": "records/lean.json"
+            }
+          ]
+        },
+        {
+          "id": "T1-09",
+          "work": "the closed cone of curves $\\overline{NE}(X)$",
+          "status": "defined",
+          "names": [
+            {
+              "name": "MinimalModel.IntersectionData.coneOfCurves",
+              "role": "definition",
+              "status": "defined",
+              "from": "records/lean.json"
+            }
+          ]
+        },
+        {
+          "id": "T1-10",
+          "work": "ample, very ample, nef; Kleiman's criterion; Nakai-Moishezon",
+          "status": "stated",
+          "names": [
+            {
+              "name": "MinimalModel.IsAmple",
+              "role": "definition",
+              "status": "defined",
+              "from": "records/lean.json"
+            },
+            {
+              "name": "MinimalModel.IsNef",
+              "role": "definition",
+              "status": "defined",
+              "from": "records/lean.json"
+            },
+            {
+              "name": "MinimalModel.KleimanCriterion",
+              "role": "statement",
+              "status": "stated",
+              "from": "formalization.yaml"
+            }
+          ]
+        },
+        {
+          "id": "T1-11",
+          "work": "big and pseudo-effective divisors, Kodaira's lemma, the volume",
+          "status": "unstated",
+          "names": [
+            {
+              "name": "MinimalModel.IsBig",
+              "role": "definition",
+              "status": "defined",
+              "from": "records/lean.json"
+            },
+            {
+              "name": "MinimalModel.IsPseudoEffective",
+              "role": "definition",
+              "status": "defined",
+              "from": "records/lean.json"
+            }
+          ],
+          "missing": "the volume vol has no Lean definition"
+        },
+        {
+          "id": "T1-12",
+          "work": "section rings, Iitaka dimension, Iitaka fibration",
+          "status": "open",
+          "names": [
+            {
+              "name": "MinimalModel.iitakaDim",
+              "role": "definition",
+              "status": "defined",
+              "from": "records/lean.json"
+            },
+            {
+              "name": "MinimalModel.IitakaConj",
+              "role": "statement",
+              "status": "open",
+              "from": "formalization.yaml"
+            }
+          ]
+        },
+        {
+          "id": "T1-13",
+          "work": "Nakayama's $\\sigma$-decomposition and $\\kappa_\\sigma$ (Nakayama, MSJ Memoirs 14, 2004)",
+          "status": "defined",
+          "names": [
+            {
+              "name": "MinimalModel.numericalDim",
+              "role": "definition",
+              "status": "defined",
+              "from": "records/lean.json"
+            }
+          ]
+        },
+        {
+          "id": "T1-14",
+          "work": "coherent cohomology, Serre vanishing, Serre duality",
+          "status": "defined",
+          "names": [
+            {
+              "name": "MinimalModel.divisorialSheaf",
+              "role": "definition",
+              "status": "defined",
+              "from": "records/lean.json"
+            },
+            {
+              "name": "MinimalModel.HigherDirectImagesVanish",
+              "role": "definition",
+              "status": "defined",
+              "from": "records/lean.json"
+            }
+          ]
+        },
+        {
+          "id": "T1-15",
+          "work": "blow-ups and birational maps of varieties",
+          "status": "defined",
+          "names": [
+            {
+              "name": "MinimalModel.IsContraction",
+              "role": "definition",
+              "status": "defined",
+              "from": "records/lean.json"
+            },
+            {
+              "name": "MinimalModel.IsFlip",
+              "role": "definition",
+              "status": "defined",
+              "from": "records/lean.json"
+            },
+            {
+              "name": "MinimalModel.HasLogResolution",
+              "role": "definition",
+              "status": "defined",
+              "from": "records/lean.json"
+            }
+          ]
+        },
+        {
+          "id": "T1-16",
+          "work": "resolution of singularities in char 0 (Hironaka 1964; Kollár, Annals Studies 166)",
+          "status": "defined",
+          "names": [
+            {
+              "name": "MinimalModel.HasLogResolution",
+              "role": "definition",
+              "status": "defined",
+              "from": "records/lean.json"
+            }
+          ]
+        }
+      ]
+    },
+    "T3": {
+      "rows": 12,
+      "counts": {
+        "proved": 0,
+        "proved-ext": 0,
+        "proved-mod": 0,
+        "defined": 0,
+        "stated": 6,
+        "open": 0,
+        "claimed": 0,
+        "unstated": 6
+      },
+      "list": [
+        {
+          "id": "T3-01",
+          "work": "the intersection form on a smooth projective surface, Riemann-Roch, the adjunction formula",
+          "status": "stated",
+          "names": [
+            {
+              "name": "MinimalModel.Surface.inter",
+              "role": "definition",
+              "status": "defined",
+              "from": "formalization.yaml"
+            },
+            {
+              "name": "MinimalModel.SurfaceRiemannRoch",
+              "role": "statement",
+              "status": "stated",
+              "from": "formalization.yaml"
+            },
+            {
+              "name": "MinimalModel.SurfaceIntersectionForm",
+              "role": "statement",
+              "status": "stated",
+              "from": "formalization.yaml"
+            }
+          ]
+        },
+        {
+          "id": "T3-02",
+          "work": "the Hodge index theorem",
+          "status": "unstated",
+          "names": [],
+          "missing": "the Hodge index theorem has no Lean statement"
+        },
+        {
+          "id": "T3-03",
+          "work": "Castelnuovo's contraction criterion",
+          "status": "stated",
+          "names": [
+            {
+              "name": "MinimalModel.Castelnuovo",
+              "role": "statement",
+              "status": "stated",
+              "from": "formalization.yaml"
+            }
+          ]
+        },
+        {
+          "id": "T3-04",
+          "work": "the cone theorem for smooth surfaces (Mori; Kollár's exercises)",
+          "status": "stated",
+          "names": [
+            {
+              "name": "MinimalModel.SurfaceConeTheorem",
+              "role": "statement",
+              "status": "stated",
+              "from": "formalization.yaml"
+            }
+          ]
+        },
+        {
+          "id": "T3-05",
+          "work": "minimal models of smooth surfaces, ruled surfaces, $\\mathbb{P}^2$",
+          "status": "stated",
+          "names": [
+            {
+              "name": "MinimalModel.SurfaceMMP",
+              "role": "statement",
+              "status": "stated",
+              "from": "formalization.yaml"
+            }
+          ]
+        },
+        {
+          "id": "T3-06",
+          "work": "Zariski decomposition (Zariski 1962; Fujita)",
+          "status": "unstated",
+          "names": [],
+          "missing": "Zariski decomposition has no Lean statement"
+        },
+        {
+          "id": "T3-07",
+          "work": "Artin's contractibility criterion; rational and elliptic surface singularities",
+          "status": "unstated",
+          "names": [],
+          "missing": "Artin's contractibility criterion has no Lean statement"
+        },
+        {
+          "id": "T3-08",
+          "work": "Fujino, \"Minimal model theory for log surfaces\", Publ. RIMS 48 (2012)",
+          "status": "stated",
+          "names": [
+            {
+              "name": "MinimalModel.LcSurfaceMMP",
+              "role": "statement",
+              "status": "stated",
+              "from": "formalization.yaml"
+            }
+          ]
+        },
+        {
+          "id": "T3-09",
+          "work": "abundance for surfaces (Enriques-Kodaira classification; Fujino for lc)",
+          "status": "stated",
+          "names": [
+            {
+              "name": "MinimalModel.SurfaceAbundance",
+              "role": "statement",
+              "status": "stated",
+              "from": "formalization.yaml"
+            }
+          ]
+        },
+        {
+          "id": "T3-10",
+          "work": "Tanaka, the MMP for excellent surfaces in all characteristics (2014 to 2018)",
+          "status": "unstated",
+          "names": [],
+          "missing": "S12 and S13 are stated in characteristic 0 only"
+        },
+        {
+          "id": "T3-11",
+          "work": "Enokizono and Moriyama, arXiv:2609.12478",
+          "status": "unstated",
+          "names": [],
+          "missing": "abundance for log surfaces without Q-factoriality or lc has no Lean statement"
+        },
+        {
+          "id": "T3-12",
+          "work": "Alexeev and Liu, arXiv:1612.09116, 1803.09582",
+          "status": "unstated",
+          "names": [],
+          "missing": "the volumes of lc surfaces have no Lean statement"
+        }
+      ]
+    }
+  }
+}
