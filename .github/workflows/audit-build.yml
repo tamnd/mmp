@@ -2,7 +2,7 @@ name: audit build
 
 # Steps A1, A2 and A4 of spec 04.3 on AxiomMath/MMP at the pinned commit. A1 is a clean build with the time, the memory, lake-manifest.json and the hash of every .olean. A2 is #print axioms on the seven theorems of audit/axiom-mmp/A2.lean. A4 is the definition index of audit/axiom-mmp/A4.lean.
 #
-# The build is longer than one job of 6 hours on a standard runner. So each run builds for at most 120 minutes, saves the partial build in the cache, and starts the next run with the next segment number. The run that finishes the build writes the records of A1, A2 and A4 as the artifact audit-records. A person starts the first run by hand.
+# The build is longer than one job of 6 hours on a standard runner. So each run builds for at most 120 minutes, saves the partial build in the cache, and starts the next run with the next segment number. The run that finishes the build writes the records of A1, A2 and A4 as the artifact audit-records, the export of the theorems of A2 for step A3 as the artifact audit-a3-export, and then tries to save the full build in the cache for the replay of A3. A person starts the first run by hand.
 on:
   workflow_dispatch:
     inputs:
@@ -86,7 +86,7 @@ jobs:
         run: scripts/audit-build.sh build "$MINUTES"
       # Segment 40 (run 46511496241) lost its cache: tar ran out of disk while it wrote the archive of about 6.5 GB, the action only warned, and the next step deleted the cache of segment 39.
       # So the build frees the swap file and the Mathlib downloads before the save, and the next step deletes the older caches only when the new one exists.
-      # The run that finishes the build saves no cache, so that a full disk cannot stop the records of A1, A2 and A4.
+      # The run that finishes the build saves its cache only after the records of A1, A2 and A4 are uploaded, so that a full disk cannot stop them.
       - name: free disk space for the save
         if: always() && steps.build.outcome == 'success' && steps.build.outputs.done != 'true'
         run: scripts/audit-build.sh unroom
@@ -116,6 +116,21 @@ jobs:
       - name: write the records of A1, A2 and A4
         if: steps.build.outputs.done == 'true'
         run: scripts/audit-build.sh record
+      # The job kernel of audit-kernels (step A3) checks this export, so it does not need the build in the cache: the run that finishes the build saves no cache.
+      # The log goes to out/A3/ and so into the artifact audit-records.
+      - name: export the theorems of A2 for step A3
+        id: export
+        if: steps.build.outputs.done == 'true'
+        continue-on-error: true
+        timeout-minutes: 60
+        run: scripts/audit-kernels.sh export
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.build.outputs.done == 'true' && steps.export.outcome == 'success'
+        with:
+          name: audit-a3-export
+          path: ${{ runner.temp }}/export.ndjson.zst
+          compression-level: 0
+          retention-days: 90
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
@@ -133,6 +148,24 @@ jobs:
           name: audit-records
           path: out/
           retention-days: 90
+      # The replay of step A3 needs the full build. The records are uploaded by now, so the run tries to save it, and a full disk loses only this cache.
+      # The Mathlib build and the export are not in the cache, so they go first. The older cache stays: audit-kernels takes the newest and checks that it is complete.
+      - name: free disk space for the save of the full build
+        if: steps.build.outputs.done == 'true'
+        continue-on-error: true
+        run: |
+          scripts/audit-build.sh unroom
+          rm -rf src/.lake/packages/mathlib/.lake/build "$RUNNER_TEMP/export.ndjson.zst"
+          df -h / | tail -1
+      - name: save the full build
+        if: steps.build.outputs.done == 'true'
+        continue-on-error: true
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            src/.lake/build
+            src/.lake/packages/Stacks/.lake/build
+          key: axiom-mmp-${{ env.AXIOM_COMMIT }}-${{ github.run_id }}
       - name: start the next run
         if: steps.build.outputs.done == 'false'
         env:

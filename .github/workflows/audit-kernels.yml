@@ -5,6 +5,8 @@ name: audit kernels
 # The job replay replays each module of AxiomMath/MMP and AxiomMath/Stacks in leanchecker (lean4checker, part of the toolchain since Lean v4.28.0), with the build of A1 from the cache of the workflow audit-build. The modules are split into shards, and the shards run side by side.
 # The job export writes the seven theorems of A2 and every constant that they use, down to the prelude, with leanexport. The job kernel checks that export with three kernels: the Lean kernel from an empty environment (leanchecker --from-export) and lean4lean, both of the toolchain v4.35.0, and nanoda, built from a pinned commit. lean4lean is a second implementation of the design of the Lean kernel, in Lean; nanoda is a third, in Rust. They take the export in the same way as lake comparator --paranoid.
 # The logs are the artifacts audit-a3-*. A person starts the workflow by hand after the last run of audit-build, and copies the logs into audit/axiom-mmp/A3/.
+# The run of audit-build that finishes the build uploads the export as the artifact audit-a3-export. With the input export_run set to that run, the job kernel checks that export and the job export does not run.
+# With the input replay set to no, the job replay does not run, for a run of the kernels alone.
 on:
   workflow_dispatch:
     inputs:
@@ -14,6 +16,12 @@ on:
       procs:
         description: the number of replay processes in each shard
         default: "2"
+      replay:
+        description: yes to replay the modules in leanchecker, no for the kernels alone
+        default: "yes"
+      export_run:
+        description: the run of audit-build whose artifact audit-a3-export the kernels check; empty to export in this run
+        default: ""
 
 permissions:
   contents: read
@@ -41,6 +49,7 @@ jobs:
   replay:
     name: replay in leanchecker, shard ${{ matrix.shard }}
     needs: shards
+    if: inputs.replay == 'yes'
     runs-on: ubuntu-latest
     timeout-minutes: 355
     strategy:
@@ -58,16 +67,19 @@ jobs:
           ref: ${{ env.AXIOM_COMMIT }}
           path: src
           persist-credentials: false
-      - name: free disk space and add swap
+      - name: free disk space
         run: scripts/audit-build.sh room
       - name: install elan
         run: |
           curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
           sh elan-init.sh -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: get the Mathlib cache
+      # The same order as in audit-build: the archive of the restore and the Mathlib build do not fit on the disk at the same time.
+      - name: get the packages
         working-directory: src
-        run: lake exe cache get
+        run: |
+          lake env true
+          df -h / | tail -1
       - name: restore the build of A1
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
@@ -77,6 +89,14 @@ jobs:
           key: axiom-mmp-${{ env.AXIOM_COMMIT }}-a3
           restore-keys: axiom-mmp-${{ env.AXIOM_COMMIT }}-
           fail-on-cache-miss: true
+      - name: get the Mathlib cache
+        working-directory: src
+        run: |
+          lake exe cache get
+          rm -rf "$HOME/.cache/mathlib"
+          df -h / | tail -1
+      - name: add swap
+        run: scripts/audit-build.sh swap
       - name: compare the build with A1
         run: scripts/audit-kernels.sh verify
       - name: replay
@@ -94,6 +114,7 @@ jobs:
 
   export:
     name: export the closure of the theorems of A2
+    if: inputs.export_run == ''
     runs-on: ubuntu-latest
     timeout-minutes: 355
     steps:
@@ -106,16 +127,19 @@ jobs:
           ref: ${{ env.AXIOM_COMMIT }}
           path: src
           persist-credentials: false
-      - name: free disk space and add swap
+      - name: free disk space
         run: scripts/audit-build.sh room
       - name: install elan
         run: |
           curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
           sh elan-init.sh -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: get the Mathlib cache
+      # The same order as in audit-build: the archive of the restore and the Mathlib build do not fit on the disk at the same time.
+      - name: get the packages
         working-directory: src
-        run: lake exe cache get
+        run: |
+          lake env true
+          df -h / | tail -1
       - name: restore the build of A1
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
@@ -125,6 +149,14 @@ jobs:
           key: axiom-mmp-${{ env.AXIOM_COMMIT }}-a3
           restore-keys: axiom-mmp-${{ env.AXIOM_COMMIT }}-
           fail-on-cache-miss: true
+      - name: get the Mathlib cache
+        working-directory: src
+        run: |
+          lake exe cache get
+          rm -rf "$HOME/.cache/mathlib"
+          df -h / | tail -1
+      - name: add swap
+        run: scripts/audit-build.sh swap
       - name: compare the build with A1
         run: scripts/audit-kernels.sh verify
       - name: export
@@ -145,7 +177,11 @@ jobs:
   kernel:
     name: check the export with ${{ matrix.kernel }}
     needs: export
+    if: always() && (needs.export.result == 'success' || (needs.export.result == 'skipped' && inputs.export_run != ''))
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read # to download the export of a run of audit-build
     timeout-minutes: 355
     strategy:
       fail-fast: false
@@ -179,9 +215,17 @@ jobs:
           cd "$RUNNER_TEMP/nanoda_lib"
           cargo build --release --locked
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        if: inputs.export_run == ''
         with:
           name: audit-a3-export
           path: ${{ runner.temp }}
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        if: inputs.export_run != ''
+        with:
+          name: audit-a3-export
+          path: ${{ runner.temp }}
+          run-id: ${{ inputs.export_run }}
+          github-token: ${{ github.token }}
       - name: check
         env:
           KERNEL: ${{ matrix.kernel }}

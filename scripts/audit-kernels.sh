@@ -3,7 +3,7 @@
 #
 #   audit-kernels.sh verify                         check the restored build against the hashes of A1 and that nothing needs a rebuild
 #   audit-kernels.sh replay SHARD SHARDS PROCS MIN  replay the modules of one shard in leanchecker, PROCS at a time, for at most MIN minutes
-#   audit-kernels.sh export                         export the closure of the seven theorems of A2 with leanexport
+#   audit-kernels.sh export                         export the closure of the seven theorems of A2 with leanexport, also in the run of audit-build that finishes the build
 #   audit-kernels.sh kernel NAME MIN                check the export with the kernel NAME (leanchecker, lean4lean or nanoda) for at most MIN minutes
 #
 # The build is in src/, as in the workflow audit-build. The logs go to out/A3/, and the workflow uploads them.
@@ -76,15 +76,19 @@ export)
     echo "theorems: ${THEOREMS[*]}"
   } > "$OUT/export.log"
   # leanexport writes the theorems and every constant that they use, down to the prelude, in the NDJSON format.
-  (cd src && /usr/bin/time -v -o "../$OUT/export.time" lake env "$leanexport" MMP -- "${THEOREMS[@]}") > "$RUNNER_TEMP/export.ndjson" 2>> "$OUT/export.log"
+  # The export goes straight into zstd, because the run of audit-build that finishes the build has little disk left.
+  zst=$RUNNER_TEMP/export.ndjson.zst
+  df -h / | tail -1 | tee -a "$OUT/export.log"
+  (cd src && /usr/bin/time -v -o "../$OUT/export.time" lake env "$leanexport" MMP -- "${THEOREMS[@]}") 2>> "$OUT/export.log" |
+    zstd -q -T0 -10 --long=27 -o "$zst"
   {
-    echo "lines: $(wc -l < "$RUNNER_TEMP/export.ndjson")"
-    echo "bytes: $(stat -c %s "$RUNNER_TEMP/export.ndjson")"
-    echo "sha256: $(sha256sum "$RUNNER_TEMP/export.ndjson" | cut -d' ' -f1)"
-    head -n 1 "$RUNNER_TEMP/export.ndjson"
+    echo "lines: $(zstd -dc --long=27 "$zst" | wc -l)"
+    echo "bytes: $(zstd -dc --long=27 "$zst" | wc -c)"
+    echo "sha256: $(zstd -dc --long=27 "$zst" | sha256sum | cut -d' ' -f1)"
+    { zstd -dc --long=27 "$zst" || true; } | head -n 1
+    ls -l "$zst"
   } | tee -a "$OUT/export.log"
-  zstd -q -T0 -10 --long=27 "$RUNNER_TEMP/export.ndjson" -o "$RUNNER_TEMP/export.ndjson.zst"
-  ls -l "$RUNNER_TEMP/export.ndjson.zst" | tee -a "$OUT/export.log"
+  grep -E "Elapsed|Maximum resident" "$OUT/export.time" || true
   ;;
 kernel)
   name=${2:?kernel} minutes=${3:?minutes}
