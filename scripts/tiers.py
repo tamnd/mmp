@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""Count the status of the rows of tiers T1 and T3 of spec 07 and write records/tiers.json.
+"""Count the status of the rows of tiers T1, T3, T7, T8 and T9 of spec 07 and write records/tiers.json.
 
-Milestone S5 (spec 15) asks that tiers T1 and T3 be at least 70 percent `proved`, `proved-mod` or `proved-ext`. A row of spec 07 says in its column "What it gives" which Lean objects it gives. The table ROWS below lists them, with their Lean names in mmp-lean. Each name is a definition or a statement. A row whose column names no Lean object, or whose object has no Lean name yet, has an empty list.
+Milestone S5 (spec 15) asks that tiers T1 and T3 be at least 70 percent `proved`, `proved-mod` or `proved-ext`. Milestone S8 asks that the rows of tiers T7 to T9 be `stated`. A row of spec 07 says in its column "What it gives" which Lean objects it gives. The table ROWS below lists them, with their Lean names in mmp-lean. Each name is a definition or a statement. A row whose column names no Lean object, or whose object has no Lean name yet, has an empty list. The table NOTES has remarks on a row that do not change its status.
 
 The status of a name comes from the status files only, by the rules of spec 08.3 and of `mmp index`:
 - A statement takes its status from formalization.yaml of mmp-lean: `proved` and `proved-mod` stay, `known` is `stated` (a published result, stated as a named Prop and not proved yet), `open` and `claimed` stay. A statement that is not in that file is `unstated`.
 - A definition is `defined` when formalization.yaml lists it, or when records/lean.json has it and it uses the three standard axioms only. Otherwise it is `unstated`.
 
 The status of a row:
+- A row whose column Use in spec 07 is `read` asks for no Lean statement. When it has no name and no missing object, its status is `read`, and it is counted apart from the other statuses.
 - A row with no name, or with an object that has no Lean name yet (the table MISSING), is `unstated`.
 - A row with an `unstated` name is `unstated`.
 - A row with only definitions is `defined`.
@@ -19,7 +20,7 @@ Commands:
   tiers.py write --lean FILE --commit SHA
       Read FILE, the formalization.yaml of mmp-lean at commit SHA, and records/lean.json, and write records/tiers.json.
   tiers.py check
-      Check that records/tiers.json has the rows of spec 07 for T1 and T3 and that its counts agree with its rows. It needs no Lean.
+      Check that records/tiers.json has the rows of spec 07 for the tiers of TIERS, with their column Use, and that its counts agree with its rows. It needs no Lean.
 
 The script uses only the standard library.
 """
@@ -34,14 +35,14 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SPEC = ROOT / "docs" / "spec" / "07-corpus.md"
 LEAN = ROOT / "records" / "lean.json"
 RECORD = ROOT / "records" / "tiers.json"
-TIERS = ["T1", "T3"]
+TIERS = ["T1", "T3", "T7", "T8", "T9"]
 STANDARD = {"propext", "Classical.choice", "Quot.sound"}
 ORDER = ["proved", "proved-ext", "proved-mod", "defined", "stated", "open", "claimed", "unstated"]
 STATEMENT = {"proved": "proved", "proved-mod": "proved-mod", "proved-ext": "proved-ext", "known": "stated", "open": "open", "claimed": "claimed"}
 
 D, S = "definition", "statement"
 M = "MinimalModel."
-# The Lean names of the column "What it gives" of spec 07.2 and 07.4.
+# The Lean names of the column "What it gives" of spec 07.2, 07.4, 07.8, 07.9 and 07.10.
 ROWS = {
     "T1-01": [(M + "IsVariety", D)],
     "T1-02": [(M + "NormalVariety", D), (M + "PrimeDivisor", D), (M + "ordAt", D)],
@@ -71,6 +72,41 @@ ROWS = {
     "T3-10": [],
     "T3-11": [],
     "T3-12": [],
+    "T7-01": [(M + "HaconMcKernanFlips", S)],
+    "T7-02": [
+        (M + "KltFlips", S), (M + "BCHM", S), (M + "FiniteGenerationCanonical", S),
+        (M + "FinitenessOfModels", S), (M + "MoriFibreSpaceOutput", S), (M + "FanoTypeMDS", S),
+    ],
+    "T7-03": [],
+    "T7-04": [],
+    "T7-05": [(M + "BirkarEffectiveFive", S), (M + "BirkarWeakNonVanishing", S)],
+    "T7-06": [(M + "LcFlips", S)],
+    "T7-07": [(M + "Sarkisov", S)],
+    "T7-08": [(M + "StrongSarkisovLe4", S)],
+    "T7-09": [(M + "FanoTypeMDS", S)],
+    "T7-10": [],
+    "T8-01": [(M + "ShokurovReduction", S)],
+    "T8-02": [(M + "BirkarTermination", S)],
+    "T8-03": [(M + "SpecialTermination", S)],
+    "T8-04": [(M + "CanonicalFourfoldTermination", S)],
+    "T8-05": [(M + "AHKTermination", S)],
+    "T8-06": [(M + "TerminationPseffLc4", S)],
+    "T8-07": [(M + "HanLiuReduction", S)],
+    "T8-08": [(M + "GeneralTypeMldFinite", S), (M + "GeneralTypeBoundedFibres", S)],
+    "T8-09": [(M + "TerminationBigLe5", S)],
+    "T8-10": [],
+    "T8-11": [],
+    "T8-12": [(M + "GenPair", D), (M + "IsGenLc", D), (M + "HaconLiuFlips", S)],
+    "T9-01": [(M + "AbundanceBig", S)],
+    "T9-02": [(M + "numericalDim", D), (M + "AbundanceNuZero", S)],
+    "T9-03": [(M + "AbundanceNuZero", S)],
+    "T9-04": [],
+    "T9-05": [(M + "GeneralizedAbundance", S)],
+    "T9-06": [(M + "LiuXuReduction", S)],
+    "T9-07": [(M + "HashizumeReduction", S)],
+    "T9-08": [],
+    "T9-09": [],
+    "T9-10": [],
 }
 # The objects of the column "What it gives" that have no Lean name yet.
 MISSING = {
@@ -80,16 +116,22 @@ MISSING = {
     "T3-10": "S12 and S13 are stated in characteristic 0 only",
     "T3-11": "abundance for log surfaces without Q-factoriality or lc has no Lean statement",
     "T3-12": "the volumes of lc surfaces have no Lean statement",
+    "T9-04": "the hypotheses of Demailly, Hacon and Paun, Theorem 1.4, need non-vanishing for semi-log canonical pairs and the restriction of sections to the reduced boundary of a dlt pair, and neither has a Lean definition",
+}
+# Remarks on a row that do not change its status.
+NOTES = {
+    "T7-02": "the induction A_n to F_n of BCHM (Theorems A to F) is the steps of the proof of Theorem 1.2 and is not stated, as the docstring of MinimalModel.BCHM says",
 }
 
 
-def spec_rows() -> dict[str, str]:
-    """Return the id and the column Work of each row of T1 and T3 in spec 07."""
+def spec_rows() -> dict[str, tuple[str, str]]:
+    """Return the id, the column Work and the column Use of each row of the tiers of TIERS in spec 07."""
     rows = {}
+    pattern = re.compile(r"^\| ((?:" + "|".join(TIERS) + r")-\d\d) \|")
     for line in SPEC.read_text(encoding="utf-8").split("\n"):
-        m = re.match(r"^\| (T[13]-\d\d) \| ([^|]*) \|", line)
-        if m:
-            rows[m.group(1)] = m.group(2).strip()
+        if pattern.match(line):
+            cells = [c.strip() for c in line.split("|")[1:-1]]
+            rows[cells[0]] = (cells[1], cells[4])
     return rows
 
 
@@ -120,8 +162,10 @@ def status_of(name: str, role: str, fy: dict, decls: dict) -> tuple[str, str]:
     return "unstated", "none"
 
 
-def row_status(items: list[dict], missing: bool) -> str:
-    """Return the status of a row from the status of its names and from its missing objects."""
+def row_status(items: list[dict], missing: bool, use: str = "") -> str:
+    """Return the status of a row from the status of its names, from its missing objects and from its column Use."""
+    if use == "read" and not items and not missing:
+        return "read"
     if missing or not items or any(i["status"] == "unstated" for i in items):
         return "unstated"
     stmts = [i["status"] for i in items if i["role"] == S]
@@ -131,8 +175,8 @@ def row_status(items: list[dict], missing: bool) -> str:
 
 
 def counts(rows: list[dict]) -> dict[str, int]:
-    """Return the number of rows of each status, in the order of ORDER."""
-    return {s: sum(r["status"] == s for r in rows) for s in ORDER}
+    """Return the number of rows of each status, in the order of ORDER, and then the number of rows to read."""
+    return {s: sum(r["status"] == s for r in rows) for s in ORDER + ["read"]}
 
 
 def write(lean: pathlib.Path, commit: str) -> int:
@@ -140,7 +184,7 @@ def write(lean: pathlib.Path, commit: str) -> int:
     record = json.loads(LEAN.read_text(encoding="utf-8"))
     spec = spec_rows()
     out = {
-        "spec": "docs/spec/07-corpus.md, sections 7.2 and 7.4",
+        "spec": "docs/spec/07-corpus.md, sections 7.2, 7.4, 7.8, 7.9 and 7.10",
         "formalization": {"repository": "https://github.com/tamnd/mmp-lean", "commit": commit, "file": "formalization.yaml"},
         "lean": {"file": "records/lean.json", "commit": record["commit"]},
         "tiers": {},
@@ -152,9 +196,12 @@ def write(lean: pathlib.Path, commit: str) -> int:
             for name, role in ROWS[rid]:
                 st, src = status_of(name, role, fy, record["decls"])
                 items.append({"name": name, "role": role, "status": st, "from": src})
-            row = {"id": rid, "work": spec[rid], "status": row_status(items, rid in MISSING), "names": items}
+            work, use = spec[rid]
+            row = {"id": rid, "work": work, "use": use, "status": row_status(items, rid in MISSING, use), "names": items}
             if rid in MISSING:
                 row["missing"] = MISSING[rid]
+            if rid in NOTES:
+                row["note"] = NOTES[rid]
             rows.append(row)
         out["tiers"][tier] = {"rows": len(rows), "counts": counts(rows), "list": rows}
     RECORD.write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -179,8 +226,12 @@ def check() -> int:
         if t["rows"] != len(t["list"]) or t["counts"] != counts(t["list"]):
             faults.append(f"{tier}: the counts do not agree with the rows")
         for r in t["list"]:
-            if r["status"] != row_status(r["names"], "missing" in r):
+            if r["status"] != row_status(r["names"], "missing" in r, r.get("use", "")):
                 faults.append(f"{r['id']}: the status {r['status']} does not follow from its names")
+            if r["id"] in spec and r.get("use") != spec[r["id"]][1]:
+                faults.append(f"{r['id']}: the column Use is not {spec[r['id']][1]} as in spec 07")
+            if r.get("use") == "read" and r["names"]:
+                faults.append(f"{r['id']}: a row to read has a Lean name")
     for f in faults:
         print(f)
     return 1 if faults else 0

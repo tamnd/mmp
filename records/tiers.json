@@ -1,5 +1,5 @@
 {
-  "spec": "docs/spec/07-corpus.md, sections 7.2 and 7.4",
+  "spec": "docs/spec/07-corpus.md, sections 7.2, 7.4, 7.8, 7.9 and 7.10",
   "formalization": {
     "repository": "https://github.com/tamnd/mmp-lean",
     "commit": "0d0331b14973c1e84d8d01a7aea3766ab14b69f5",
@@ -20,12 +20,14 @@
         "stated": 1,
         "open": 1,
         "claimed": 0,
-        "unstated": 1
+        "unstated": 1,
+        "read": 0
       },
       "list": [
         {
           "id": "T1-01",
           "work": "schemes, morphisms of finite type, separated and proper morphisms",
+          "use": "reuse",
           "status": "defined",
           "names": [
             {
@@ -39,6 +41,7 @@
         {
           "id": "T1-02",
           "work": "normal schemes, Serre's criterion $R_1 + S_2$, discrete valuations at codimension one points",
+          "use": "prove",
           "status": "defined",
           "names": [
             {
@@ -64,6 +67,7 @@
         {
           "id": "T1-03",
           "work": "Weil divisors, principal divisors, linear equivalence; $\\mathbb{Q}$- and $\\mathbb{R}$-divisors",
+          "use": "port",
           "status": "defined",
           "names": [
             {
@@ -83,6 +87,7 @@
         {
           "id": "T1-04",
           "work": "Cartier divisors, $\\mathbb{Q}$-Cartier and $\\mathbb{R}$-Cartier divisors, $\\mathbb{Q}$-factoriality",
+          "use": "port",
           "status": "defined",
           "names": [
             {
@@ -108,6 +113,7 @@
         {
           "id": "T1-05",
           "work": "the canonical divisor of a normal variety; reflexive sheaves $\\mathcal{O}_X(D)$",
+          "use": "bridge",
           "status": "defined",
           "names": [
             {
@@ -121,6 +127,7 @@
         {
           "id": "T1-06",
           "work": "line bundles, the Picard group, pullback of Cartier divisors",
+          "use": "prove",
           "status": "defined",
           "names": [
             {
@@ -134,6 +141,7 @@
         {
           "id": "T1-07",
           "work": "intersection numbers by Euler characteristics (Snapper; Kleiman 1966)",
+          "use": "port",
           "status": "defined",
           "names": [
             {
@@ -147,6 +155,7 @@
         {
           "id": "T1-08",
           "work": "$N^1(X)$, $N_1(X)$, the theorem of the base",
+          "use": "state",
           "status": "defined",
           "names": [
             {
@@ -166,6 +175,7 @@
         {
           "id": "T1-09",
           "work": "the closed cone of curves $\\overline{NE}(X)$",
+          "use": "bridge",
           "status": "defined",
           "names": [
             {
@@ -179,6 +189,7 @@
         {
           "id": "T1-10",
           "work": "ample, very ample, nef; Kleiman's criterion; Nakai-Moishezon",
+          "use": "prove",
           "status": "stated",
           "names": [
             {
@@ -204,6 +215,7 @@
         {
           "id": "T1-11",
           "work": "big and pseudo-effective divisors, Kodaira's lemma, the volume",
+          "use": "prove",
           "status": "unstated",
           "names": [
             {
@@ -224,6 +236,7 @@
         {
           "id": "T1-12",
           "work": "section rings, Iitaka dimension, Iitaka fibration",
+          "use": "prove",
           "status": "open",
           "names": [
             {
@@ -243,6 +256,7 @@
         {
           "id": "T1-13",
           "work": "Nakayama's $\\sigma$-decomposition and $\\kappa_\\sigma$ (Nakayama, MSJ Memoirs 14, 2004)",
+          "use": "state",
           "status": "defined",
           "names": [
             {
@@ -256,6 +270,7 @@
         {
           "id": "T1-14",
           "work": "coherent cohomology, Serre vanishing, Serre duality",
+          "use": "state",
           "status": "defined",
           "names": [
             {
@@ -275,6 +290,7 @@
         {
           "id": "T1-15",
           "work": "blow-ups and birational maps of varieties",
+          "use": "prove",
           "status": "defined",
           "names": [
             {
@@ -300,6 +316,7 @@
         {
           "id": "T1-16",
           "work": "resolution of singularities in char 0 (Hironaka 1964; Kollár, Annals Studies 166)",
+          "use": "state",
           "status": "defined",
           "names": [
             {
@@ -322,12 +339,14 @@
         "stated": 5,
         "open": 0,
         "claimed": 0,
-        "unstated": 5
+        "unstated": 5,
+        "read": 0
       },
       "list": [
         {
           "id": "T3-01",
           "work": "the intersection form on a smooth projective surface, Riemann-Roch, the adjunction formula",
+          "use": "prove",
           "status": "stated",
           "names": [
             {
@@ -353,6 +372,7 @@
         {
           "id": "T3-02",
           "work": "the Hodge index theorem",
+          "use": "prove",
           "status": "proved-mod",
           "names": [
             {
@@ -366,6 +386,7 @@
         {
           "id": "T3-03",
           "work": "Castelnuovo's contraction criterion",
+          "use": "prove",
           "status": "stated",
           "names": [
             {
@@ -379,6 +400,7 @@
         {
           "id": "T3-04",
           "work": "the cone theorem for smooth surfaces (Mori; Kollár's exercises)",
+          "use": "prove",
           "status": "proved-mod",
           "names": [
             {
@@ -392,6 +414,7 @@
         {
           "id": "T3-05",
           "work": "minimal models of smooth surfaces, ruled surfaces, $\\mathbb{P}^2$",
+          "use": "prove",
           "status": "stated",
           "names": [
             {
@@ -405,6 +428,7 @@
         {
           "id": "T3-06",
           "work": "Zariski decomposition (Zariski 1962; Fujita)",
+          "use": "prove",
           "status": "unstated",
           "names": [],
           "missing": "Zariski decomposition has no Lean statement"
@@ -412,6 +436,7 @@
         {
           "id": "T3-07",
           "work": "Artin's contractibility criterion; rational and elliptic surface singularities",
+          "use": "prove",
           "status": "unstated",
           "names": [],
           "missing": "Artin's contractibility criterion has no Lean statement"
@@ -419,6 +444,7 @@
         {
           "id": "T3-08",
           "work": "Fujino, \"Minimal model theory for log surfaces\", Publ. RIMS 48 (2012)",
+          "use": "prove",
           "status": "stated",
           "names": [
             {
@@ -432,6 +458,7 @@
         {
           "id": "T3-09",
           "work": "abundance for surfaces (Enriques-Kodaira classification; Fujino for lc)",
+          "use": "state",
           "status": "stated",
           "names": [
             {
@@ -445,6 +472,7 @@
         {
           "id": "T3-10",
           "work": "Tanaka, the MMP for excellent surfaces in all characteristics (2014 to 2018)",
+          "use": "prove",
           "status": "unstated",
           "names": [],
           "missing": "S12 and S13 are stated in characteristic 0 only"
@@ -452,6 +480,7 @@
         {
           "id": "T3-11",
           "work": "Enokizono and Moriyama, arXiv:2609.12478",
+          "use": "read",
           "status": "unstated",
           "names": [],
           "missing": "abundance for log surfaces without Q-factoriality or lc has no Lean statement"
@@ -459,9 +488,505 @@
         {
           "id": "T3-12",
           "work": "Alexeev and Liu, arXiv:1612.09116, 1803.09582",
+          "use": "ex",
           "status": "unstated",
           "names": [],
           "missing": "the volumes of lc surfaces have no Lean statement"
+        }
+      ]
+    },
+    "T7": {
+      "rows": 10,
+      "counts": {
+        "proved": 0,
+        "proved-ext": 0,
+        "proved-mod": 0,
+        "defined": 0,
+        "stated": 4,
+        "open": 0,
+        "claimed": 0,
+        "unstated": 3,
+        "read": 3
+      },
+      "list": [
+        {
+          "id": "T7-01",
+          "work": "Hacon and McKernan, \"On the existence of flips\", math/0507597",
+          "use": "state",
+          "status": "unstated",
+          "names": [
+            {
+              "name": "MinimalModel.HaconMcKernanFlips",
+              "role": "statement",
+              "status": "unstated",
+              "from": "none"
+            }
+          ]
+        },
+        {
+          "id": "T7-02",
+          "work": "Birkar, Cascini, Hacon and McKernan, JAMS 23 (2010), math/0610203",
+          "use": "state",
+          "status": "stated",
+          "names": [
+            {
+              "name": "MinimalModel.KltFlips",
+              "role": "statement",
+              "status": "stated",
+              "from": "formalization.yaml"
+            },
+            {
+              "name": "MinimalModel.BCHM",
+              "role": "statement",
+              "status": "stated",
+              "from": "formalization.yaml"
+            },
+            {
+              "name": "MinimalModel.FiniteGenerationCanonical",
+              "role": "statement",
+              "status": "stated",
+              "from": "formalization.yaml"
+            },
+            {
+              "name": "MinimalModel.FinitenessOfModels",
+              "role": "statement",
+              "status": "stated",
+              "from": "formalization.yaml"
+            },
+            {
+              "name": "MinimalModel.MoriFibreSpaceOutput",
+              "role": "statement",
+              "status": "stated",
+              "from": "formalization.yaml"
+            },
+            {
+              "name": "MinimalModel.FanoTypeMDS",
+              "role": "statement",
+              "status": "stated",
+              "from": "formalization.yaml"
+            }
+          ],
+          "note": "the induction A_n to F_n of BCHM (Theorems A to F) is the steps of the proof of Theorem 1.2 and is not stated, as the docstring of MinimalModel.BCHM says"
+        },
+        {
+          "id": "T7-03",
+          "work": "Siu, analytic finite generation, math/0610740",
+          "use": "read",
+          "status": "read",
+          "names": []
+        },
+        {
+          "id": "T7-04",
+          "work": "Corti, Hacking, Kollár, Lazarsfeld and Mustaţă, \"Lectures on flips and minimal models\", arXiv:0706.0494",
+          "use": "read",
+          "status": "read",
+          "names": []
+        },
+        {
+          "id": "T7-05",
+          "work": "Birkar, \"On existence of log minimal models\" I and II, arXiv:0706.1792, 0907.4170",
+          "use": "state",
+          "status": "unstated",
+          "names": [
+            {
+              "name": "MinimalModel.BirkarEffectiveFive",
+              "role": "statement",
+              "status": "unstated",
+              "from": "none"
+            },
+            {
+              "name": "MinimalModel.BirkarWeakNonVanishing",
+              "role": "statement",
+              "status": "unstated",
+              "from": "none"
+            }
+          ]
+        },
+        {
+          "id": "T7-06",
+          "work": "Birkar, arXiv:1104.4981; Hacon and Xu, arXiv:1105.1169",
+          "use": "state",
+          "status": "stated",
+          "names": [
+            {
+              "name": "MinimalModel.LcFlips",
+              "role": "statement",
+              "status": "stated",
+              "from": "formalization.yaml"
+            }
+          ]
+        },
+        {
+          "id": "T7-07",
+          "work": "Hacon and McKernan, the Sarkisov program, JAMS 26 (2013), arXiv:0905.0946; Corti 1995",
+          "use": "state",
+          "status": "stated",
+          "names": [
+            {
+              "name": "MinimalModel.Sarkisov",
+              "role": "statement",
+              "status": "stated",
+              "from": "formalization.yaml"
+            }
+          ]
+        },
+        {
+          "id": "T7-08",
+          "work": "He, the strong Sarkisov program in dim 4, JPAA 230 (2026), arXiv:2311.08750",
+          "use": "state",
+          "status": "unstated",
+          "names": [
+            {
+              "name": "MinimalModel.StrongSarkisovLe4",
+              "role": "statement",
+              "status": "unstated",
+              "from": "none"
+            }
+          ]
+        },
+        {
+          "id": "T7-09",
+          "work": "Hu and Keel, \"Mori dream spaces and GIT\", math/0004017",
+          "use": "state",
+          "status": "stated",
+          "names": [
+            {
+              "name": "MinimalModel.FanoTypeMDS",
+              "role": "statement",
+              "status": "stated",
+              "from": "formalization.yaml"
+            }
+          ]
+        },
+        {
+          "id": "T7-10",
+          "work": "Lyu and Murayama, arXiv:2209.08732",
+          "use": "read",
+          "status": "read",
+          "names": []
+        }
+      ]
+    },
+    "T8": {
+      "rows": 12,
+      "counts": {
+        "proved": 0,
+        "proved-ext": 0,
+        "proved-mod": 1,
+        "defined": 0,
+        "stated": 3,
+        "open": 0,
+        "claimed": 1,
+        "unstated": 5,
+        "read": 2
+      },
+      "list": [
+        {
+          "id": "T8-01",
+          "work": "Shokurov, \"Letters of a bi-rationalist V\" (2004)",
+          "use": "prove",
+          "status": "stated",
+          "names": [
+            {
+              "name": "MinimalModel.ShokurovReduction",
+              "role": "statement",
+              "status": "stated",
+              "from": "formalization.yaml"
+            }
+          ]
+        },
+        {
+          "id": "T8-02",
+          "work": "Birkar, \"ACC for log canonical thresholds and termination of log flips\", math/0502116",
+          "use": "prove",
+          "status": "unstated",
+          "names": [
+            {
+              "name": "MinimalModel.BirkarTermination",
+              "role": "statement",
+              "status": "unstated",
+              "from": "none"
+            }
+          ]
+        },
+        {
+          "id": "T8-03",
+          "work": "special termination (Fujino; Lazić, Moraga and Tsakanikas, arXiv:2007.06458)",
+          "use": "prove",
+          "status": "stated",
+          "names": [
+            {
+              "name": "MinimalModel.SpecialTermination",
+              "role": "statement",
+              "status": "stated",
+              "from": "formalization.yaml"
+            }
+          ]
+        },
+        {
+          "id": "T8-04",
+          "work": "Kawamata, Matsuda and Matsuki 1987; Fujino, math/0301154",
+          "use": "state",
+          "status": "unstated",
+          "names": [
+            {
+              "name": "MinimalModel.CanonicalFourfoldTermination",
+              "role": "statement",
+              "status": "unstated",
+              "from": "none"
+            }
+          ]
+        },
+        {
+          "id": "T8-05",
+          "work": "Alexeev, Hacon and Kawamata, math/0605137",
+          "use": "state",
+          "status": "unstated",
+          "names": [
+            {
+              "name": "MinimalModel.AHKTermination",
+              "role": "statement",
+              "status": "unstated",
+              "from": "none"
+            }
+          ]
+        },
+        {
+          "id": "T8-06",
+          "work": "Moraga, Math. Z. 310 (2025), arXiv:1802.10202; Chen and Tsakanikas, arXiv:2011.02236",
+          "use": "state",
+          "status": "stated",
+          "names": [
+            {
+              "name": "MinimalModel.TerminationPseffLc4",
+              "role": "statement",
+              "status": "stated",
+              "from": "formalization.yaml"
+            }
+          ]
+        },
+        {
+          "id": "T8-07",
+          "work": "Han and Liu, Geom. Topol. 29 (2025), arXiv:2209.13122",
+          "use": "prove",
+          "status": "proved-mod",
+          "names": [
+            {
+              "name": "MinimalModel.HanLiuReduction",
+              "role": "statement",
+              "status": "proved-mod",
+              "from": "formalization.yaml"
+            }
+          ]
+        },
+        {
+          "id": "T8-08",
+          "work": "Han, Qi and Zhuang, arXiv:2506.20183",
+          "use": "state",
+          "status": "unstated",
+          "names": [
+            {
+              "name": "MinimalModel.GeneralTypeMldFinite",
+              "role": "statement",
+              "status": "unstated",
+              "from": "none"
+            },
+            {
+              "name": "MinimalModel.GeneralTypeBoundedFibres",
+              "role": "statement",
+              "status": "unstated",
+              "from": "none"
+            }
+          ]
+        },
+        {
+          "id": "T8-09",
+          "work": "Han, Liu and Zhuang, arXiv:2509.01501",
+          "use": "state",
+          "status": "claimed",
+          "names": [
+            {
+              "name": "MinimalModel.TerminationBigLe5",
+              "role": "statement",
+              "status": "claimed",
+              "from": "formalization.yaml"
+            }
+          ]
+        },
+        {
+          "id": "T8-10",
+          "work": "Lazić and Xie, Épijournal 9 (2025), arXiv:2305.01752",
+          "use": "read",
+          "status": "read",
+          "names": []
+        },
+        {
+          "id": "T8-11",
+          "work": "D. Kim, arXiv:2405.11902",
+          "use": "read",
+          "status": "read",
+          "names": []
+        },
+        {
+          "id": "T8-12",
+          "work": "Birkar and Zhang, generalized pairs, Publ. IHES 123 (2016), arXiv:1410.0938; Hacon and Liu, arXiv:2105.13590",
+          "use": "state",
+          "status": "unstated",
+          "names": [
+            {
+              "name": "MinimalModel.GenPair",
+              "role": "definition",
+              "status": "defined",
+              "from": "records/lean.json"
+            },
+            {
+              "name": "MinimalModel.IsGenLc",
+              "role": "definition",
+              "status": "defined",
+              "from": "records/lean.json"
+            },
+            {
+              "name": "MinimalModel.HaconLiuFlips",
+              "role": "statement",
+              "status": "unstated",
+              "from": "none"
+            }
+          ]
+        }
+      ]
+    },
+    "T9": {
+      "rows": 10,
+      "counts": {
+        "proved": 0,
+        "proved-ext": 0,
+        "proved-mod": 0,
+        "defined": 0,
+        "stated": 4,
+        "open": 1,
+        "claimed": 0,
+        "unstated": 2,
+        "read": 3
+      },
+      "list": [
+        {
+          "id": "T9-01",
+          "work": "Kawamata, \"Pluricanonical systems on minimal algebraic varieties\" (1985)",
+          "use": "prove",
+          "status": "stated",
+          "names": [
+            {
+              "name": "MinimalModel.AbundanceBig",
+              "role": "statement",
+              "status": "stated",
+              "from": "formalization.yaml"
+            }
+          ]
+        },
+        {
+          "id": "T9-02",
+          "work": "Nakayama, *Zariski-decomposition and Abundance*, MSJ Memoirs 14 (2004)",
+          "use": "state",
+          "status": "stated",
+          "names": [
+            {
+              "name": "MinimalModel.numericalDim",
+              "role": "definition",
+              "status": "defined",
+              "from": "records/lean.json"
+            },
+            {
+              "name": "MinimalModel.AbundanceNuZero",
+              "role": "statement",
+              "status": "stated",
+              "from": "formalization.yaml"
+            }
+          ]
+        },
+        {
+          "id": "T9-03",
+          "work": "Gongyo, arXiv:1005.2796 (Theorem 1.2, rational boundary) and arXiv:1101.1394 (Theorem 6.1 and Lemma 6.2, real boundary)",
+          "use": "state",
+          "status": "stated",
+          "names": [
+            {
+              "name": "MinimalModel.AbundanceNuZero",
+              "role": "statement",
+              "status": "stated",
+              "from": "formalization.yaml"
+            }
+          ]
+        },
+        {
+          "id": "T9-04",
+          "work": "Demailly, Hacon and Păun, Acta Math. 210 (2013)",
+          "use": "state",
+          "status": "unstated",
+          "names": [],
+          "missing": "the hypotheses of Demailly, Hacon and Paun, Theorem 1.4, need non-vanishing for semi-log canonical pairs and the restriction of sections to the reduced boundary of a dlt pair, and neither has a Lean definition"
+        },
+        {
+          "id": "T9-05",
+          "work": "Lazić and Peternell, generalised abundance I and II",
+          "use": "state",
+          "status": "open",
+          "names": [
+            {
+              "name": "MinimalModel.GeneralizedAbundance",
+              "role": "statement",
+              "status": "open",
+              "from": "formalization.yaml"
+            }
+          ]
+        },
+        {
+          "id": "T9-06",
+          "work": "Liu and Xu, arXiv:2505.05250",
+          "use": "state",
+          "status": "stated",
+          "names": [
+            {
+              "name": "MinimalModel.LiuXuReduction",
+              "role": "statement",
+              "status": "stated",
+              "from": "formalization.yaml"
+            }
+          ]
+        },
+        {
+          "id": "T9-07",
+          "work": "Hashizume, arXiv:1609.00121; Lazić and Tsakanikas, Publ. RIMS 58 (2022)",
+          "use": "state",
+          "status": "unstated",
+          "names": [
+            {
+              "name": "MinimalModel.HashizumeReduction",
+              "role": "statement",
+              "status": "unstated",
+              "from": "none"
+            }
+          ]
+        },
+        {
+          "id": "T9-08",
+          "work": "Hashizume and Hu, arXiv:1906.00769",
+          "use": "read",
+          "status": "read",
+          "names": []
+        },
+        {
+          "id": "T9-09",
+          "work": "Kawamata, \"Minimal models and the Kodaira dimension of algebraic fiber spaces\" (1985); Viehweg; Birkar-Chen",
+          "use": "read",
+          "status": "read",
+          "names": []
+        },
+        {
+          "id": "T9-10",
+          "work": "Prokhorov and Shokurov, \"Towards the second main theorem on complements\" (2009)",
+          "use": "read",
+          "status": "read",
+          "names": []
         }
       ]
     }
