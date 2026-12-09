@@ -2,7 +2,7 @@
   "spec": "docs/spec/07-corpus.md, sections 7.2 and 7.4",
   "formalization": {
     "repository": "https://github.com/tamnd/mmp-lean",
-    "commit": "9984d6afde7d483b75fe90039343aeee901e4ea1",
+    "commit": "0d0331b14973c1e84d8d01a7aea3766ab14b69f5",
     "file": "formalization.yaml"
   },
   "lean": {
@@ -317,9 +317,9 @@
       "counts": {
         "proved": 0,
         "proved-ext": 0,
-        "proved-mod": 1,
+        "proved-mod": 2,
         "defined": 0,
-        "stated": 6,
+        "stated": 5,
         "open": 0,
         "claimed": 0,
         "unstated": 5
@@ -379,12 +379,12 @@
         {
           "id": "T3-04",
           "work": "the cone theorem for smooth surfaces (Mori; Kollár's exercises)",
-          "status": "stated",
+          "status": "proved-mod",
           "names": [
             {
               "name": "MinimalModel.SurfaceConeTheorem",
               "role": "statement",
-              "status": "stated",
+              "status": "proved-mod",
               "from": "formalization.yaml"
             }
           ]
