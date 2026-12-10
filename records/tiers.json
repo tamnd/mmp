@@ -2,7 +2,7 @@
   "spec": "docs/spec/07-corpus.md, sections 7.2, 7.4, 7.8, 7.9 and 7.10",
   "formalization": {
     "repository": "https://github.com/tamnd/mmp-lean",
-    "commit": "0d0331b14973c1e84d8d01a7aea3766ab14b69f5",
+    "commit": "14a8c353a087a20d38436f74c3d46dbb70a961bc",
     "file": "formalization.yaml"
   },
   "lean": {
@@ -502,10 +502,10 @@
         "proved-ext": 0,
         "proved-mod": 0,
         "defined": 0,
-        "stated": 4,
+        "stated": 7,
         "open": 0,
         "claimed": 0,
-        "unstated": 3,
+        "unstated": 0,
         "read": 3
       },
       "list": [
@@ -513,13 +513,13 @@
           "id": "T7-01",
           "work": "Hacon and McKernan, \"On the existence of flips\", math/0507597",
           "use": "state",
-          "status": "unstated",
+          "status": "stated",
           "names": [
             {
               "name": "MinimalModel.HaconMcKernanFlips",
               "role": "statement",
-              "status": "unstated",
-              "from": "none"
+              "status": "stated",
+              "from": "formalization.yaml"
             }
           ]
         },
@@ -586,19 +586,19 @@
           "id": "T7-05",
           "work": "Birkar, \"On existence of log minimal models\" I and II, arXiv:0706.1792, 0907.4170",
           "use": "state",
-          "status": "unstated",
+          "status": "stated",
           "names": [
             {
               "name": "MinimalModel.BirkarEffectiveFive",
               "role": "statement",
-              "status": "unstated",
-              "from": "none"
+              "status": "stated",
+              "from": "formalization.yaml"
             },
             {
               "name": "MinimalModel.BirkarWeakNonVanishing",
               "role": "statement",
-              "status": "unstated",
-              "from": "none"
+              "status": "stated",
+              "from": "formalization.yaml"
             }
           ]
         },
@@ -634,13 +634,13 @@
           "id": "T7-08",
           "work": "He, the strong Sarkisov program in dim 4, JPAA 230 (2026), arXiv:2311.08750",
           "use": "state",
-          "status": "unstated",
+          "status": "stated",
           "names": [
             {
               "name": "MinimalModel.StrongSarkisovLe4",
               "role": "statement",
-              "status": "unstated",
-              "from": "none"
+              "status": "stated",
+              "from": "formalization.yaml"
             }
           ]
         },
@@ -674,10 +674,10 @@
         "proved-ext": 0,
         "proved-mod": 1,
         "defined": 0,
-        "stated": 3,
+        "stated": 8,
         "open": 0,
         "claimed": 1,
-        "unstated": 5,
+        "unstated": 0,
         "read": 2
       },
       "list": [
@@ -699,13 +699,13 @@
           "id": "T8-02",
           "work": "Birkar, \"ACC for log canonical thresholds and termination of log flips\", math/0502116",
           "use": "prove",
-          "status": "unstated",
+          "status": "stated",
           "names": [
             {
               "name": "MinimalModel.BirkarTermination",
               "role": "statement",
-              "status": "unstated",
-              "from": "none"
+              "status": "stated",
+              "from": "formalization.yaml"
             }
           ]
         },
@@ -727,13 +727,13 @@
           "id": "T8-04",
           "work": "Kawamata, Matsuda and Matsuki 1987; Fujino, math/0301154",
           "use": "state",
-          "status": "unstated",
+          "status": "stated",
           "names": [
             {
               "name": "MinimalModel.CanonicalFourfoldTermination",
               "role": "statement",
-              "status": "unstated",
-              "from": "none"
+              "status": "stated",
+              "from": "formalization.yaml"
             }
           ]
         },
@@ -741,13 +741,13 @@
           "id": "T8-05",
           "work": "Alexeev, Hacon and Kawamata, math/0605137",
           "use": "state",
-          "status": "unstated",
+          "status": "stated",
           "names": [
             {
               "name": "MinimalModel.AHKTermination",
               "role": "statement",
-              "status": "unstated",
-              "from": "none"
+              "status": "stated",
+              "from": "formalization.yaml"
             }
           ]
         },
@@ -783,19 +783,19 @@
           "id": "T8-08",
           "work": "Han, Qi and Zhuang, arXiv:2506.20183",
           "use": "state",
-          "status": "unstated",
+          "status": "stated",
           "names": [
             {
               "name": "MinimalModel.GeneralTypeMldFinite",
               "role": "statement",
-              "status": "unstated",
-              "from": "none"
+              "status": "stated",
+              "from": "formalization.yaml"
             },
             {
               "name": "MinimalModel.GeneralTypeBoundedFibres",
               "role": "statement",
-              "status": "unstated",
-              "from": "none"
+              "status": "stated",
+              "from": "formalization.yaml"
             }
           ]
         },
@@ -831,7 +831,7 @@
           "id": "T8-12",
           "work": "Birkar and Zhang, generalized pairs, Publ. IHES 123 (2016), arXiv:1410.0938; Hacon and Liu, arXiv:2105.13590",
           "use": "state",
-          "status": "unstated",
+          "status": "stated",
           "names": [
             {
               "name": "MinimalModel.GenPair",
@@ -848,8 +848,8 @@
             {
               "name": "MinimalModel.HaconLiuFlips",
               "role": "statement",
-              "status": "unstated",
-              "from": "none"
+              "status": "stated",
+              "from": "formalization.yaml"
             }
           ]
         }
@@ -862,10 +862,10 @@
         "proved-ext": 0,
         "proved-mod": 0,
         "defined": 0,
-        "stated": 4,
+        "stated": 5,
         "open": 1,
         "claimed": 0,
-        "unstated": 2,
+        "unstated": 1,
         "read": 3
       },
       "list": [
@@ -957,13 +957,13 @@
           "id": "T9-07",
           "work": "Hashizume, arXiv:1609.00121; Lazić and Tsakanikas, Publ. RIMS 58 (2022)",
           "use": "state",
-          "status": "unstated",
+          "status": "stated",
           "names": [
             {
               "name": "MinimalModel.HashizumeReduction",
               "role": "statement",
-              "status": "unstated",
-              "from": "none"
+              "status": "stated",
+              "from": "formalization.yaml"
             }
           ]
         },
