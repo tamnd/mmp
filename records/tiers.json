@@ -2,7 +2,7 @@
   "spec": "docs/spec/07-corpus.md, sections 7.2, 7.4, 7.8, 7.9 and 7.10",
   "formalization": {
     "repository": "https://github.com/tamnd/mmp-lean",
-    "commit": "14a8c353a087a20d38436f74c3d46dbb70a961bc",
+    "commit": "4e394d5f5c3b7ff82d2ee92e3b695c492e04489e",
     "file": "formalization.yaml"
   },
   "lean": {
@@ -336,10 +336,10 @@
         "proved-ext": 0,
         "proved-mod": 2,
         "defined": 0,
-        "stated": 5,
+        "stated": 9,
         "open": 0,
-        "claimed": 0,
-        "unstated": 5,
+        "claimed": 1,
+        "unstated": 0,
         "read": 0
       },
       "list": [
@@ -429,17 +429,29 @@
           "id": "T3-06",
           "work": "Zariski decomposition (Zariski 1962; Fujita)",
           "use": "prove",
-          "status": "unstated",
-          "names": [],
-          "missing": "Zariski decomposition has no Lean statement"
+          "status": "stated",
+          "names": [
+            {
+              "name": "MinimalModel.ZariskiDecomposition",
+              "role": "statement",
+              "status": "stated",
+              "from": "formalization.yaml"
+            }
+          ]
         },
         {
           "id": "T3-07",
           "work": "Artin's contractibility criterion; rational and elliptic surface singularities",
           "use": "prove",
-          "status": "unstated",
-          "names": [],
-          "missing": "Artin's contractibility criterion has no Lean statement"
+          "status": "stated",
+          "names": [
+            {
+              "name": "MinimalModel.ArtinContraction",
+              "role": "statement",
+              "status": "stated",
+              "from": "formalization.yaml"
+            }
+          ]
         },
         {
           "id": "T3-08",
@@ -473,25 +485,55 @@
           "id": "T3-10",
           "work": "Tanaka, the MMP for excellent surfaces in all characteristics (2014 to 2018)",
           "use": "prove",
-          "status": "unstated",
-          "names": [],
-          "missing": "S12 and S13 are stated in characteristic 0 only"
+          "status": "stated",
+          "names": [
+            {
+              "name": "MinimalModel.LcSurfaceProgram",
+              "role": "statement",
+              "status": "stated",
+              "from": "formalization.yaml"
+            },
+            {
+              "name": "MinimalModel.AllCharSurfaceAbundance",
+              "role": "statement",
+              "status": "stated",
+              "from": "formalization.yaml"
+            }
+          ]
         },
         {
           "id": "T3-11",
           "work": "Enokizono and Moriyama, arXiv:2609.12478",
-          "use": "read",
-          "status": "unstated",
-          "names": [],
-          "missing": "abundance for log surfaces without Q-factoriality or lc has no Lean statement"
+          "use": "state",
+          "status": "claimed",
+          "names": [
+            {
+              "name": "MinimalModel.LogSurfaceAbundance",
+              "role": "statement",
+              "status": "claimed",
+              "from": "formalization.yaml"
+            }
+          ]
         },
         {
           "id": "T3-12",
           "work": "Alexeev and Liu, arXiv:1612.09116, 1803.09582",
           "use": "ex",
-          "status": "unstated",
-          "names": [],
-          "missing": "the volumes of lc surfaces have no Lean statement"
+          "status": "stated",
+          "names": [
+            {
+              "name": "MinimalModel.AlexeevLiuSmallVolumes",
+              "role": "statement",
+              "status": "stated",
+              "from": "formalization.yaml"
+            },
+            {
+              "name": "MinimalModel.AlexeevLiuAccumulation",
+              "role": "statement",
+              "status": "stated",
+              "from": "formalization.yaml"
+            }
+          ]
         }
       ]
     },
@@ -862,10 +904,10 @@
         "proved-ext": 0,
         "proved-mod": 0,
         "defined": 0,
-        "stated": 5,
+        "stated": 6,
         "open": 1,
         "claimed": 0,
-        "unstated": 1,
+        "unstated": 0,
         "read": 3
       },
       "list": [
@@ -921,9 +963,15 @@
           "id": "T9-04",
           "work": "Demailly, Hacon and Păun, Acta Math. 210 (2013)",
           "use": "state",
-          "status": "unstated",
-          "names": [],
-          "missing": "the hypotheses of Demailly, Hacon and Paun, Theorem 1.4, need non-vanishing for semi-log canonical pairs and the restriction of sections to the reduced boundary of a dlt pair, and neither has a Lean definition"
+          "status": "stated",
+          "names": [
+            {
+              "name": "MinimalModel.DHPReduction",
+              "role": "statement",
+              "status": "stated",
+              "from": "formalization.yaml"
+            }
+          ]
         },
         {
           "id": "T9-05",
