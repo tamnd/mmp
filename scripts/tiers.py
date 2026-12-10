@@ -65,13 +65,13 @@ ROWS = {
     "T3-03": [(M + "Castelnuovo", S)],
     "T3-04": [(M + "SurfaceConeTheorem", S)],
     "T3-05": [(M + "SurfaceMMP", S)],
-    "T3-06": [],
-    "T3-07": [],
+    "T3-06": [(M + "ZariskiDecomposition", S)],
+    "T3-07": [(M + "ArtinContraction", S)],
     "T3-08": [(M + "LcSurfaceMMP", S)],
     "T3-09": [(M + "SurfaceAbundance", S)],
-    "T3-10": [],
-    "T3-11": [],
-    "T3-12": [],
+    "T3-10": [(M + "LcSurfaceProgram", S), (M + "AllCharSurfaceAbundance", S)],
+    "T3-11": [(M + "LogSurfaceAbundance", S)],
+    "T3-12": [(M + "AlexeevLiuSmallVolumes", S), (M + "AlexeevLiuAccumulation", S)],
     "T7-01": [(M + "HaconMcKernanFlips", S)],
     "T7-02": [
         (M + "KltFlips", S), (M + "BCHM", S), (M + "FiniteGenerationCanonical", S),
@@ -100,7 +100,7 @@ ROWS = {
     "T9-01": [(M + "AbundanceBig", S)],
     "T9-02": [(M + "numericalDim", D), (M + "AbundanceNuZero", S)],
     "T9-03": [(M + "AbundanceNuZero", S)],
-    "T9-04": [],
+    "T9-04": [(M + "DHPReduction", S)],
     "T9-05": [(M + "GeneralizedAbundance", S)],
     "T9-06": [(M + "LiuXuReduction", S)],
     "T9-07": [(M + "HashizumeReduction", S)],
@@ -111,12 +111,6 @@ ROWS = {
 # The objects of the column "What it gives" that have no Lean name yet.
 MISSING = {
     "T1-11": "the volume vol has no Lean definition",
-    "T3-06": "Zariski decomposition has no Lean statement",
-    "T3-07": "Artin's contractibility criterion has no Lean statement",
-    "T3-10": "S12 and S13 are stated in characteristic 0 only",
-    "T3-11": "abundance for log surfaces without Q-factoriality or lc has no Lean statement",
-    "T3-12": "the volumes of lc surfaces have no Lean statement",
-    "T9-04": "the hypotheses of Demailly, Hacon and Paun, Theorem 1.4, need non-vanishing for semi-log canonical pairs and the restriction of sections to the reduced boundary of a dlt pair, and neither has a Lean definition",
 }
 # Remarks on a row that do not change its status.
 NOTES = {

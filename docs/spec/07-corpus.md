@@ -110,7 +110,7 @@ The first complete program. Volume 2 of the handbook and statements S10 to S14. 
 | T3-08 | Fujino, "Minimal model theory for log surfaces", Publ. RIMS 48 (2012) | S13, the lc surface program without $\mathbb{Q}$-factoriality | none | prove | A | [S] |
 | T3-09 | abundance for surfaces (Enriques-Kodaira classification; Fujino for lc) | S14 | none | state | B | [S] |
 | T3-10 | Tanaka, the MMP for excellent surfaces in all characteristics (2014 to 2018) | S12 and S13 in char $p$; the first case of route R7 | none | prove | B | [S] |
-| T3-11 | Enokizono and Moriyama, arXiv:2609.12478 | abundance for log surfaces without $\mathbb{Q}$-factoriality or lc | none | read | C | [P] |
+| T3-11 | Enokizono and Moriyama, arXiv:2609.12478 | abundance for log surfaces without $\mathbb{Q}$-factoriality or lc | none | state | C | [P] |
 | T3-12 | Alexeev and Liu, arXiv:1612.09116, 1803.09582 | volumes of lc surfaces, the record $1/48983$ | none | ex | C | [P] |
 
 ## 7.5 Tier T4: singularities
