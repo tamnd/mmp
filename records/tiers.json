@@ -1,5 +1,5 @@
 {
-  "spec": "docs/spec/07-corpus.md, sections 7.2, 7.4, 7.8, 7.9 and 7.10",
+  "spec": "docs/spec/07-corpus.md, sections 7.2 to 7.10",
   "formalization": {
     "repository": "https://github.com/tamnd/mmp-lean",
     "commit": "4e394d5f5c3b7ff82d2ee92e3b695c492e04489e",
@@ -329,6 +329,173 @@
         }
       ]
     },
+    "T2": {
+      "rows": 13,
+      "counts": {
+        "proved": 0,
+        "proved-ext": 0,
+        "proved-mod": 0,
+        "defined": 0,
+        "stated": 7,
+        "open": 0,
+        "claimed": 0,
+        "unstated": 4,
+        "read": 2
+      },
+      "list": [
+        {
+          "id": "T2-01",
+          "work": "Kodaira vanishing",
+          "use": "bridge",
+          "status": "unstated",
+          "names": [],
+          "missing": "Kodaira vanishing has no Lean statement of its own; S02 KawamataViehweg (row T2-02) contains it as a special case"
+        },
+        {
+          "id": "T2-02",
+          "work": "Kawamata-Viehweg vanishing (Kawamata 1982; Viehweg 1982)",
+          "use": "bridge",
+          "status": "stated",
+          "names": [
+            {
+              "name": "MinimalModel.KawamataViehweg",
+              "role": "statement",
+              "status": "stated",
+              "from": "formalization.yaml"
+            }
+          ]
+        },
+        {
+          "id": "T2-03",
+          "work": "Kollár injectivity and torsion freeness (Ann. of Math. 123, 1986)",
+          "use": "state",
+          "status": "stated",
+          "names": [
+            {
+              "name": "MinimalModel.KollarTorsionFree",
+              "role": "statement",
+              "status": "stated",
+              "from": "formalization.yaml"
+            }
+          ]
+        },
+        {
+          "id": "T2-04",
+          "work": "the non-vanishing theorem of Shokurov (1985)",
+          "use": "state",
+          "status": "unstated",
+          "names": [],
+          "missing": "the non-vanishing theorem of Shokurov has no Lean statement; NonVanishing is the non-vanishing conjecture, another statement"
+        },
+        {
+          "id": "T2-05",
+          "work": "the basepoint free theorem (Kawamata, Shokurov)",
+          "use": "state",
+          "status": "stated",
+          "names": [
+            {
+              "name": "MinimalModel.BasepointFree",
+              "role": "statement",
+              "status": "stated",
+              "from": "formalization.yaml"
+            }
+          ]
+        },
+        {
+          "id": "T2-06",
+          "work": "the rationality theorem",
+          "use": "state",
+          "status": "stated",
+          "names": [
+            {
+              "name": "MinimalModel.RationalityTheorem",
+              "role": "statement",
+              "status": "stated",
+              "from": "formalization.yaml"
+            }
+          ]
+        },
+        {
+          "id": "T2-07",
+          "work": "the cone theorem for klt pairs (Mori 1982; Kawamata 1984)",
+          "use": "bridge",
+          "status": "stated",
+          "names": [
+            {
+              "name": "MinimalModel.ConeTheoremKlt",
+              "role": "statement",
+              "status": "stated",
+              "from": "formalization.yaml"
+            }
+          ]
+        },
+        {
+          "id": "T2-08",
+          "work": "the contraction theorem",
+          "use": "state",
+          "status": "stated",
+          "names": [
+            {
+              "name": "MinimalModel.ContractionTheorem",
+              "role": "statement",
+              "status": "stated",
+              "from": "formalization.yaml"
+            }
+          ]
+        },
+        {
+          "id": "T2-09",
+          "work": "bend and break; lengths of extremal rays (Mori 1982; Kawamata 1991)",
+          "use": "state",
+          "status": "stated",
+          "names": [
+            {
+              "name": "MinimalModel.LengthOfExtremalRays",
+              "role": "statement",
+              "status": "stated",
+              "from": "formalization.yaml"
+            }
+          ]
+        },
+        {
+          "id": "T2-10",
+          "work": "Jovinelly, Lehmann and Riedl, \"Optimal bounds in Bend-and-Break\", arXiv:2509.08065",
+          "use": "read",
+          "status": "read",
+          "names": []
+        },
+        {
+          "id": "T2-11",
+          "work": "Fujino, \"Fundamental theorems for the log minimal model program\", arXiv:0909.4445",
+          "use": "state",
+          "status": "unstated",
+          "names": [
+            {
+              "name": "MinimalModel.ConeTheoremLc",
+              "role": "statement",
+              "status": "stated",
+              "from": "formalization.yaml"
+            }
+          ],
+          "missing": "the contraction and vanishing theorems for lc pairs of Fujino have no Lean statement; only the cone theorem S05 ConeTheoremLc is stated"
+        },
+        {
+          "id": "T2-12",
+          "work": "Ambro, \"Quasi-log varieties\" (2003); Fujino's quasi-log theory (T0-06)",
+          "use": "read",
+          "status": "read",
+          "names": []
+        },
+        {
+          "id": "T2-13",
+          "work": "Nadel vanishing and multiplier ideals (Lazarsfeld II, Chapter 9)",
+          "use": "state",
+          "status": "unstated",
+          "names": [],
+          "missing": "Nadel vanishing and multiplier ideals have no Lean definition or statement"
+        }
+      ]
+    },
     "T3": {
       "rows": 12,
       "counts": {
@@ -534,6 +701,553 @@
               "from": "formalization.yaml"
             }
           ]
+        }
+      ]
+    },
+    "T4": {
+      "rows": 13,
+      "counts": {
+        "proved": 0,
+        "proved-ext": 0,
+        "proved-mod": 0,
+        "defined": 3,
+        "stated": 0,
+        "open": 0,
+        "claimed": 0,
+        "unstated": 8,
+        "read": 2
+      },
+      "list": [
+        {
+          "id": "T4-01",
+          "work": "discrepancy and log discrepancy over divisorial valuations (KM98 2.3)",
+          "use": "prove",
+          "status": "defined",
+          "names": [
+            {
+              "name": "MinimalModel.LogDiscrepancyIs",
+              "role": "definition",
+              "status": "defined",
+              "from": "records/lean.json"
+            }
+          ]
+        },
+        {
+          "id": "T4-02",
+          "work": "terminal, canonical, klt, plt, dlt, lc (KM98 2.3, Kollár 2013 Chapter 2)",
+          "use": "bridge",
+          "status": "defined",
+          "names": [
+            {
+              "name": "MinimalModel.IsTerminal",
+              "role": "definition",
+              "status": "defined",
+              "from": "records/lean.json"
+            },
+            {
+              "name": "MinimalModel.IsCanonical",
+              "role": "definition",
+              "status": "defined",
+              "from": "records/lean.json"
+            },
+            {
+              "name": "MinimalModel.IsKlt",
+              "role": "definition",
+              "status": "defined",
+              "from": "records/lean.json"
+            },
+            {
+              "name": "MinimalModel.IsPlt",
+              "role": "definition",
+              "status": "defined",
+              "from": "formalization.yaml"
+            },
+            {
+              "name": "MinimalModel.IsDlt",
+              "role": "definition",
+              "status": "defined",
+              "from": "records/lean.json"
+            },
+            {
+              "name": "MinimalModel.IsLc",
+              "role": "definition",
+              "status": "defined",
+              "from": "records/lean.json"
+            }
+          ]
+        },
+        {
+          "id": "T4-03",
+          "work": "the test on one log resolution (KM98 2.32)",
+          "use": "prove",
+          "status": "unstated",
+          "names": [],
+          "missing": "the test on one log resolution (KM98 2.32), isKlt_iff_of_logResolution, has no Lean statement"
+        },
+        {
+          "id": "T4-04",
+          "work": "cones over curves and quotient singularities; the Reid-Tai criterion",
+          "use": "prove",
+          "status": "unstated",
+          "names": [],
+          "missing": "cones over curves, quotient singularities and the Reid-Tai criterion have no Lean definition or statement; MinimalModel/Fidelity/Ajit.lean only computes the age of one cyclic quotient singularity"
+        },
+        {
+          "id": "T4-05",
+          "work": "Mori's classification of terminal 3-fold singularities; Reid's basket",
+          "use": "ex",
+          "status": "unstated",
+          "names": [],
+          "missing": "Mori's classification of terminal 3-fold singularities and Reid's basket have no Lean object, and experiment E1 of spec 13 has no run"
+        },
+        {
+          "id": "T4-06",
+          "work": "inversion of adjunction (Kawakita, Invent. Math. 167, 2007)",
+          "use": "state",
+          "status": "unstated",
+          "names": [],
+          "missing": "inversion of adjunction (Kawakita) has no Lean statement"
+        },
+        {
+          "id": "T4-07",
+          "work": "minimal log discrepancies (Shokurov; Ambro 1999); log canonical thresholds",
+          "use": "prove",
+          "status": "defined",
+          "names": [
+            {
+              "name": "MinimalModel.mld",
+              "role": "definition",
+              "status": "defined",
+              "from": "records/lean.json"
+            },
+            {
+              "name": "MinimalModel.lct",
+              "role": "definition",
+              "status": "defined",
+              "from": "records/lean.json"
+            }
+          ]
+        },
+        {
+          "id": "T4-08",
+          "work": "Ein, Mustaţă and Yasuda, Invent. Math. 153 (2003), math/0209392",
+          "use": "state",
+          "status": "unstated",
+          "names": [],
+          "missing": "the theorems of Ein, Mustata and Yasuda on smooth and lci varieties have no Lean statement; LSCMld (S50) is the general conjecture"
+        },
+        {
+          "id": "T4-09",
+          "work": "Kawakita, arXiv:2312.13599, 2412.03006",
+          "use": "state",
+          "status": "unstated",
+          "names": [],
+          "missing": "the ACC for mld of Kawakita on smooth 3-folds and on a fixed 3-fold has no Lean statement"
+        },
+        {
+          "id": "T4-10",
+          "work": "Han, Liu and Luo, arXiv:2202.05287; Liu and Luo, arXiv:2207.04610",
+          "use": "state",
+          "status": "unstated",
+          "names": [],
+          "missing": "the ACC for 3-fold mld near 1 and the accumulation point 5/6 of Han, Liu and Luo have no Lean statement"
+        },
+        {
+          "id": "T4-11",
+          "work": "Nakamura and Shibata, Duke 175 (2026), arXiv:2404.06164; arXiv:2608.28038",
+          "use": "ex",
+          "status": "unstated",
+          "names": [],
+          "missing": "the counterexamples of Nakamura and Shibata (PIA, LSC in families, the index conjecture outside klt) have no Lean object"
+        },
+        {
+          "id": "T4-12",
+          "work": "normalized volumes (Chi Li, arXiv:1511.08164; Blum; Xu-Zhuang) and Han's inequality $\\widehat{\\mathrm{vol}} \\le n^{n-1}\\mathrm{mld}$",
+          "use": "read",
+          "status": "read",
+          "names": []
+        },
+        {
+          "id": "T4-13",
+          "work": "Ishii, *Introduction to Singularities* (2018); Hacon, \"Singularities of the MMP\" (2025)",
+          "use": "read",
+          "status": "read",
+          "names": []
+        }
+      ]
+    },
+    "T5": {
+      "rows": 12,
+      "counts": {
+        "proved": 5,
+        "proved-ext": 0,
+        "proved-mod": 0,
+        "defined": 2,
+        "stated": 0,
+        "open": 1,
+        "claimed": 0,
+        "unstated": 3,
+        "read": 1
+      },
+      "list": [
+        {
+          "id": "T5-01",
+          "work": "rational polyhedral cones, duality, Gordan's lemma, faces",
+          "use": "reuse",
+          "status": "proved",
+          "names": [
+            {
+              "name": "MinimalModel.Toric.IsRationalPolyhedral",
+              "role": "definition",
+              "status": "defined",
+              "from": "records/lean.json"
+            },
+            {
+              "name": "MinimalModel.Toric.IsStronglyConvex",
+              "role": "definition",
+              "status": "defined",
+              "from": "records/lean.json"
+            },
+            {
+              "name": "MinimalModel.Toric.IsFace",
+              "role": "definition",
+              "status": "defined",
+              "from": "records/lean.json"
+            },
+            {
+              "name": "MinimalModel.Toric.dualMonoid",
+              "role": "definition",
+              "status": "defined",
+              "from": "records/lean.json"
+            },
+            {
+              "name": "MinimalModel.Toric.IsRationalPolyhedral.fg_dualMonoid",
+              "role": "statement",
+              "status": "proved",
+              "from": "formalization.yaml"
+            }
+          ]
+        },
+        {
+          "id": "T5-02",
+          "work": "fans, simplicial and complete fans, projectivity by support functions",
+          "use": "port",
+          "status": "defined",
+          "names": [
+            {
+              "name": "MinimalModel.Toric.Fan",
+              "role": "definition",
+              "status": "defined",
+              "from": "records/lean.json"
+            },
+            {
+              "name": "MinimalModel.Toric.Fan.IsSimplicialFan",
+              "role": "definition",
+              "status": "defined",
+              "from": "records/lean.json"
+            },
+            {
+              "name": "MinimalModel.Toric.Fan.IsComplete",
+              "role": "definition",
+              "status": "defined",
+              "from": "records/lean.json"
+            },
+            {
+              "name": "MinimalModel.Toric.Fan.IsProjectiveFan",
+              "role": "definition",
+              "status": "defined",
+              "from": "records/lean.json"
+            }
+          ]
+        },
+        {
+          "id": "T5-03",
+          "work": "torus-invariant divisors, wall relations, $\\mathrm{Pic}$ and $N^1$ of a toric variety",
+          "use": "prove",
+          "status": "proved",
+          "names": [
+            {
+              "name": "MinimalModel.Toric.Fan.TDivisor",
+              "role": "definition",
+              "status": "defined",
+              "from": "records/lean.json"
+            },
+            {
+              "name": "MinimalModel.Toric.Fan.rayDivisor",
+              "role": "definition",
+              "status": "defined",
+              "from": "formalization.yaml"
+            },
+            {
+              "name": "MinimalModel.Toric.Fan.intersectionData",
+              "role": "definition",
+              "status": "defined",
+              "from": "formalization.yaml"
+            },
+            {
+              "name": "MinimalModel.Toric.Fan.exists_unique_wall_relation",
+              "role": "statement",
+              "status": "proved",
+              "from": "formalization.yaml"
+            },
+            {
+              "name": "MinimalModel.Toric.Fan.exists_isPrincipal_sub_toDivisor",
+              "role": "statement",
+              "status": "proved",
+              "from": "formalization.yaml"
+            }
+          ],
+          "note": "the class group is generated by the torus-invariant divisors (exists_isPrincipal_sub_toDivisor), and intersectionData gives N^1; Pic has no Lean definition of its own"
+        },
+        {
+          "id": "T5-04",
+          "work": "the toric cone theorem: $\\overline{NE}$ spanned by walls (Reid 1983; Fujino-Sato, Michigan Math. J. 52, 2004)",
+          "use": "prove",
+          "status": "proved",
+          "names": [
+            {
+              "name": "MinimalModel.Toric.ToricConeTheorem",
+              "role": "statement",
+              "status": "proved",
+              "from": "formalization.yaml, proof MinimalModel.Toric.toricConeTheorem"
+            }
+          ],
+          "note": "the combinatorial form; the geometric form needs the curves V(tau) of the toric variety as a scheme, as the node toric-cone-theorem says"
+        },
+        {
+          "id": "T5-05",
+          "work": "toric contractions and toric flips (Reid 1983)",
+          "use": "prove",
+          "status": "proved",
+          "names": [
+            {
+              "name": "MinimalModel.Toric.Fan.contraction",
+              "role": "definition",
+              "status": "defined",
+              "from": "formalization.yaml"
+            },
+            {
+              "name": "MinimalModel.Toric.Fan.flipped",
+              "role": "definition",
+              "status": "defined",
+              "from": "formalization.yaml"
+            },
+            {
+              "name": "MinimalModel.Toric.ToricFlipExists",
+              "role": "statement",
+              "status": "proved",
+              "from": "formalization.yaml, proof MinimalModel.Toric.toricFlipExists"
+            }
+          ]
+        },
+        {
+          "id": "T5-06",
+          "work": "termination of toric flips (Reid; Matsuki Chapter 14)",
+          "use": "prove",
+          "status": "proved",
+          "names": [
+            {
+              "name": "MinimalModel.Toric.ToricTermination",
+              "role": "statement",
+              "status": "proved",
+              "from": "formalization.yaml, proof MinimalModel.Toric.toricTermination"
+            }
+          ]
+        },
+        {
+          "id": "T5-07",
+          "work": "toric discrepancies and mld by the Newton polytope; Borisov's toric ACC for mld",
+          "use": "prove",
+          "status": "unstated",
+          "names": [
+            {
+              "name": "MinimalModel.Toric.Fan.logDiscrepancyIs_monomialValuation",
+              "role": "statement",
+              "status": "proved",
+              "from": "formalization.yaml"
+            },
+            {
+              "name": "MinimalModel.Toric.Fan.mld_le_monomialValuation",
+              "role": "statement",
+              "status": "proved",
+              "from": "formalization.yaml"
+            }
+          ],
+          "missing": "Borisov's toric ACC for mld has no Lean statement, and the formula of the toric mld by the Newton polytope is only proved as an upper bound"
+        },
+        {
+          "id": "T5-08",
+          "work": "Ambro, LSC of mld for toric varieties (1999)",
+          "use": "prove",
+          "status": "unstated",
+          "names": [],
+          "missing": "Ambro's lower semicontinuity of mld for toric varieties has no Lean statement"
+        },
+        {
+          "id": "T5-09",
+          "work": "the secondary fan and Mori dream spaces (Cox-Little-Schenck Chapter 15; Hu-Keel, math/0004017)",
+          "use": "prove",
+          "status": "unstated",
+          "names": [],
+          "missing": "the secondary fan has no Lean definition, and S37 FanoTypeMDS has no toric case"
+        },
+        {
+          "id": "T5-10",
+          "work": "the scheme of a fan, and the dictionary from fans to `Scheme`",
+          "use": "port",
+          "status": "defined",
+          "names": [
+            {
+              "name": "MinimalModel.Toric.Fan.toricVariety",
+              "role": "definition",
+              "status": "defined",
+              "from": "formalization.yaml"
+            },
+            {
+              "name": "MinimalModel.Toric.Fan.toNormalVariety",
+              "role": "definition",
+              "status": "defined",
+              "from": "records/lean.json"
+            },
+            {
+              "name": "MinimalModel.Toric.Fan.chartFunctor",
+              "role": "definition",
+              "status": "defined",
+              "from": "formalization.yaml"
+            }
+          ]
+        },
+        {
+          "id": "T5-11",
+          "work": "Han and Liu, arXiv:2209.13122, Geom. Topol. 29 (2025), Conj. 1.9(2')",
+          "use": "state",
+          "status": "open",
+          "names": [
+            {
+              "name": "MinimalModel.HanLiuEncACC",
+              "role": "statement",
+              "status": "open",
+              "from": "formalization.yaml"
+            }
+          ]
+        },
+        {
+          "id": "T5-12",
+          "work": "Moraga and Süß, arXiv:2111.01738; Liu, Moraga and Süß, arXiv:2205.12326",
+          "use": "read",
+          "status": "read",
+          "names": []
+        }
+      ]
+    },
+    "T6": {
+      "rows": 8,
+      "counts": {
+        "proved": 0,
+        "proved-ext": 0,
+        "proved-mod": 0,
+        "defined": 0,
+        "stated": 5,
+        "open": 0,
+        "claimed": 0,
+        "unstated": 3,
+        "read": 0
+      },
+      "list": [
+        {
+          "id": "T6-01",
+          "work": "Mori, \"Flip theorem and the existence of minimal models for 3-folds\", JAMS 1 (1988)",
+          "use": "state",
+          "status": "stated",
+          "names": [
+            {
+              "name": "MinimalModel.ThreefoldFlips",
+              "role": "statement",
+              "status": "stated",
+              "from": "formalization.yaml"
+            }
+          ],
+          "note": "S15 ThreefoldFlips is the existence of 3-fold klt flips, which contains the terminal flips of Mori; these have no statement of their own"
+        },
+        {
+          "id": "T6-02",
+          "work": "Shokurov, \"3-fold log flips\", Izv. 40 (1992)",
+          "use": "state",
+          "status": "stated",
+          "names": [
+            {
+              "name": "MinimalModel.ThreefoldFlips",
+              "role": "statement",
+              "status": "stated",
+              "from": "formalization.yaml"
+            }
+          ]
+        },
+        {
+          "id": "T6-03",
+          "work": "Kawamata, \"Termination of log flips for algebraic 3-folds\" (1992); Shokurov 1996",
+          "use": "bridge",
+          "status": "stated",
+          "names": [
+            {
+              "name": "MinimalModel.ThreefoldTermination",
+              "role": "statement",
+              "status": "stated",
+              "from": "formalization.yaml"
+            }
+          ]
+        },
+        {
+          "id": "T6-04",
+          "work": "Miyaoka 1988; Kawamata, Invent. Math. 108 (1992); Keel, Matsuki and McKernan, Duke 75 (1994)",
+          "use": "state",
+          "status": "stated",
+          "names": [
+            {
+              "name": "MinimalModel.ThreefoldAbundance",
+              "role": "statement",
+              "status": "stated",
+              "from": "formalization.yaml"
+            }
+          ]
+        },
+        {
+          "id": "T6-05",
+          "work": "the lc 3-fold program as AxiomMath/MMP states it (`projectiveLowerLogMMP_three`)",
+          "use": "bridge",
+          "status": "stated",
+          "names": [
+            {
+              "name": "MinimalModel.ThreefoldLcMMP",
+              "role": "statement",
+              "status": "stated",
+              "from": "formalization.yaml"
+            }
+          ]
+        },
+        {
+          "id": "T6-06",
+          "work": "Chen and Chen, arXiv:1302.0374, Compositio 151 (2014); Zhu, arXiv:0710.4409",
+          "use": "ex",
+          "status": "unstated",
+          "names": [],
+          "missing": "the bound vol >= 1/1680 and the case chi = 1 of Chen and Chen have no Lean statement, and experiment E1 of spec 13 has no run"
+        },
+        {
+          "id": "T6-07",
+          "work": "Brown, Kasprzyk and Reid, the graded ring database (39,550 baskets)",
+          "use": "ex",
+          "status": "unstated",
+          "names": [],
+          "missing": "the graded ring database of Brown, Kasprzyk and Reid is not in the repositories, and experiment E1 of spec 13 has no run"
+        },
+        {
+          "id": "T6-08",
+          "work": "Yasuda, arXiv:2603.13703",
+          "use": "ex",
+          "status": "unstated",
+          "names": [],
+          "missing": "the algorithm of Yasuda for the 3-fold MMP over computable fields has no Lean object"
         }
       ]
     },

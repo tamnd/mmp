@@ -28,7 +28,7 @@ jobs:
         run: python3 scripts/style.py
       - name: the format of the eval sets
         run: python3 scripts/eval.py check
-      - name: the record of the tiers T1 and T3
+      - name: the record and the list of the tiers
         run: python3 scripts/tiers.py check
 
   workflows:
